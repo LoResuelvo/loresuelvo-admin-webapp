@@ -13,20 +13,20 @@ export function OperationsSkeleton({ rowCount = 5, className = "" }: OperationsS
       role="status"
       aria-label={translations.operations.loading}
       data-testid="operations-skeleton"
-      className={`overflow-hidden rounded-md border border-[#dce1e5] bg-white ${className}`.trim()}
+      className={`overflow-hidden rounded-md border border-brand-border bg-white ${className}`.trim()}
     >
-      <div className="border-b border-[#1A2B48]/10 bg-[#f8f9fa] px-6 py-4">
+      <div className="border-b border-brand-primary/10 bg-[#f8f9fa] px-6 py-4">
         <div className="flex gap-8">
-          <div className="h-4 w-28 animate-pulse rounded bg-[#1A2B48]/10" />
-          <div className="h-4 w-28 animate-pulse rounded bg-[#1A2B48]/10" />
-          <div className="h-4 w-20 animate-pulse rounded bg-[#1A2B48]/10" />
-          <div className="h-4 w-20 animate-pulse rounded bg-[#1A2B48]/10" />
-          <div className="h-4 w-28 animate-pulse rounded bg-[#1A2B48]/10" />
-          <div className="h-4 w-24 animate-pulse rounded bg-[#1A2B48]/10" />
+          <div className="h-4 w-28 animate-pulse rounded bg-brand-primary/10" />
+          <div className="h-4 w-28 animate-pulse rounded bg-brand-primary/10" />
+          <div className="h-4 w-20 animate-pulse rounded bg-brand-primary/10" />
+          <div className="h-4 w-20 animate-pulse rounded bg-brand-primary/10" />
+          <div className="h-4 w-28 animate-pulse rounded bg-brand-primary/10" />
+          <div className="h-4 w-24 animate-pulse rounded bg-brand-primary/10" />
         </div>
       </div>
 
-      <div className="divide-y divide-[#1A2B48]/5">
+      <div className="divide-y divide-brand-primary/5">
         {rows.map((row) => (
           <div
             key={row}
@@ -34,24 +34,24 @@ export function OperationsSkeleton({ rowCount = 5, className = "" }: OperationsS
             className="flex items-center gap-8 px-6 py-4"
           >
             <div className="w-36 space-y-1.5">
-              <div className="h-4 w-24 animate-pulse rounded bg-[#1A2B48]/10" />
-              <div className="h-3 w-32 animate-pulse rounded bg-[#1A2B48]/5" />
+              <div className="h-4 w-24 animate-pulse rounded bg-brand-primary/10" />
+              <div className="h-3 w-32 animate-pulse rounded bg-brand-primary/5" />
             </div>
             <div className="w-36 space-y-1.5">
-              <div className="h-4 w-24 animate-pulse rounded bg-[#1A2B48]/10" />
-              <div className="h-3 w-32 animate-pulse rounded bg-[#1A2B48]/5" />
+              <div className="h-4 w-24 animate-pulse rounded bg-brand-primary/10" />
+              <div className="h-3 w-32 animate-pulse rounded bg-brand-primary/5" />
             </div>
             <div className="w-24">
-              <div className="h-4 w-16 animate-pulse rounded bg-[#1A2B48]/10" />
+              <div className="h-4 w-16 animate-pulse rounded bg-brand-primary/10" />
             </div>
             <div className="w-24">
-              <div className="h-5 w-20 animate-pulse rounded-md bg-[#1A2B48]/10" />
+              <div className="h-5 w-20 animate-pulse rounded-md bg-brand-primary/10" />
             </div>
             <div className="w-36">
-              <div className="h-5 w-28 animate-pulse rounded-full bg-[#1A2B48]/10" />
+              <div className="h-5 w-28 animate-pulse rounded-full bg-brand-primary/10" />
             </div>
             <div className="w-24">
-              <div className="h-5 w-16 animate-pulse rounded-md bg-[#1A2B48]/10" />
+              <div className="h-5 w-16 animate-pulse rounded-md bg-brand-primary/10" />
             </div>
           </div>
         ))}

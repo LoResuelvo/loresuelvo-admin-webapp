@@ -10,7 +10,7 @@ function EmptyInboxIcon() {
   return (
     <svg
       aria-hidden="true"
-      className="mx-auto size-12 text-[#1A2B48]/30"
+      className="mx-auto size-8 text-brand-primary/30"
       fill="none"
       viewBox="0 0 24 24"
       stroke="currentColor"
@@ -34,13 +34,13 @@ export function OperationsEmptyState({
     <div
       role="status"
       data-testid="operations-empty-state"
-      className={`rounded-md border border-[#dce1e5] bg-white p-10 text-center ${className}`.trim()}
+      className={`rounded-md border border-brand-border bg-white px-6 py-8 text-center ${className}`.trim()}
     >
       <EmptyInboxIcon />
-      <h3 className="mt-4 text-base font-semibold text-[#1A2B48]">
+      <h3 className="mt-3 text-base font-semibold text-brand-primary">
         {title}
       </h3>
-      <p className="mt-1 text-sm text-[#536176]">
+      <p className="mt-1 text-sm text-brand-muted">
         {message}
       </p>
     </div>

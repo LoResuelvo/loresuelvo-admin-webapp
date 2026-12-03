@@ -9,11 +9,11 @@ describe("PaymentsTable", () => {
     render(<PaymentsTable items={multiplePaymentFixtures.slice(0, 1)} />);
 
     expect(screen.getByRole("table", { name: "Listado de pagos" })).toBeInTheDocument();
-    expect(screen.getByRole("columnheader", { name: "Creado (Argentina)" })).toBeInTheDocument();
+    expect(screen.getByRole("columnheader", { name: "Creado" })).toBeInTheDocument();
     expect(screen.getByRole("columnheader", { name: "Participantes" })).toBeInTheDocument();
     expect(screen.getByRole("columnheader", { name: "Propósito" })).toBeInTheDocument();
     expect(screen.getByRole("columnheader", { name: "Total del pago" })).toBeInTheDocument();
-    expect(screen.getByRole("columnheader", { name: "Estado de intención" })).toBeInTheDocument();
+    expect(screen.getByRole("columnheader", { name: "Estado" })).toBeInTheDocument();
     expect(screen.getByRole("columnheader", { name: "Detalle" })).toBeInTheDocument();
   });
 
@@ -31,7 +31,7 @@ describe("PaymentsTable", () => {
     expect(screen.queryByRole("columnheader", { name: "Neto del prestador" })).not.toBeInTheDocument();
     expect(screen.queryByRole("columnheader", { name: "Comisión de plataforma" })).not.toBeInTheDocument();
 
-    const trigger = screen.getByRole("button", { name: "Ver desglose y referencias" });
+    const trigger = screen.getByRole("button", { name: "Ver detalle" });
     expect(trigger).toHaveAttribute("aria-expanded", "false");
     await user.click(trigger);
     const dialog = await screen.findByRole("dialog", { name: "Detalle del pago" });
@@ -40,7 +40,7 @@ describe("PaymentsTable", () => {
     expect(within(dialog).getByText("ID de cliente")).toBeInTheDocument();
     expect(within(dialog).getByText("ID de prestador")).toBeInTheDocument();
     await user.keyboard("{Escape}");
-    expect(await screen.findByRole("button", { name: "Ver desglose y referencias" })).toHaveFocus();
+    expect(await screen.findByRole("button", { name: "Ver detalle" })).toHaveFocus();
   });
 
   it("uses names as profile links and exposes the canonical operation link in details", async () => {
@@ -59,7 +59,7 @@ describe("PaymentsTable", () => {
 
     expect(screen.getByRole("link", { name: "Ana Rivera" })).toHaveAttribute("href", "/usuarios/consumidores/1");
     expect(screen.getByRole("link", { name: "Mario López" })).toHaveAttribute("href", "/usuarios/prestadores/2");
-    await user.click(screen.getByRole("button", { name: "Ver desglose y referencias" }));
+    await user.click(screen.getByRole("button", { name: "Ver detalle" }));
     const dialog = await screen.findByRole("dialog", { name: "Detalle del pago" });
     expect(within(dialog).getByRole("link", { name: "jr-123" })).toHaveAttribute("href", "/operaciones/jr-123");
   });
@@ -67,7 +67,7 @@ describe("PaymentsTable", () => {
   it("does not infer an operation link from the service proposal ID", async () => {
     const user = userEvent.setup();
     render(<PaymentsTable items={[paymentFixture({ serviceProposalId: 123 })]} />);
-    await user.click(screen.getByRole("button", { name: "Ver desglose y referencias" }));
+    await user.click(screen.getByRole("button", { name: "Ver detalle" }));
 
     const dialog = await screen.findByRole("dialog", { name: "Detalle del pago" });
     expect(within(dialog).queryByRole("link", { name: /Operación/ })).not.toBeInTheDocument();
@@ -77,17 +77,26 @@ describe("PaymentsTable", () => {
     const user = userEvent.setup();
     render(<PaymentsTable items={[paymentFixture()]} />);
 
-    await user.click(screen.getByRole("button", { name: "Ver desglose y referencias" }));
+    await user.click(screen.getByRole("button", { name: "Ver detalle" }));
 
     expect(screen.getByText("Cobros aprobados por el procesador")).toBeInTheDocument();
     expect(screen.getAllByText("$ 20.000,00").length).toBeGreaterThan(1);
-    expect(screen.getByText("Monto asignado al prestador para este pago")).toBeInTheDocument();
+    expect(screen.getByText("Monto asignado al prestador")).toBeInTheDocument();
     expect(screen.getByText("No representa una liquidación confirmada.")).toBeInTheDocument();
     expect(screen.getByText("Liquidación neta informada por el procesador")).toBeInTheDocument();
     expect(screen.getAllByText("No informado").length).toBeGreaterThan(0);
     expect(screen.getByText("pay_1001")).toBeInTheDocument();
-    expect(screen.getByText("Importe de seña del servicio")).toBeInTheDocument();
-    expect(screen.getByText("$ 5.000,00")).toBeInTheDocument();
+    const dialog = screen.getByRole("dialog", { name: "Detalle del pago" });
+    const breakdown = within(dialog).getByRole("table", { name: "Composición del servicio" });
+    expect(within(breakdown).getByRole("columnheader", { name: /Seña/ })).toBeInTheDocument();
+    expect(within(breakdown).getByRole("columnheader", { name: "Saldo" })).toBeInTheDocument();
+    const providerRow = within(breakdown).getByRole("row", { name: /Prestador recibe/ });
+    expect(providerRow).toHaveTextContent("$ 5.000,00");
+    expect(providerRow).toHaveTextContent("$ 15.000,00");
+    expect(providerRow).toHaveTextContent("$ 20.000,00");
+    const clientRow = within(breakdown).getByRole("row", { name: /Cliente paga/ });
+    expect(clientRow).toHaveTextContent("$ 5.750,00");
+    expect(clientRow).toHaveTextContent("$ 23.000,00");
   });
 
   it("shows translated known anomalies and a Spanish fallback without exposing unknown codes", () => {

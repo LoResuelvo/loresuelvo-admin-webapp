@@ -67,7 +67,7 @@ describe("OperationsTable", () => {
     expect(screen.getByRole("columnheader", { name: "Prestador" })).toBeInTheDocument();
     expect(screen.getByRole("columnheader", { name: "Rubro" })).toBeInTheDocument();
     expect(screen.getByRole("columnheader", { name: "Estado" })).toBeInTheDocument();
-    expect(screen.getByRole("columnheader", { name: "Alerta Operativa" })).toBeInTheDocument();
+    expect(screen.getByRole("columnheader", { name: "Alerta operativa" })).toBeInTheDocument();
     expect(screen.getByRole("columnheader", { name: "Responsable" })).toBeInTheDocument();
   });
 
@@ -129,6 +129,36 @@ describe("OperationsTable", () => {
     rows[1].focus();
     await user.keyboard("{Enter}");
     expect(handleSelect).toHaveBeenCalledWith(mockOperations[0]);
+  });
+
+  it("marks rows with operational alerts by severity and shows a dash for a missing owner", () => {
+    render(
+      <OperationsTable
+        operations={[
+          { ...mockOperations[0], id: "op-alert", alerts: ["stalled"], nextActionBy: null },
+          { ...mockOperations[0], id: "op-pending", alerts: ["request_pending_over_24h"] },
+          { ...mockOperations[0], id: "op-ok", alerts: [] },
+        ]}
+      />,
+    );
+
+    const rows = screen.getAllByRole("row").slice(1);
+    expect(rows[0]).toHaveAttribute("data-alert", "danger");
+    expect(rows[1]).toHaveAttribute("data-alert", "pending");
+    expect(rows[2]).not.toHaveAttribute("data-alert");
+    const owner = within(rows[0]).getByTestId("responsible-badge");
+    expect(owner).toHaveTextContent("—");
+    expect(owner).toHaveTextContent("Información no disponible");
+  });
+
+  it("explains that the owner is undefined once the deposit deadline passed", () => {
+    render(
+      <OperationsTable
+        operations={[{ ...mockOperations[0], alerts: ["booking_deadline_passed"], nextActionBy: null }]}
+      />,
+    );
+
+    expect(screen.getByTestId("responsible-badge")).toHaveTextContent("Sin definir, venció la seña");
   });
 });
 

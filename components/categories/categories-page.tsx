@@ -57,13 +57,13 @@ function CategoriesHeader({ onOpenModal }: { onOpenModal: () => void }) {
   const copy = translations.categories;
   return (
     <div className="flex items-center justify-between">
-      <h1 className="text-2xl font-semibold tracking-tight text-[#1A2B48]">
+      <h1 className="text-2xl font-semibold tracking-tight text-brand-primary">
         {copy.title}
       </h1>
       <button
         type="button"
         onClick={onOpenModal}
-        className="inline-flex items-center gap-2 rounded-xl bg-[#147560] px-4 py-2.5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#105F4E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147560]"
+        className="inline-flex items-center gap-2 rounded-lg bg-brand-secondary px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-secondary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
       >
         <PlusIcon />
         <span>{copy.newCategory}</span>

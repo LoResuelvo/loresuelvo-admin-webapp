@@ -5,7 +5,8 @@ import { translations } from "@/infrastructure/i18n/translations";
 import { formatEffectivePeriod, formatObservationDate } from "./formatters";
 import { FunnelOverviewCard } from "./funnel-overview-card";
 import { FunnelChart } from "./funnel-chart";
-import { FunnelStepCard } from "./funnel-step-card";
+import { FunnelStepsTable } from "./funnel-steps-table";
+import { DisclosureChevron, disclosureSummaryClassName } from "./disclosure-chevron";
 import { FunnelEmptyState } from "./funnel-empty-state";
 import {
   FunnelFiltersBar,
@@ -19,8 +20,8 @@ import type { useMetricsFunnel } from "./use-metrics-funnel";
 export function MetricsHeader({ title, subtitle }: { title: string; subtitle: string }) {
   return (
     <header>
-      <h1 className="text-2xl font-bold tracking-tight text-[#1A2B48]">{title}</h1>
-      <p className="mt-1 text-sm text-[#536176]">{subtitle}</p>
+      <h1 className="text-2xl font-bold tracking-tight text-brand-primary">{title}</h1>
+      <p className="mt-1 text-sm text-brand-muted">{subtitle}</p>
     </header>
   );
 }
@@ -47,24 +48,25 @@ export function FunnelMetadataBar({
   return (
     <details
       data-testid="funnel-metadata-bar"
-      className="rounded-xl border border-[#1A2B48]/10 bg-white px-4 py-2.5 text-xs text-[#536176] shadow-xs"
+      className="group rounded-lg border border-brand-primary/10 bg-white px-4 py-2.5 text-xs text-brand-muted"
     >
-      <summary className="w-fit cursor-pointer rounded-sm font-medium text-[#1A2B48] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#147560]">
+      <summary className={disclosureSummaryClassName}>
         {t.periodDetailsSummary}
+        <DisclosureChevron />
       </summary>
       <div className="flex flex-wrap gap-x-5 gap-y-2 pt-3">
         <div>
-          <span className="font-semibold text-[#1A2B48]">{t.effectivePeriod}: </span>
+          <span className="font-semibold text-brand-primary">{t.effectivePeriod}: </span>
           <span data-testid="funnel-effective-period">{effectivePeriod}</span>
         </div>
         {observation ? (
           <div>
-            <span className="font-semibold text-[#1A2B48]">{t.observedAt}: </span>
+            <span className="font-semibold text-brand-primary">{t.observedAt}: </span>
             <span data-testid="funnel-observation-date">{observation}</span>
           </div>
         ) : null}
         <div>
-          <span className="font-semibold text-[#1A2B48]">{t.timezoneLabel}: </span>
+          <span className="font-semibold text-brand-primary">{t.timezoneLabel}: </span>
           <span data-testid="funnel-timezone">{metadata?.timezone ?? t.unavailable}</span>
         </div>
       </div>
@@ -75,20 +77,17 @@ export function FunnelMetadataBar({
 export function MetricsStepsGrid({ steps }: { steps: FunnelCohort["steps"] }) {
   const t = translations.metrics;
   return (
-    <section aria-label="Detalle de etapas del embudo">
-      <details className="rounded-2xl border border-[#1A2B48]/10 bg-white p-4 shadow-xs sm:p-5">
-        <summary className="w-fit cursor-pointer rounded-sm font-semibold text-[#1A2B48] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#147560]">
+    <section aria-label={t.stepsAriaLabel}>
+      <details className="group rounded-lg border border-brand-primary/10 bg-white p-4 sm:p-5">
+        <summary className={disclosureSummaryClassName}>
           {t.stepsDetailsSummary}
+          <DisclosureChevron />
         </summary>
         <div className="space-y-4 pt-4">
-          <p data-testid="funnel-delays-notice" className="text-xs text-[#536176]">
-            ℹ {t.delays.notice}
+          <FunnelStepsTable steps={steps} />
+          <p data-testid="funnel-delays-notice" className="text-xs text-brand-muted">
+            {t.delays.notice}
           </p>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {steps.map((step, index) => (
-              <FunnelStepCard key={step.stepName} step={step} index={index} totalSteps={steps.length} />
-            ))}
-          </div>
         </div>
       </details>
     </section>
@@ -165,11 +164,6 @@ export function MetricsFunnelContent({
 
   return (
     <div className="space-y-6">
-      <CohortOverview
-        data={data}
-        source={source}
-        hasInsufficientVolume={hasInsufficientVolume}
-      />
       <FunnelFiltersBar
         availableViews={availableViews}
         selectedView={selectedView}
@@ -186,7 +180,12 @@ export function MetricsFunnelContent({
         onApplyFilters={onApplyFilters}
       />
       <FunnelMetadataBar from={effectiveFrom} to={effectiveTo} metadata={metadata} />
-      <p data-testid="funnel-initial-unit" className="text-xs text-[#536176]">
+      <CohortOverview
+        data={data}
+        source={source}
+        hasInsufficientVolume={hasInsufficientVolume}
+      />
+      <p data-testid="funnel-initial-unit" className="text-xs text-brand-muted">
         {t.initialUnitLabel}: {t.source.initialUnit[data.initialUnit]}
       </p>
       {data.steps.length > 0 && (

@@ -50,7 +50,7 @@ export function EvidencePhotoGallery({
                 returnFocusRef.current = event.currentTarget;
                 setSelectedPhoto({ url, altText });
               }}
-              className={`group relative overflow-hidden rounded-xl border border-[#1A2B48]/10 bg-[#F4F1EE] text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147560] ${thumbnailClassName}`.trim()}
+              className={`group relative overflow-hidden rounded-lg border border-brand-primary/10 bg-brand-neutral text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary ${thumbnailClassName}`.trim()}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img

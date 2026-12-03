@@ -20,8 +20,8 @@ function AuditTableEmpty({
 }) {
   const copy = translations.audit;
   return (
-    <div className={`rounded-2xl border border-[#1A2B48]/10 bg-white p-12 text-center shadow-xs ${className}`.trim()}>
-      <p className="text-sm font-medium text-[#536176]">
+    <div className={`rounded-lg border border-brand-primary/10 bg-white p-12 text-center ${className}`.trim()}>
+      <p className="text-sm font-medium text-brand-muted">
         {emptyMessage ?? copy.table.empty}
       </p>
     </div>
@@ -55,29 +55,29 @@ function AuditTableRow({
       tabIndex={onSelectEntry ? 0 : undefined}
       className={`transition-colors hover:bg-[#F9F8F6] ${onSelectEntry ? "cursor-pointer focus:bg-[#F9F8F6] focus:outline-hidden" : ""}`}
     >
-      <td className="whitespace-nowrap px-4 py-3.5 text-[#536176]">
+      <td className="whitespace-nowrap px-4 py-3.5 text-brand-muted">
         {formatAuditDateTime(entry.occurredOn)}
       </td>
-      <td className="px-4 py-3.5 font-medium text-[#1A2B48]">
+      <td className="px-4 py-3.5 font-medium text-brand-primary">
         {entry.operatorName ? (
           <>
             <span className="block">{entry.operatorName}</span>
-            <span className="block text-xs font-normal text-[#536176]">{copy.detail.operatorId}: {entry.operatorId}</span>
+            <span className="block text-xs font-normal text-brand-muted">{copy.detail.operatorId}: {entry.operatorId}</span>
           </>
         ) : entry.operatorId}
       </td>
-      <td className="whitespace-nowrap px-4 py-3.5 text-[#1A2B48]">
+      <td className="whitespace-nowrap px-4 py-3.5 text-brand-primary">
         {formatAuditResource(entry.resourceType, entry.resourceId, copy.notAvailable)}
       </td>
       <td className="whitespace-nowrap px-4 py-3.5">
-        <span className="inline-flex items-center rounded-md border border-[#1A2B48]/15 bg-[#F4F1EE] px-2 py-0.5 text-xs font-medium text-[#1A2B48]">
+        <span className="inline-flex items-center rounded-md border border-brand-primary/15 bg-brand-neutral px-2 py-0.5 text-xs font-medium text-brand-primary">
           {actionLabel}
         </span>
       </td>
-      <td className="whitespace-nowrap px-4 py-3.5 text-[#1A2B48]">
+      <td className="whitespace-nowrap px-4 py-3.5 text-brand-primary">
         {resultLabel}
       </td>
-      <td className="max-w-md px-4 py-3.5 text-[#536176] break-words">
+      <td className="max-w-md px-4 py-3.5 text-brand-muted break-words">
         {entry.reason || copy.notAvailable}
       </td>
     </tr>
@@ -97,9 +97,9 @@ export function AuditTable({
   }
 
   return (
-    <div className={`overflow-x-auto rounded-2xl border border-[#1A2B48]/10 bg-white shadow-xs ${className}`.trim()}>
-      <table aria-label={copy.table.ariaLabel} className="min-w-full divide-y divide-[#1A2B48]/10 text-left text-sm">
-        <thead className="bg-[#F8F7F5] text-xs font-semibold uppercase tracking-wider text-[#536176]">
+    <div className={`overflow-x-auto rounded-lg border border-brand-primary/10 bg-white ${className}`.trim()}>
+      <table aria-label={copy.table.ariaLabel} className="min-w-full divide-y divide-brand-primary/10 text-left text-sm">
+        <thead className="admin-table-heading">
           <tr>
             <th scope="col" className="px-4 py-3.5">{copy.table.date}</th>
             <th scope="col" className="px-4 py-3.5">{copy.table.operator}</th>
@@ -109,7 +109,7 @@ export function AuditTable({
             <th scope="col" className="px-4 py-3.5">{copy.table.reason}</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-[#1A2B48]/5">
+        <tbody className="divide-y divide-brand-primary/5">
           {entries.map((entry) => (
             <AuditTableRow
               key={entry.id}

@@ -15,16 +15,16 @@ export interface ClaimDetailViewProps {
 }
 
 const statusStyles: Record<ClaimStatus, string> = {
-  open: "bg-blue-50 text-blue-700 border-blue-200",
-  in_review: "bg-amber-50 text-amber-700 border-amber-200",
-  resolved: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  dismissed: "bg-slate-100 text-slate-700 border-slate-300",
+  open: "border-brand-primary/15 bg-brand-neutral text-brand-primary",
+  in_review: "border-brand-tertiary/60 bg-brand-tertiary-soft text-brand-tertiary-fg",
+  resolved: "border-brand-secondary/25 bg-brand-secondary/10 text-brand-secondary-hover",
+  dismissed: "border-brand-border bg-white text-brand-muted",
 };
 
 const urgencyStyles: Record<ClaimUrgency, string> = {
-  high: "bg-rose-50 text-rose-700 border-rose-200",
-  medium: "bg-amber-50 text-amber-700 border-amber-200",
-  low: "bg-slate-100 text-slate-600 border-slate-200",
+  high: "border-red-200 bg-red-50 text-red-700",
+  medium: "border-brand-tertiary/60 bg-brand-tertiary-soft text-brand-tertiary-fg",
+  low: "border-brand-border bg-white text-brand-muted",
 };
 
 function formatDate(isoOrDate: string): string {
@@ -59,7 +59,7 @@ function ClaimHeaderActions({
           type="button"
           onClick={onOpenResolutionModal}
           data-testid="resolve-claim-button"
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#147560] px-3.5 py-1.5 text-xs font-semibold text-white shadow-2xs transition-colors hover:bg-[#105F4E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147560]"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-brand-secondary px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-brand-secondary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
         >
           {copy.detail.resolveButton}
         </button>
@@ -67,14 +67,14 @@ function ClaimHeaderActions({
       <span
         data-testid="claim-status-badge"
         className={`inline-flex items-center rounded-md border px-2.5 py-1 text-xs font-semibold ${
-          statusStyles[claim.status] ?? "bg-slate-50 text-slate-600 border-slate-200"
+          statusStyles[claim.status] ?? "border-brand-border bg-white text-brand-muted"
         }`}
       >
         {statusLabel}
       </span>
       <span
         className={`inline-flex items-center rounded-md border px-2.5 py-1 text-xs font-semibold ${
-          urgencyStyles[claim.urgency ?? "low"] ?? "bg-slate-50 text-slate-600 border-slate-200"
+          urgencyStyles[claim.urgency ?? "low"] ?? "border-brand-border bg-white text-brand-muted"
         }`}
       >
         {copy.table.urgency}: {urgencyLabel}
@@ -97,7 +97,7 @@ function ClaimHeader({
       <div>
         <Link
           href={ROUTES.claims}
-          className="inline-flex items-center gap-2 text-sm font-medium text-[#147560] transition-colors hover:text-[#105F4E]"
+          className="inline-flex items-center gap-2 text-sm font-medium text-brand-secondary transition-colors hover:text-brand-secondary-hover"
         >
           <svg
             aria-hidden="true"
@@ -113,12 +113,12 @@ function ClaimHeader({
         </Link>
       </div>
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-[#1A2B48]/10 pb-4">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-brand-primary/10 pb-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-[#1A2B48]">
+          <h1 className="text-2xl font-semibold tracking-tight text-brand-primary">
             {copy.detail.title} — <span className="font-mono text-xl">{claim.id}</span>
           </h1>
-          <p className="mt-1 text-sm text-[#536176]">{copy.detail.subtitle}</p>
+          <p className="mt-1 text-sm text-brand-muted">{copy.detail.subtitle}</p>
         </div>
 
         <ClaimHeaderActions
@@ -153,19 +153,19 @@ function ClaimParticipantCard({
   const profileRoute = participantProfileRoute(id, type);
 
   return (
-    <div className="rounded-xl border border-[#1A2B48]/10 bg-[#F4F1EE]/20 p-3.5">
-      <span className="text-xs font-medium text-[#536176]">{label}</span>
+    <div className="rounded-lg border border-brand-primary/10 bg-brand-neutral/20 p-3.5">
+      <span className="text-xs font-medium text-brand-muted">{label}</span>
       {profileRoute ? (
         <Link
           href={profileRoute}
-          className="mt-1 block break-words text-sm font-semibold text-[#147560] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147560]"
+          className="mt-1 block break-words text-sm font-semibold text-brand-secondary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
         >{displayName}</Link>
       ) : (
-        <p className="mt-1 break-words text-sm font-semibold text-[#1A2B48]">{displayName}</p>
+        <p className="mt-1 break-words text-sm font-semibold text-brand-primary">{displayName}</p>
       )}
-      {email && email !== name && <p className="break-words text-xs text-[#536176]">{email}</p>}
-      {id && <p className="text-xs text-[#536176]">{`${copy.detail.participantId}: ${id}`}</p>}
-      {type && <span className="text-xs text-[#536176]">({copy.claimantType[type] ?? type})</span>}
+      {email && email !== name && <p className="break-words text-xs text-brand-muted">{email}</p>}
+      {id && <p className="text-xs text-brand-muted">{`${copy.detail.participantId}: ${id}`}</p>}
+      {type && <span className="text-xs text-brand-muted">({copy.claimantType[type] ?? type})</span>}
     </div>
   );
 }
@@ -174,8 +174,8 @@ function ClaimPartiesCard({ claim }: { claim: ClaimDetailViewModel }) {
   const copy = translations.claims;
 
   return (
-    <div className="rounded-2xl border border-[#1A2B48]/10 bg-white p-6 shadow-xs">
-      <h2 className="text-base font-semibold text-[#1A2B48]">{copy.detail.parties}</h2>
+    <div className="rounded-lg border border-brand-primary/10 bg-white p-6">
+      <h2 className="text-base font-semibold text-brand-primary">{copy.detail.parties}</h2>
       <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <ClaimParticipantCard
           label={copy.detail.claimant}
@@ -191,13 +191,13 @@ function ClaimPartiesCard({ claim }: { claim: ClaimDetailViewModel }) {
           name={claim.respondentName}
           email={claim.respondentEmail}
         />
-        <div className="rounded-xl border border-[#1A2B48]/10 bg-[#F4F1EE]/20 p-3.5">
-          <span className="text-xs font-medium text-[#536176]">{copy.detail.category}</span>
-          <p className="mt-1 text-sm font-semibold text-[#1A2B48]">{claim.categoryName ?? copy.notAvailable}</p>
+        <div className="rounded-lg border border-brand-primary/10 bg-brand-neutral/20 p-3.5">
+          <span className="text-xs font-medium text-brand-muted">{copy.detail.category}</span>
+          <p className="mt-1 text-sm font-semibold text-brand-primary">{claim.categoryName ?? copy.notAvailable}</p>
         </div>
-        <div className="rounded-xl border border-[#1A2B48]/10 bg-[#F4F1EE]/20 p-3.5">
-          <span className="text-xs font-medium text-[#536176]">{copy.detail.createdAt}</span>
-          <p className="mt-1 text-sm font-semibold text-[#1A2B48]">{formatDate(claim.createdAt)}</p>
+        <div className="rounded-lg border border-brand-primary/10 bg-brand-neutral/20 p-3.5">
+          <span className="text-xs font-medium text-brand-muted">{copy.detail.createdAt}</span>
+          <p className="mt-1 text-sm font-semibold text-brand-primary">{formatDate(claim.createdAt)}</p>
         </div>
       </div>
     </div>
@@ -210,16 +210,16 @@ function ClaimConflictSection({ claim }: { claim: ClaimDetailViewModel }) {
   return (
     <section
       aria-label={copy.description}
-      className="rounded-2xl border border-[#1A2B48]/10 bg-white p-6 shadow-xs"
+      className="rounded-lg border border-brand-primary/10 bg-white p-6"
     >
       <div className="space-y-3">
         <div className="flex items-center gap-2">
           <span className="inline-flex size-2 rounded-full bg-rose-500" />
-          <h2 className="text-base font-semibold text-[#1A2B48]">{(translations.claims.reasons as Record<string, string>)[claim.claimReason] ?? claim.claimReason}</h2>
+          <h2 className="text-base font-semibold text-brand-primary">{(translations.claims.reasons as Record<string, string>)[claim.claimReason] ?? claim.claimReason}</h2>
         </div>
         <div
           data-testid="claim-description"
-          className="rounded-xl border border-[#1A2B48]/10 bg-[#F4F1EE]/30 p-4 text-sm leading-relaxed text-[#1A2B48] whitespace-pre-line"
+          className="rounded-lg border border-brand-primary/10 bg-brand-neutral/30 p-4 text-sm leading-relaxed text-brand-primary whitespace-pre-line"
         >
           {claim.description}
         </div>
@@ -238,17 +238,17 @@ function ClaimResolutionCard({ resolution }: { resolution: ClaimResolution }) {
     <section
       aria-label={copy.detail.resolutionTitle}
       data-testid="claim-resolution-card"
-      className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-6 shadow-xs"
+      className="rounded-lg border border-brand-secondary/25 bg-brand-secondary/5 p-6"
     >
-      <h2 className="text-base font-semibold text-[#1A2B48]">{copy.detail.resolutionTitle}</h2>
+      <h2 className="text-base font-semibold text-brand-primary">{copy.detail.resolutionTitle}</h2>
       <div className="mt-4 space-y-3">
         <div>
-          <span className="text-xs font-medium text-[#536176]">{resCopy.typeLabel}</span>
-          <p className="text-sm font-semibold text-[#1A2B48]">{typeLabel}</p>
+          <span className="text-xs font-medium text-brand-muted">{resCopy.typeLabel}</span>
+          <p className="text-sm font-semibold text-brand-primary">{typeLabel}</p>
         </div>
         <div>
-          <span className="text-xs font-medium text-[#536176]">{resCopy.reasonLabel}</span>
-          <p className="mt-1 text-sm text-[#1A2B48] whitespace-pre-line rounded-lg border border-[#1A2B48]/10 bg-white p-3">
+          <span className="text-xs font-medium text-brand-muted">{resCopy.reasonLabel}</span>
+          <p className="mt-1 text-sm text-brand-primary whitespace-pre-line rounded-lg border border-brand-primary/10 bg-white p-3">
             {resolution.reason}
           </p>
         </div>
@@ -270,7 +270,7 @@ export function ClaimDetailView({
         <div
           role="status"
           data-testid="claim-resolution-success"
-          className="rounded-2xl border border-emerald-300 bg-emerald-50 p-4 text-sm font-medium text-emerald-900 shadow-2xs"
+          className="rounded-lg border border-brand-secondary/40 bg-brand-secondary/10 p-4 text-sm font-medium text-brand-secondary-hover"
         >
           {successMessage}
         </div>

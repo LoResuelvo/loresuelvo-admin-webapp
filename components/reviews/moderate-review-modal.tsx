@@ -42,7 +42,7 @@ function CategorySelect({ id, errorId, value, error, disabled, onChange }: Categ
   const copy = translations.moderation;
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className="block text-sm font-medium text-[#1A2B48]">{copy.modal.categoryLabel}</label>
+      <label htmlFor={id} className="block text-sm font-medium text-brand-primary">{copy.modal.categoryLabel}</label>
       <select
         id={id}
         value={value}
@@ -50,8 +50,8 @@ function CategorySelect({ id, errorId, value, error, disabled, onChange }: Categ
         disabled={disabled}
         aria-invalid={error ? "true" : undefined}
         aria-describedby={error ? errorId : undefined}
-        className={`w-full rounded-xl border bg-white px-3 py-2 text-sm text-[#1A2B48] transition-colors focus:outline-none focus:ring-2 focus:ring-[#147560] disabled:bg-gray-100 ${
-          error ? "border-rose-500" : "border-[#1A2B48]/20"
+        className={`w-full rounded-lg border bg-white px-3 py-2 text-sm text-brand-primary transition-colors focus:outline-none focus:ring-2 focus:ring-brand-secondary disabled:bg-gray-100 ${
+          error ? "border-rose-500" : "border-brand-primary/20"
         }`}
       >
         <option value="">{copy.modal.categoryPlaceholder}</option>
@@ -80,14 +80,14 @@ function ModalFooter({ action, isSubmitting, isLoadingDetail, canSubmit, onCance
         type="button"
         onClick={onCancel}
         disabled={isSubmitting}
-        className="rounded-xl border border-[#1A2B48]/20 px-4 py-2 text-sm font-medium text-[#1A2B48] transition-colors hover:bg-[#F4F1EE] disabled:opacity-50"
+        className="rounded-lg border border-brand-primary/20 px-4 py-2 text-sm font-medium text-brand-primary transition-colors hover:bg-brand-neutral disabled:opacity-50"
       >
         {copy.modal.cancel}
       </button>
       <button
         type="submit"
         disabled={isSubmitting || isLoadingDetail || !canSubmit}
-        className="rounded-xl bg-[#147560] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#105F4E] disabled:opacity-50"
+        className="rounded-lg bg-brand-secondary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-secondary-hover disabled:opacity-50"
       >
         {isSubmitting
           ? action === "hide" ? copy.modal.submitting : copy.modal.restoring
@@ -170,7 +170,7 @@ function ModerateReviewForm({
       {error && (
         <div
           role="alert"
-          className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700"
+          className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700"
         >
           <span>{error}</span>
           {onRetry || review ? (
@@ -186,7 +186,7 @@ function ModerateReviewForm({
         </div>
       )}
       {isLoadingDetail && (
-        <div role="status" className="rounded-xl bg-[#F4F1EE]/60 p-4 text-sm text-[#536176]">
+        <div role="status" className="rounded-lg bg-brand-neutral/60 p-4 text-sm text-brand-muted">
           {translations.moderation.modal.loadingDetail}
         </div>
       )}

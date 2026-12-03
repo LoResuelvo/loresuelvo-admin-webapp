@@ -1,6 +1,6 @@
 export const moderationTranslations = {
-  title: "Moderación de Reseñas",
-  subtitle: "Supervisión de reseñas y comentarios reportados por la comunidad",
+  title: "Moderación de reseñas",
+  subtitle: "Reseñas publicadas y reportes para revisar",
   table: {
     ariaLabel: "Listado de reseñas para moderación",
     participants: "Participantes",
@@ -17,6 +17,7 @@ export const moderationTranslations = {
     emptyFiltered: "No se encontraron reseñas con los filtros aplicados",
     emptyReported: "No hay reportes pendientes para revisar. Podés ver todas las reseñas en la pestaña Todas.",
     noReason: "Sin reportes pendientes",
+    ratingLabel: "Calificación: {rating} de 5",
   },
   status: {
     hidden: "Ocultada",
@@ -74,7 +75,7 @@ export const moderationTranslations = {
     operatorId: "ID de operador",
     categoryLabel: "Categoría de infracción",
     reasonLabel: "Motivo detallado",
-    categoryPlaceholder: "Selecciona una categoría",
+    categoryPlaceholder: "Seleccioná una categoría",
     cancel: "Cancelar",
     confirm: "Ocultar reseña",
     restoreConfirm: "Restablecer visibilidad",
@@ -85,12 +86,13 @@ export const moderationTranslations = {
     },
   },
   feedback: {
+    dismiss: "Cerrar notificación",
     hiddenSuccess: "La reseña ha sido ocultada correctamente",
     restoredSuccess: "La visibilidad de la reseña ha sido restablecida",
   },
   loading: "Cargando reseñas...",
   loadingComments: "Cargando comentarios...",
-  forbidden: "Acceso restringido: no posee permisos para consultar o moderar reseñas",
+  forbidden: "Acceso restringido: no tenés permisos para consultar o moderar reseñas",
   conflict: "La reseña cambió desde que se cargó. Cerrá el formulario, actualizá el listado e intentá nuevamente.",
   invalidModeration: "Revisá la categoría de infracción y los datos de la reseña.",
   detail: {

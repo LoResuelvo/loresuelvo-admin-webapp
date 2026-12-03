@@ -72,7 +72,25 @@ describe("FunnelFiltersBar", () => {
     expect(handleCategoryChange).toHaveBeenCalledWith(47);
   });
 
-  it("renders date inputs and calls change handlers", () => {
+  it("shows the date range only when the custom period is selected", () => {
+    const handlePeriodChange = vi.fn();
+    render(<FunnelFiltersBar selectedPeriod="7d" onPeriodChange={handlePeriodChange} />);
+
+    expect(screen.queryByLabelText("Fecha desde")).not.toBeInTheDocument();
+
+    const select = screen.getByRole("combobox", { name: "Rango temporal" });
+    fireEvent.change(select, { target: { value: "custom" } });
+
+    expect(select).toHaveValue("custom");
+    expect(screen.getByLabelText("Fecha desde")).toBeInTheDocument();
+    expect(handlePeriodChange).not.toHaveBeenCalled();
+
+    fireEvent.change(select, { target: { value: "30d" } });
+    expect(screen.queryByLabelText("Fecha desde")).not.toBeInTheDocument();
+    expect(handlePeriodChange).toHaveBeenCalledWith("30d");
+  });
+
+  it("renders date inputs as dd/mm/aaaa and emits YYYY-MM-DD", () => {
     const handleFromChange = vi.fn();
     const handleToChange = vi.fn();
     render(
@@ -84,13 +102,14 @@ describe("FunnelFiltersBar", () => {
       />,
     );
 
+    fireEvent.change(screen.getByRole("combobox", { name: "Rango temporal" }), { target: { value: "custom" } });
     const fromInput = screen.getByLabelText("Fecha desde");
     const toInput = screen.getByLabelText("Fecha hasta");
 
-    expect(fromInput).toHaveValue("2026-08-01");
-    expect(toInput).toHaveValue("2026-08-31");
+    expect(fromInput).toHaveValue("01/08/2026");
+    expect(toInput).toHaveValue("31/08/2026");
 
-    fireEvent.change(fromInput, { target: { value: "2026-09-01" } });
+    fireEvent.change(fromInput, { target: { value: "01/09/2026" } });
     expect(handleFromChange).toHaveBeenCalledWith("2026-09-01");
 
     fireEvent.change(toInput, { target: { value: "2026-09-30" } });

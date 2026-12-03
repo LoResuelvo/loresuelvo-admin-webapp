@@ -1,44 +1,25 @@
 import { translations } from "@/infrastructure/i18n/translations";
-import type { ActionResponsible } from "@/domain/operations/operation-summary";
+import type { ActionResponsible, NextActionOwner } from "@/domain/operations/operation-summary";
+import { EmptyValue } from "@/components/ui/empty-value";
 
 export type { ActionResponsible };
 
 export interface ResponsibleBadgeProps {
-  responsible: ActionResponsible | null;
+  owner: NextActionOwner | null;
   className?: string;
 }
 
-const responsibleConfig: Record<
-  ActionResponsible,
-  { label: string; container: string }
-> = {
-  consumer: {
-    label: "Cliente",
-    container: "text-[#536176]",
-  },
-  provider: {
-    label: "Prestador",
-    container: "text-[#536176]",
-  },
-  platform: {
-    label: "Plataforma",
-    container: "text-[#536176]",
-  },
-  none: {
-    label: "—",
-    container: "text-[#536176]",
-  },
-};
-
-export function ResponsibleBadge({ responsible, className = "" }: ResponsibleBadgeProps) {
-  const config = (responsible ? responsibleConfig[responsible] : undefined) ?? responsibleConfig.none;
-
+export function ResponsibleBadge({ owner, className = "" }: ResponsibleBadgeProps) {
   return (
     <span
       data-testid="responsible-badge"
-      className={`inline-flex items-center text-xs font-medium ${config.container} ${className}`.trim()}
+      className={`inline-flex items-center text-xs font-medium text-brand-muted ${className}`.trim()}
     >
-      {responsible === null ? translations.operations.unavailable : config.label}
+      {owner === null ? (
+        <EmptyValue label={translations.operations.unavailable} />
+      ) : (
+        translations.operations.responsible[owner]
+      )}
     </span>
   );
 }

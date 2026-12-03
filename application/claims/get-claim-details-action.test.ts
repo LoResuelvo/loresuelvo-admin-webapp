@@ -60,7 +60,7 @@ describe("getClaimDetailsAction", () => {
 
     expect(result).toEqual({
       success: false,
-      error: "No posees permisos suficientes para gestionar reclamos.",
+      error: "No tenés permisos para gestionar reclamos.",
       isForbidden: true,
     });
   });

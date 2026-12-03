@@ -1,10 +1,39 @@
+import type { ReactNode } from "react";
 import { translations } from "@/infrastructure/i18n/translations";
+import { statusBadgeBaseClass, statusToneBadgeClass, type StatusTone } from "@/components/ui/status-tone";
+import { formatDate } from "@/lib/date-format";
 
 export interface OperationalConditionsPanelProps {
   identityVerification: { status: string; verifiedAt?: string };
   paymentConnection: { isConnected: boolean; accountId?: string; canReceivePayments: boolean | null };
   coverageZones: Array<{ id: number; name: string; isActive: boolean }>;
   calendarConnection: { status: "connected" | "disconnected" | string };
+}
+
+type IdentityNextStep = keyof typeof translations.users.diagnostic.conditions.identity.nextStep;
+
+const identityNextSteps: Record<string, { step: IdentityNextStep; tone: StatusTone }> = {
+  approved: { step: "approved", tone: "success" },
+  in_review: { step: "inReview", tone: "pending" },
+  pending: { step: "inReview", tone: "pending" },
+  in_progress: { step: "inProgress", tone: "info" },
+  resubmitted: { step: "inProgress", tone: "pending" },
+  awaiting_user: { step: "start", tone: "pending" },
+  not_started: { step: "start", tone: "neutral" },
+  unverified: { step: "start", tone: "neutral" },
+  declined: { step: "retry", tone: "danger" },
+  rejected: { step: "retry", tone: "danger" },
+  abandoned: { step: "retry", tone: "neutral" },
+  expired: { step: "retry", tone: "danger" },
+  kyc_expired: { step: "retry", tone: "danger" },
+};
+
+function ConditionCardTitle({ children }: { children: string }) {
+  return <span className="text-xs font-medium text-brand-muted">{children}</span>;
+}
+
+function ConditionBadge({ tone, children }: { tone: StatusTone; children: ReactNode }) {
+  return <span className={`${statusBadgeBaseClass} ${statusToneBadgeClass[tone]}`}>{children}</span>;
 }
 
 function IdentityConditionCard({
@@ -15,45 +44,26 @@ function IdentityConditionCard({
   verifiedAt?: string;
 }) {
   const copy = translations.users.diagnostic.conditions.identity;
-  const isApproved = status === "approved";
   const label =
     status in copy.status
       ? copy.status[status as keyof typeof copy.status]
       : status;
-
-  const subtitle =
-    status === "approved"
-      ? copy.verifiedTitle
-      : status === "in_review" || status === "pending"
-        ? copy.inReviewTitle
-        : status === "unverified"
-          ? copy.unverifiedTitle
-          : copy.pendingTitle;
+  const { step, tone } = identityNextSteps[status] ?? { step: "start", tone: "neutral" };
 
   return (
-    <div className="flex flex-col justify-between rounded-xl border border-[#1A2B48]/10 bg-white p-5 shadow-2xs">
+    <div className="flex flex-col justify-between rounded-lg border border-brand-primary/10 bg-white p-5">
       <div>
         <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#1A2B48]/60">
-            {copy.title}
-          </span>
-          <span
-            className={`inline-flex items-center rounded-full px-2.5 py-0.5 font-medium text-xs ${
-              isApproved
-                ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                : "bg-amber-50 text-amber-700 border border-amber-200"
-            }`}
-          >
-            {label}
-          </span>
+          <ConditionCardTitle>{copy.title}</ConditionCardTitle>
+          <ConditionBadge tone={tone}>{label}</ConditionBadge>
         </div>
-        <p className="mt-3 text-sm font-semibold text-[#1A2B48]">
-          {subtitle}
+        <p className="mt-3 text-sm font-semibold text-brand-primary">
+          {copy.nextStep[step]}
         </p>
       </div>
       {verifiedAt && (
-        <span className="mt-4 text-xs text-[#536176]">
-          {copy.verifiedAtLabel}: {new Date(verifiedAt).toLocaleDateString("es-AR")}
+        <span className="mt-4 text-xs text-brand-muted">
+          {copy.verifiedAtLabel}: {formatDate(verifiedAt)}
         </span>
       )}
     </div>
@@ -71,38 +81,30 @@ function PaymentConditionCard({
   return (
     <div
       data-testid="payments-condition-card"
-      className={`flex flex-col justify-between rounded-xl border p-5 shadow-2xs ${
+      className={`flex flex-col justify-between rounded-lg border p-5 ${
         isConnected
-          ? "border-[#1A2B48]/10 bg-white"
+          ? "border-brand-primary/10 bg-white"
           : "border-red-200 bg-red-50/50"
       }`}
     >
       <div>
         <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#1A2B48]/60">
-            {copy.title}
-          </span>
-          <span
-            className={`inline-flex items-center rounded-full px-2.5 py-0.5 font-medium text-xs ${
-              isConnected
-                ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                : "bg-red-100 text-red-800 border border-red-200"
-            }`}
-          >
+          <ConditionCardTitle>{copy.title}</ConditionCardTitle>
+          <ConditionBadge tone={isConnected ? "success" : "danger"}>
             {isConnected ? copy.connected : copy.disconnected}
-          </span>
+          </ConditionBadge>
         </div>
 
         <p
           className={`mt-3 text-sm font-semibold ${
-            canReceivePayments !== false ? "text-[#1A2B48]" : "text-red-700"
+            canReceivePayments !== false ? "text-brand-primary" : "text-red-700"
           }`}
         >
           {canReceivePayments === null ? copy.capacityUnknown : canReceivePayments ? copy.canReceivePayments : copy.cannotReceivePayments}
         </p>
       </div>
 
-      <div className="mt-4 text-xs text-[#536176]">
+      <div className="mt-4 text-xs text-brand-muted">
         {isConnected && accountId ? (
           <span>
             {copy.accountLabel}: <strong className="font-mono">{accountId}</strong>
@@ -125,22 +127,18 @@ function ZonesConditionCard({
   return (
     <div
       data-testid="zones-condition-card"
-      className="flex flex-col justify-between rounded-xl border border-[#1A2B48]/10 bg-white p-5 shadow-2xs"
+      className="flex flex-col justify-between rounded-lg border border-brand-primary/10 bg-white p-5"
     >
       <div>
         <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#1A2B48]/60">
-            {copy.title}
-          </span>
-          <span className="inline-flex items-center rounded-full bg-blue-50 px-2.5 py-0.5 font-medium text-xs text-blue-700 border border-blue-200">
+          <ConditionCardTitle>{copy.title}</ConditionCardTitle>
+          <ConditionBadge tone={activeCount > 0 ? "success" : "neutral"}>
             {activeCount} {copy.active.toLowerCase()}
             {activeCount !== 1 ? "s" : ""}
-          </span>
+          </ConditionBadge>
         </div>
-        <p className="mt-3 text-sm font-semibold text-[#1A2B48]">
-          {totalCount > 0
-            ? `${activeCount} de ${totalCount} ${copy.configured}`
-            : copy.noZones}
+        <p className="mt-3 text-sm font-semibold text-brand-primary">
+          {totalCount > 0 ? copy.receivesIn(activeCount, totalCount) : copy.noZones}
         </p>
       </div>
 
@@ -150,16 +148,14 @@ function ZonesConditionCard({
             <li
               key={zone.id}
               data-zone-active={zone.isActive ? "true" : "false"}
-              className="flex items-center justify-between gap-2 rounded-md bg-gray-50/80 px-2.5 py-1 text-xs"
+              className="flex items-center justify-between gap-2 rounded-md bg-brand-neutral/60 px-2.5 py-1 text-xs"
             >
-              <span className={`font-medium ${zone.isActive ? "text-[#1A2B48]" : "text-[#536176]"}`}>
+              <span className={`font-medium ${zone.isActive ? "text-brand-primary" : "text-brand-muted"}`}>
                 {zone.name}
               </span>
               <span
-                className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium ${
-                  zone.isActive
-                    ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                    : "bg-gray-100 text-gray-500 border border-gray-200"
+                className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium ${
+                  statusToneBadgeClass[zone.isActive ? "success" : "neutral"]
                 }`}
               >
                 {zone.isActive ? copy.active : copy.inactive}
@@ -179,32 +175,19 @@ function CalendarConditionCard({
 }) {
   const copy = translations.users.diagnostic.conditions.calendar;
   const isConnected = status === "connected";
+  const needsAuthorization = status === "action_required";
 
   return (
-    <div className="flex flex-col justify-between rounded-xl border border-[#1A2B48]/10 bg-white p-5 shadow-2xs">
-      <div>
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#1A2B48]/60">
-            {copy.title}
-          </span>
-          <span
-            className={`inline-flex items-center rounded-full px-2.5 py-0.5 font-medium text-xs ${
-              isConnected
-                ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                : "bg-gray-100 text-gray-700 border border-gray-200"
-            }`}
-          >
-            {isConnected ? copy.connected : status === "action_required" ? copy.actionRequired : copy.disconnected}
-          </span>
-        </div>
-        <p className="mt-3 text-sm font-semibold text-[#1A2B48]">
-          {isConnected ? copy.linked : copy.unlinked}
-        </p>
+    <div className="flex flex-col justify-between rounded-lg border border-brand-primary/10 bg-white p-5">
+      <div className="flex items-center justify-between">
+        <ConditionCardTitle>{copy.title}</ConditionCardTitle>
+        <ConditionBadge tone={isConnected ? "success" : needsAuthorization ? "pending" : "neutral"}>
+          {isConnected ? copy.connected : needsAuthorization ? copy.actionRequired : copy.disconnected}
+        </ConditionBadge>
       </div>
-
-      <span className="mt-4 text-xs text-[#536176]">
-        {status === "action_required" ? copy.actionRequired : isConnected ? copy.connected : copy.disconnected}
-      </span>
+      <p className="mt-3 text-sm font-semibold text-brand-primary">
+        {isConnected ? copy.linked : needsAuthorization ? copy.reauthorize : copy.unlinked}
+      </p>
     </div>
   );
 }
@@ -225,7 +208,7 @@ export function OperationalConditionsPanel({
     >
       <h2
         id="operational-conditions-title"
-        className="text-lg font-semibold tracking-tight text-[#1A2B48]"
+        className="text-lg font-semibold tracking-tight text-brand-primary"
       >
         {copy.title}
       </h2>

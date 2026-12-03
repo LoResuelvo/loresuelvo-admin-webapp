@@ -8,8 +8,8 @@ import {
 
 describe("formatDurationMinutes", () => {
   it("formats null or undefined as dash", () => {
-    expect(formatDurationMinutes(null)).toBe("-");
-    expect(formatDurationMinutes(undefined)).toBe("-");
+    expect(formatDurationMinutes(null)).toBe("—");
+    expect(formatDurationMinutes(undefined)).toBe("—");
   });
 
   it("formats minutes below 60", () => {
@@ -85,7 +85,7 @@ describe("formatEffectivePeriod", () => {
   });
 
   it("handles null or undefined dates", () => {
-    expect(formatEffectivePeriod(null, null)).toBe("-");
+    expect(formatEffectivePeriod(null, null)).toBe("—");
   });
 });
 

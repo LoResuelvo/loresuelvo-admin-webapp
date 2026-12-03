@@ -44,4 +44,10 @@ describe("OperationOrderCard", () => {
     expect(statusBadges.length).toBeGreaterThanOrEqual(1);
     expect(screen.queryByText("awaiting_payment")).not.toBeInTheDocument();
   });
+
+  it("renders the scheduled date in lowercase with a 24 h clock in Argentina time", () => {
+    render(<OperationOrderCard order={{ ...sampleOrder, scheduledFor: "2026-10-13T20:15:00Z" }} />);
+
+    expect(screen.getByText("martes 13 de octubre de 2026, 17:15")).toBeInTheDocument();
+  });
 });

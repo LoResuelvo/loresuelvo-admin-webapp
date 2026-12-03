@@ -1,21 +1,14 @@
 import type { ProposalDetail } from "@/domain/operations/unified-operation-detail";
 import { Money } from "@/domain/shared/Money";
 import { translations } from "@/infrastructure/i18n/translations";
+import { formatDateTime } from "@/lib/date-format";
 
 export interface OperationProposalCardProps {
   readonly proposals?: readonly ProposalDetail[];
 }
 
 function formatDate(isoString: string): string {
-  if (!isoString) return "";
-  try {
-    const date = new Date(isoString);
-    return new Intl.DateTimeFormat("es-AR", {
-      dateStyle: "medium",
-    }).format(date);
-  } catch {
-    return isoString;
-  }
+  return isoString ? formatDateTime(isoString) : "";
 }
 
 function formatCents(cents: number): string {
@@ -26,19 +19,13 @@ function formatCents(cents: number): string {
   }
 }
 
-function ProposalCardHeader({ status }: { status: string }) {
+function ProposalCardHeader() {
   const copy = translations.operations.proposal;
-  const statusLabel = copy.status[status as keyof typeof copy.status] ?? status;
 
   return (
-    <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1A2B48]/10 pb-4">
-      <div>
-        <h2 className="text-base font-semibold text-[#1A2B48]">{copy.title}</h2>
-        <p className="mt-0.5 text-xs text-[#536176]">{copy.subtitle}</p>
-      </div>
-      <span className="inline-flex items-center rounded-sm bg-[#f1f3f5] px-3 py-1 text-xs font-semibold text-[#147560]">
-        {statusLabel}
-      </span>
+    <header className="border-b border-brand-primary/10 pb-4">
+      <h2 className="text-base font-semibold text-brand-primary">{copy.title}</h2>
+      <p className="mt-0.5 text-xs text-brand-muted">{copy.subtitle}</p>
     </header>
   );
 }
@@ -52,45 +39,45 @@ function ProposalCommercialGrid({ proposal }: { proposal: ProposalDetail }) {
 
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <div className="border-l border-[#dce1e5] pl-4">
-        <span className="text-xs font-medium text-[#536176]">
+      <div className="border-l border-brand-border pl-4">
+        <span className="text-xs font-medium text-brand-muted">
           {copy.totalAmount}
         </span>
-        <p className="mt-1 text-xl font-bold tracking-tight text-[#1A2B48]">
+        <p className="mt-1 text-xl font-bold tracking-tight text-brand-primary">
           {formatCents(proposal.amountCents)}
         </p>
       </div>
 
-      <div className="border-l border-[#dce1e5] pl-4">
-        <span className="text-xs font-medium text-[#536176]">
+      <div className="border-l border-brand-border pl-4">
+        <span className="text-xs font-medium text-brand-muted">
           {copy.bookingDeposit}
         </span>
         <div className="mt-1 flex items-baseline gap-2">
-          <p className="text-xl font-bold tracking-tight text-[#1A2B48]">
+          <p className="text-xl font-bold tracking-tight text-brand-primary">
             {formatCents(proposal.bookingDepositCents)}
           </p>
           {depositPercent > 0 && (
-            <span className="text-xs font-semibold text-[#147560]">
+            <span className="text-xs font-semibold text-brand-secondary">
               ({depositPercent}% {copy.depositPercentage})
             </span>
           )}
         </div>
       </div>
 
-      <div className="border-l border-[#dce1e5] pl-4">
-        <span className="text-xs font-medium text-[#536176]">
+      <div className="border-l border-brand-border pl-4">
+        <span className="text-xs font-medium text-brand-muted">
           {copy.estimatedDuration}
         </span>
-        <p className="mt-1 text-base font-semibold text-[#1A2B48]">
+        <p className="mt-1 text-base font-semibold text-brand-primary">
           {proposal.estimatedDurationMinutes !== undefined ? `${proposal.estimatedDurationMinutes} ${copy.durationMinutes}` : proposal.estimatedDuration || "—"}
         </p>
       </div>
 
-      <div className="border-l border-[#dce1e5] pl-4">
-        <span className="text-xs font-medium text-[#536176]">
+      <div className="border-l border-brand-border pl-4">
+        <span className="text-xs font-medium text-brand-muted">
           {copy.committedDates}
         </span>
-        <p className="mt-1 text-base font-semibold text-[#1A2B48]">
+        <p className="mt-1 text-base font-semibold text-brand-primary">
           {formatDate(proposal.scheduledFor ?? proposal.createdAt) || "—"}
         </p>
       </div>
@@ -102,10 +89,10 @@ function ProposalDescription({ description }: { description: string }) {
   const copy = translations.operations.proposal;
   return (
     <div className="py-2">
-      <h3 className="text-xs font-medium text-[#536176]">
+      <h3 className="text-xs font-medium text-brand-muted">
         {copy.description}
       </h3>
-      <p className="mt-1.5 text-sm leading-relaxed text-[#1A2B48]">{description}</p>
+      <p className="mt-1.5 text-sm leading-relaxed text-brand-primary">{description}</p>
     </div>
   );
 }
@@ -124,7 +111,7 @@ export function OperationProposalCard({ proposals = [] }: OperationProposalCardP
       aria-label={translations.operations.proposal.title}
       className="space-y-4 admin-detail-section"
     >
-      <ProposalCardHeader status={activeProposal.status} />
+      <ProposalCardHeader />
       <ProposalCommercialGrid proposal={activeProposal} />
       {activeProposal.description && (
         <ProposalDescription description={activeProposal.description} />

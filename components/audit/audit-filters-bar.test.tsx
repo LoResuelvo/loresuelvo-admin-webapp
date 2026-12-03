@@ -56,9 +56,9 @@ describe("AuditFiltersBar", () => {
     expect(fromInput).toBeInTheDocument();
     expect(toInput).toBeInTheDocument();
 
-    await user.type(fromInput, "2026-09-01");
+    await user.type(fromInput, "01/09/2026");
     expect(handleChange).toHaveBeenCalledWith({ from: "2026-09-01", to: "" });
-    await user.type(toInput, "2026-09-20");
+    await user.type(toInput, "20/09/2026");
     expect(handleChange).toHaveBeenCalledWith({ from: "", to: "2026-09-20" });
   });
 

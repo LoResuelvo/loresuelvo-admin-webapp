@@ -73,7 +73,7 @@ describe("OperationsInboxClient", () => {
       expect(screen.getByRole("table")).toBeInTheDocument();
     });
 
-    expect(screen.getByRole("combobox", { name: "Alerta Operativa" })).toBeInTheDocument();
+    expect(screen.getByRole("combobox", { name: "Alerta operativa" })).toBeInTheDocument();
     expect(screen.getByRole("combobox", { name: "Rubro" })).toBeInTheDocument();
     expect(screen.getByRole("searchbox", { name: "Buscar participante" })).toBeInTheDocument();
     expect(screen.getByText("Juan Pérez")).toBeInTheDocument();
@@ -92,7 +92,7 @@ describe("OperationsInboxClient", () => {
       expect(screen.getByRole("table")).toBeInTheDocument();
     });
 
-    const select = screen.getByRole("combobox", { name: "Alerta Operativa" });
+    const select = screen.getByRole("combobox", { name: "Alerta operativa" });
     await user.selectOptions(select, "request_pending_over_24h");
 
     expect(actions.getOperationsAction).toHaveBeenCalledWith(
@@ -167,7 +167,7 @@ describe("OperationsInboxClient", () => {
       expect(screen.getByTestId("operations-empty-state")).toBeInTheDocument();
     });
 
-    expect(screen.getByRole("combobox", { name: "Alerta Operativa" })).toBeInTheDocument();
+    expect(screen.getByRole("combobox", { name: "Alerta operativa" })).toBeInTheDocument();
   });
 
   it("renders restricted access alert without retry button when isForbidden is true", async () => {
@@ -192,7 +192,7 @@ describe("OperationsInboxClient", () => {
     vi.mocked(actions.getOperationsAction)
       .mockResolvedValueOnce({
         success: false,
-        error: "Ocurrió un error al cargar las operaciones. Por favor intente nuevamente.",
+        error: "Ocurrió un error al cargar las operaciones. Intentá nuevamente.",
       })
       .mockResolvedValueOnce({
         success: true,

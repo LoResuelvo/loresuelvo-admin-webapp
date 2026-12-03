@@ -12,16 +12,18 @@ import {
 import type { FunnelView } from "./types";
 import type { MetricsViewProps } from "./metrics-view";
 import type { useMetricsFunnel } from "./use-metrics-funnel";
+import { DisclosureChevron, disclosureSummaryClassName } from "./disclosure-chevron";
 
 function ComparisonNotice({ notice }: { notice: string }) {
   const t = translations.metrics;
   return (
     <details
       data-testid="funnel-comparison-notice"
-      className="rounded-xl border border-[#147560]/20 bg-[#147560]/5 p-4 text-sm text-[#1A2B48]"
+      className="group rounded-lg border border-brand-secondary/20 bg-brand-secondary/5 p-4 text-sm text-brand-primary"
     >
-      <summary className="w-fit cursor-pointer rounded-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#147560]">
+      <summary className={disclosureSummaryClassName}>
         {t.comparison.periodDetailsSummary}
+        <DisclosureChevron />
       </summary>
       <p className="pt-2 leading-relaxed">{notice}</p>
     </details>
@@ -141,8 +143,8 @@ export function MetricsComparisonSection({
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-2xl font-bold tracking-tight text-[#1A2B48]">{t.title}</h1>
-        <p className="mt-1 text-sm text-[#536176]">{t.subtitle}</p>
+        <h1 className="text-2xl font-bold tracking-tight text-brand-primary">{t.title}</h1>
+        <p className="mt-1 text-sm text-brand-muted">{t.subtitle}</p>
       </header>
       <MetricsComparisonContent
         comparison={funnel.data.requestComparison}

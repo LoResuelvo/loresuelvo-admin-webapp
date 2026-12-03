@@ -13,12 +13,12 @@ export function FunnelEmptyState({
     <div
       role="status"
       data-testid="funnel-empty-state"
-      className={`rounded-2xl border border-[#1A2B48]/10 bg-white p-12 text-center shadow-xs ${className}`.trim()}
+      className={`rounded-lg border border-brand-primary/10 bg-white px-6 py-8 text-center ${className}`.trim()}
     >
-      <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-[#147560]/10 text-[#147560] mb-4">
+      <div className="mx-auto mb-3 flex size-10 items-center justify-center rounded-full bg-brand-secondary/10 text-brand-secondary">
         <svg
           aria-hidden="true"
-          className="size-6"
+          className="size-5"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -31,9 +31,9 @@ export function FunnelEmptyState({
           />
         </svg>
       </div>
-      <p className="text-base font-semibold text-[#1A2B48]">{message}</p>
-      <p className="mt-1 text-sm text-[#536176]">
-        Ajuste el rango de fechas o los filtros para visualizar la actividad del embudo.
+      <p className="text-base font-semibold text-brand-primary">{message}</p>
+      <p className="mt-1 text-sm text-brand-muted">
+        {translations.metrics.emptyHint}
       </p>
     </div>
   );

@@ -1,5 +1,5 @@
 export const navigationTranslations = {
-  brand: "Lo Resuelvo",
+  brand: "LoResuelvo",
   area: "Administración",
   users: "Usuarios",
   categories: "Rubros",

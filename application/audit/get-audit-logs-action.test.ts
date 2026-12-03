@@ -60,7 +60,7 @@ describe("getAuditLogsAction", () => {
 
     expect(result).toEqual({
       success: false,
-      error: "No posees permisos suficientes para acceder a la consola de auditoría.",
+      error: "No tenés permisos para acceder a la consola de auditoría.",
       isForbidden: true,
     });
   });

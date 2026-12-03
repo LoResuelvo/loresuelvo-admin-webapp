@@ -50,7 +50,7 @@ function SearchIcon() {
   return (
     <svg
       aria-hidden="true"
-      className="size-4 text-[#536176]"
+      className="size-4 text-brand-muted"
       fill="none"
       viewBox="0 0 24 24"
       stroke="currentColor"
@@ -98,14 +98,14 @@ function PaymentSearchForm({
           aria-label={search.fieldLabel}
           value={searchField}
           onChange={(event) => onSearchFieldChange(event.target.value as PaymentSearchField)}
-          className="rounded-xl border border-[#1A2B48]/15 bg-white px-3 py-2.5 text-sm text-[#1A2B48] focus:border-[#147560] focus:outline-hidden focus:ring-1 focus:ring-[#147560]"
+          className="rounded-lg border border-brand-primary/15 bg-white px-3 py-2.5 text-sm text-brand-primary focus:border-brand-secondary focus:outline-hidden focus:ring-1 focus:ring-brand-secondary"
         >
           {SEARCH_FIELDS.map((field) => (
             <option key={field} value={field}>{search.fields[field]}</option>
           ))}
         </select>
       </div>
-      <div className="relative w-full max-w-sm">
+      <div className="relative w-full sm:w-80">
         <label htmlFor="payments-search" className="sr-only">
           {search.label}
         </label>
@@ -122,12 +122,12 @@ function PaymentSearchForm({
           value={searchQuery}
           onChange={(event) => onSearchChange(event.target.value)}
           placeholder={search.placeholder}
-          className="w-full rounded-xl border border-[#1A2B48]/15 bg-white py-2.5 pl-10 pr-4 text-sm text-[#1A2B48] placeholder-[#536176] focus:border-[#147560] focus:outline-hidden focus:ring-1 focus:ring-[#147560]"
+          className="w-full rounded-lg border border-brand-primary/15 bg-white py-2.5 pl-10 pr-4 text-sm text-brand-primary placeholder-brand-muted focus:border-brand-secondary focus:outline-hidden focus:ring-1 focus:ring-brand-secondary"
         />
       </div>
       <button
         type="submit"
-        className="rounded-xl bg-[#147560] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#105c4b] focus:outline-hidden focus:ring-2 focus:ring-[#147560] focus:ring-offset-2"
+        className="rounded-lg bg-brand-secondary px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-secondary-hover focus:outline-hidden focus:ring-2 focus:ring-brand-secondary focus:ring-offset-2"
       >
         {search.submit}
       </button>
@@ -154,7 +154,7 @@ function PaymentPurposeFilterSelect({
         aria-label={filters.purpose.label}
         value={selectedPurpose}
         onChange={(event) => onPurposeChange(event.target.value as PaymentPurpose | "")}
-        className="rounded-xl border border-[#1A2B48]/15 bg-white px-3 py-2.5 text-sm text-[#1A2B48] focus:border-[#147560] focus:outline-hidden focus:ring-1 focus:ring-[#147560]"
+        className="rounded-lg border border-brand-primary/15 bg-white px-3 py-2.5 text-sm text-brand-primary focus:border-brand-secondary focus:outline-hidden focus:ring-1 focus:ring-brand-secondary"
       >
         <option value="">{filters.purpose.all}</option>
         {PURPOSE_OPTIONS.map((purpose) => (
@@ -179,7 +179,7 @@ function PaymentStatusFilterSelect({
         aria-label={filters.status.label}
         value={selectedStatus}
         onChange={(event) => onStatusChange(event.target.value as PaymentStatus | "")}
-        className="rounded-xl border border-[#1A2B48]/15 bg-white px-3 py-2.5 text-sm text-[#1A2B48] focus:border-[#147560] focus:outline-hidden focus:ring-1 focus:ring-[#147560]"
+        className="rounded-lg border border-brand-primary/15 bg-white px-3 py-2.5 text-sm text-brand-primary focus:border-brand-secondary focus:outline-hidden focus:ring-1 focus:ring-brand-secondary"
       >
         <option value="">{filters.status.all}</option>
         {STATUS_OPTIONS.map((status) => (

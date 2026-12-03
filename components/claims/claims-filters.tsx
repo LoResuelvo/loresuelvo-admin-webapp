@@ -16,7 +16,7 @@ function SearchIcon() {
   return (
     <svg
       aria-hidden="true"
-      className="size-4 text-[#536176]"
+      className="size-4 text-brand-muted"
       fill="none"
       viewBox="0 0 24 24"
       stroke="currentColor"
@@ -49,7 +49,7 @@ function StatusFilterSelect({
         aria-label={copy.filters.statusLabel}
         value={value}
         onChange={(e) => onChange(e.target.value as ClaimStatus | "")}
-        className="h-10 rounded-xl border border-[#1A2B48]/10 bg-white px-3.5 text-sm text-[#1A2B48] focus:border-[#147560] focus:outline-none focus:ring-1 focus:ring-[#147560]"
+        className="h-10 rounded-lg border border-brand-primary/10 bg-white px-3.5 text-sm text-brand-primary focus:border-brand-secondary focus:outline-none focus:ring-1 focus:ring-brand-secondary"
       >
         <option value="">{copy.filters.statusAll}</option>
         <option value="open">{copy.status.open}</option>
@@ -84,7 +84,7 @@ function ParticipantSearchField({
         onChange={(e) => onChange(e.target.value)}
         placeholder={copy.filters.searchPlaceholder}
         aria-label={copy.filters.searchLabel}
-        className="h-10 w-full rounded-xl border border-[#1A2B48]/10 bg-white pl-10 pr-4 text-sm text-[#1A2B48] placeholder-[#536176] focus:border-[#147560] focus:outline-none focus:ring-1 focus:ring-[#147560]"
+        className="h-10 w-full rounded-lg border border-brand-primary/10 bg-white pl-10 pr-4 text-sm text-brand-primary placeholder-brand-muted focus:border-brand-secondary focus:outline-none focus:ring-1 focus:ring-brand-secondary"
       />
     </div>
   );
@@ -113,7 +113,7 @@ export function ClaimsFilters({ filters, onChange, className = "" }: ClaimsFilte
         <button
           type="button"
           onClick={handleClear}
-          className="text-xs font-medium text-[#147560] hover:text-[#105F4E] hover:underline"
+          className="text-xs font-medium text-brand-secondary hover:text-brand-secondary-hover hover:underline"
         >
           {translations.claims.filters.clear}
         </button>

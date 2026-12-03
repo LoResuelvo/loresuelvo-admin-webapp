@@ -12,8 +12,8 @@ export interface AuditDetailModalProps {
 function DetailItem({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-0.5 text-xs">
-      <span className="font-medium text-[#536176]">{label}</span>
-      <span className="text-[#1A2B48] break-words font-normal">{value}</span>
+      <span className="font-medium text-brand-muted">{label}</span>
+      <span className="text-brand-primary break-words font-normal">{value}</span>
     </div>
   );
 }
@@ -22,8 +22,8 @@ function ContextSection({ entry }: { entry: AuditLogEntry }) {
   const copy = translations.audit;
 
   return (
-    <div className="space-y-3 rounded-xl border border-[#1A2B48]/10 bg-[#F8F7F5]/50 p-4">
-      <h3 className="text-xs font-semibold uppercase tracking-wider text-[#536176]">
+    <div className="space-y-3 rounded-lg border border-brand-primary/10 bg-[#F8F7F5]/50 p-4">
+      <h3 className="text-xs font-semibold text-brand-muted">
         {copy.detail.context}
       </h3>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -51,8 +51,8 @@ function TraceabilitySection({ entry }: { entry: AuditLogEntry }) {
   const copy = translations.audit;
 
   return (
-    <div className="space-y-3 rounded-xl border border-[#1A2B48]/10 bg-[#F8F7F5]/50 p-4">
-      <h3 className="text-xs font-semibold uppercase tracking-wider text-[#536176]">
+    <div className="space-y-3 rounded-lg border border-brand-primary/10 bg-[#F8F7F5]/50 p-4">
+      <h3 className="text-xs font-semibold text-brand-muted">
         {copy.detail.traceability}
       </h3>
       {entry.operatorName && <DetailItem label={copy.detail.operatorId} value={entry.operatorId} />}

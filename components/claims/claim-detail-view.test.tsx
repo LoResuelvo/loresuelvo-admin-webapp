@@ -87,7 +87,7 @@ describe("ClaimDetailView", () => {
 
     render(<ClaimDetailView claim={claimWithoutRespondent} />);
 
-    expect(screen.getByText("Demandado").parentElement).toHaveTextContent("No informado");
+    expect(screen.getByText("Contraparte").parentElement).toHaveTextContent("No informado");
     expect(screen.queryByRole("link", { name: "Martín Gómez" })).not.toBeInTheDocument();
   });
 

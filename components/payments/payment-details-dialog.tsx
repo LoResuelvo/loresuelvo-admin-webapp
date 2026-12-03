@@ -21,7 +21,7 @@ export function PaymentDetailsDialog({ payment }: PaymentDetailsDialogProps) {
         aria-haspopup="dialog"
         aria-expanded={isOpen}
         onClick={() => setIsOpen(true)}
-        className="rounded-md text-left font-medium text-[#147560] underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147560]"
+        className="rounded-md text-left font-medium text-brand-secondary underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
       >
         {copy.table.showDetails}
       </button>

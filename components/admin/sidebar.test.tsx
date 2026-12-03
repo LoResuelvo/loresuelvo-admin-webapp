@@ -19,7 +19,7 @@ describe("Sidebar", () => {
     render(<Sidebar profile={profile} />);
 
     const banner = screen.getByRole("banner");
-    expect(within(banner).getByText("Lo Resuelvo")).toBeVisible();
+    expect(within(banner).getByText("LoResuelvo")).toBeVisible();
     expect(within(banner).getByText("Administración")).toBeVisible();
     expect(within(banner).getByText("Ana Pérez")).toBeVisible();
     expect(within(banner).getByText("ana@example.com")).toBeVisible();

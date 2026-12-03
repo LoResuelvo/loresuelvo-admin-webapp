@@ -13,7 +13,7 @@ function ClaimsForbidden({ message }: { message: string }) {
   return (
     <div
       role="alert"
-      className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-center text-amber-800"
+      className="rounded-lg border border-brand-tertiary/60 bg-brand-tertiary-soft p-6 text-center text-brand-tertiary-fg"
     >
       <p className="font-medium">{message}</p>
     </div>
@@ -22,12 +22,12 @@ function ClaimsForbidden({ message }: { message: string }) {
 
 function ClaimsError({ error, onRetry }: { error: string; onRetry: () => void }) {
   return (
-    <div role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-6 text-center text-red-700">
+    <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-6 text-center text-red-700">
       <p className="font-medium">{error}</p>
       <button
         type="button"
         onClick={onRetry}
-        className="mt-4 inline-flex items-center rounded-lg bg-[#147560] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#105F4E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147560]"
+        className="mt-4 inline-flex items-center rounded-lg bg-brand-secondary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-secondary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
       >
         {translations.claims.retry}
       </button>
@@ -38,7 +38,7 @@ function ClaimsError({ error, onRetry }: { error: string; onRetry: () => void })
 function ClaimsSkeleton() {
   return (
     <div aria-busy="true" aria-label="Cargando reclamos" className="space-y-4">
-      <div className="h-64 animate-pulse rounded-2xl border border-[#1A2B48]/10 bg-white" />
+      <div className="h-64 animate-pulse rounded-lg border border-brand-primary/10 bg-white" />
     </div>
   );
 }

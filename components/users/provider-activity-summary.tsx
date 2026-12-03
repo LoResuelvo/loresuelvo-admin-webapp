@@ -2,23 +2,24 @@ import Link from "next/link";
 import type { ProviderActivitySummary as ProviderActivitySummaryData } from "@/domain/users/provider-diagnostic";
 import { translations } from "@/infrastructure/i18n/translations";
 import { ROUTES } from "@/lib/routes";
+import { ArrowLinkIcon } from "@/components/ui/arrow-link-icon";
 
 export interface ProviderActivitySummaryProps {
   activitySummary?: ProviderActivitySummaryData;
 }
 
 const STATUS_STYLES: Record<string, string> = {
-  pending: "bg-amber-50 text-amber-700 border-amber-200",
-  accepted: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  rejected: "bg-red-50 text-red-700 border-red-200",
-  scheduled: "bg-blue-50 text-blue-700 border-blue-200",
-  awaiting_payment: "bg-amber-50 text-amber-700 border-amber-200",
-  paid: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  in_progress: "bg-blue-50 text-blue-700 border-blue-200",
-  completed: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  cancelled: "bg-red-50 text-red-700 border-red-200",
-  requested: "bg-amber-50 text-amber-700 border-amber-200",
-  quoted: "bg-purple-50 text-purple-700 border-purple-200",
+  pending: "border-brand-tertiary/60 bg-brand-tertiary-soft text-brand-tertiary-fg",
+  accepted: "border-brand-secondary/25 bg-brand-secondary/10 text-brand-secondary-hover",
+  rejected: "border-red-200 bg-red-50 text-red-700",
+  scheduled: "border-brand-primary/15 bg-brand-neutral text-brand-primary",
+  awaiting_payment: "border-brand-tertiary/60 bg-brand-tertiary-soft text-brand-tertiary-fg",
+  paid: "border-brand-secondary/25 bg-brand-secondary/10 text-brand-secondary-hover",
+  in_progress: "border-brand-primary/15 bg-brand-neutral text-brand-primary",
+  completed: "border-brand-secondary/25 bg-brand-secondary/10 text-brand-secondary-hover",
+  cancelled: "border-red-200 bg-red-50 text-red-700",
+  requested: "border-brand-tertiary/60 bg-brand-tertiary-soft text-brand-tertiary-fg",
+  quoted: "border-brand-primary/15 bg-brand-neutral text-brand-primary",
 };
 
 function formatOperationDate(dateString: string): string {
@@ -45,16 +46,16 @@ function MetricCard({
   secondary?: string;
 }) {
   return (
-    <div className="flex flex-col justify-between rounded-xl border border-[#1A2B48]/10 bg-white p-5 shadow-2xs">
-      <span className="text-xs font-semibold uppercase tracking-wider text-[#1A2B48]/60">
+    <div className="flex flex-col justify-between rounded-lg border border-brand-primary/10 bg-white p-5">
+      <span className="text-xs font-semibold text-brand-primary/60">
         {label}
       </span>
       <div className="mt-2 flex items-baseline gap-2">
-        <span className="text-2xl font-bold tracking-tight text-[#1A2B48]">
+        <span className="text-2xl font-bold tracking-tight text-brand-primary">
           {value}
         </span>
         {secondary && (
-          <span className="text-xs font-medium text-[#536176]">{secondary}</span>
+          <span className="text-xs font-medium text-brand-muted">{secondary}</span>
         )}
       </div>
     </div>
@@ -69,7 +70,7 @@ function OperationListItem({
   copy: typeof translations.users.diagnostic.activity.recentOperations;
 }) {
   const statusClass =
-    STATUS_STYLES[op.status] ?? "bg-gray-100 text-gray-700 border-gray-200";
+    STATUS_STYLES[op.status] ?? "border-brand-border bg-white text-brand-muted";
   const statusLabel =
     (copy.statuses as Record<string, string>)[op.status] ?? op.status;
 
@@ -77,11 +78,11 @@ function OperationListItem({
     <li className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-sm font-semibold text-[#1A2B48]">
+          <span className="text-sm font-semibold text-brand-primary">
             {op.consumerName ?? `${(copy.types as Record<string, string>)[op.resourceType ?? ""] ?? op.resourceType} #${op.id}`}
           </span>
           {op.categoryName && (
-            <span className="inline-flex items-center rounded-md bg-gray-100 px-2 py-0.5 text-xs font-medium text-[#536176]">
+            <span className="inline-flex items-center rounded-md bg-brand-neutral px-2 py-0.5 text-xs font-medium text-brand-muted">
               {op.categoryName}
             </span>
           )}
@@ -91,7 +92,7 @@ function OperationListItem({
             {statusLabel}
           </span>
         </div>
-        <p className="mt-1 text-xs text-[#536176]">
+        <p className="mt-1 text-xs text-brand-muted">
           {copy.date}: {formatOperationDate(op.createdAt)}
         </p>
       </div>
@@ -99,9 +100,10 @@ function OperationListItem({
       <div className="flex items-center sm:self-center">
         <Link
           href={op.operationsHref ?? ROUTES.operationDetail(op.id)}
-          className="inline-flex items-center rounded-lg border border-[#147560]/30 bg-white px-3 py-1.5 text-xs font-medium text-[#147560] transition-colors hover:bg-[#147560]/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147560]"
+          className="group inline-flex items-center gap-1 rounded-sm text-sm font-medium text-brand-secondary hover:text-brand-secondary-hover hover:underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
         >
           {copy.viewDetail}
+          <ArrowLinkIcon />
         </Link>
       </div>
     </li>
@@ -117,15 +119,15 @@ function RecentOperationsList({
 
   if (operations.length === 0) {
     return (
-      <div className="rounded-xl border border-[#1A2B48]/10 bg-gray-50/50 p-6 text-center text-sm text-[#536176]">
+      <div className="rounded-lg border border-brand-primary/10 bg-brand-neutral/40 p-6 text-center text-sm text-brand-muted">
         {copy.empty}
       </div>
     );
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border border-[#1A2B48]/10 bg-white shadow-2xs">
-      <ul className="divide-y divide-[#1A2B48]/5" aria-label={copy.title}>
+    <div className="overflow-hidden rounded-lg border border-brand-primary/10 bg-white">
+      <ul className="divide-y divide-brand-primary/5" aria-label={copy.title}>
         {operations.map((op) => (
           <OperationListItem key={`${op.resourceType ?? "operation"}-${op.id}`} op={op} copy={copy} />
         ))}
@@ -176,15 +178,15 @@ function EmptyActivitySummary({
     <section
       data-testid="provider-activity-summary"
       aria-labelledby="activity-summary-title"
-      className="rounded-xl border border-[#1A2B48]/10 bg-white p-6 shadow-2xs"
+      className="rounded-lg border border-brand-primary/10 bg-white p-6"
     >
       <h2
         id="activity-summary-title"
-        className="text-lg font-semibold tracking-tight text-[#1A2B48]"
+        className="text-lg font-semibold tracking-tight text-brand-primary"
       >
         {copy.title}
       </h2>
-      <p className="mt-2 text-sm text-[#536176]">{copy.empty}</p>
+      <p className="mt-2 text-sm text-brand-muted">{copy.empty}</p>
     </section>
   );
 }
@@ -207,17 +209,17 @@ export function ProviderActivitySummary({
       <div>
         <h2
           id="activity-summary-title"
-          className="text-lg font-semibold tracking-tight text-[#1A2B48]"
+          className="text-lg font-semibold tracking-tight text-brand-primary"
         >
           {copy.title}
         </h2>
-        <p className="text-sm text-[#536176]">{copy.subtitle}</p>
+        <p className="text-sm text-brand-muted">{copy.subtitle}</p>
       </div>
 
       <ActivityMetricsGrid summary={activitySummary} copy={copy} />
 
       <div className="space-y-2">
-        <h3 className="text-sm font-semibold tracking-tight text-[#1A2B48]">
+        <h3 className="text-sm font-semibold tracking-tight text-brand-primary">
           {copy.recentOperations.title}
         </h3>
         <RecentOperationsList operations={activitySummary.recentOperations} />

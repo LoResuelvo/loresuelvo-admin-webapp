@@ -54,8 +54,8 @@ describe("DeactivateCategoryModal", () => {
     );
 
     expect(screen.getByRole("dialog")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Desactivar rubro" })).toBeInTheDocument();
-    expect(screen.getByText(/Existen 3 prestadores con este rubro asignado/)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "¿Desactivar Cerrajería?" })).toBeInTheDocument();
+    expect(screen.getByText(/3 prestadores dejan de recibir solicitudes/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Confirmar desactivación" })).toBeInTheDocument();
   });
 
@@ -88,7 +88,7 @@ describe("DeactivateCategoryModal", () => {
     );
 
     expect(screen.getByRole("alert")).toHaveTextContent(
-      "Hay 2 órdenes programadas o pendientes de pago"
+      "2 órdenes programadas o pendientes de pago siguen normalmente"
     );
     const confirmButton = screen.getByRole("button", { name: "Confirmar desactivación" });
     expect(confirmButton).toBeDisabled();

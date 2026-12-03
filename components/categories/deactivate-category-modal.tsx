@@ -45,7 +45,7 @@ function WarningIcon() {
   return (
     <svg
       aria-hidden="true"
-      className="size-5 shrink-0 text-amber-600"
+      className="mt-0.5 size-4 shrink-0 text-brand-tertiary-fg"
       fill="none"
       viewBox="0 0 24 24"
       stroke="currentColor"
@@ -60,12 +60,20 @@ function WarningIcon() {
   );
 }
 
+function ProvidersIcon() {
+  return (
+    <svg aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
+    </svg>
+  );
+}
+
 function DeactivateModalLoading() {
   const copy = translations.categories.deactivateModal;
   return (
     <div
       role="status"
-      className="flex items-center justify-center gap-3 rounded-xl bg-[#F4F1EE]/50 p-6 text-sm text-[#1A2B48]/70"
+      className="flex items-center justify-center gap-3 rounded-lg bg-brand-neutral/50 p-6 text-sm text-brand-primary/70"
     >
       <SpinnerIcon />
       <span>{copy.loading}</span>
@@ -73,43 +81,28 @@ function DeactivateModalLoading() {
   );
 }
 
-function DeactivateModalImpactWarning({ ordersCount }: { ordersCount: number }) {
-  const copy = translations.categories.deactivateModal;
-  return (
-    <div
-      role="alert"
-      className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900"
-    >
-      <WarningIcon />
-      <div className="space-y-1">
-        <p className="font-medium">{copy.ongoingOrdersWarning(ordersCount)}</p>
-      </div>
-    </div>
-  );
-}
-
-function DeactivateModalContent({
-  impact,
-  categoryName,
-}: {
-  impact: CategoryImpact;
-  categoryName: string;
-}) {
+function DeactivateModalContent({ impact }: { impact: CategoryImpact }) {
   const copy = translations.categories.deactivateModal;
 
   return (
-    <div className="space-y-3">
-      <p className="text-sm text-[#1A2B48]/80">
-        ¿Estás seguro de que deseas desactivar el rubro <strong>{categoryName}</strong>?
-      </p>
-      <div className="rounded-xl border border-[#1A2B48]/10 bg-[#F4F1EE]/30 p-4 text-sm text-[#1A2B48]/70">
-        {impact.providerCount > 0
-          ? copy.impactNotice(impact.providerCount)
-          : copy.noProvidersNotice}
-      </div>
-      {impact.hasOngoingOrders && (
-        <DeactivateModalImpactWarning ordersCount={impact.activeOrdersCount} />
-      )}
+    <div className="space-y-2">
+      <p className="text-sm font-semibold text-brand-primary">{copy.impactHeading}</p>
+      <ul className="space-y-2 text-sm text-brand-primary">
+        <li className="flex items-start gap-2">
+          <ProvidersIcon />
+          <span>
+            {impact.providerCount > 0
+              ? copy.impactNotice(impact.providerCount)
+              : copy.noProvidersNotice}
+          </span>
+        </li>
+        {impact.hasOngoingOrders && (
+          <li className="flex items-start gap-2 rounded-md bg-brand-tertiary-soft px-2 py-1.5 text-brand-tertiary-fg">
+            <WarningIcon />
+            <span role="alert">{copy.ongoingOrdersWarning(impact.activeOrdersCount)}</span>
+          </li>
+        )}
+      </ul>
     </div>
   );
 }
@@ -138,7 +131,7 @@ function DeactivateModalFooter({
         type="button"
         onClick={onClose}
         disabled={isSubmitting}
-        className="rounded-xl px-4 py-2 text-sm font-medium text-[#1A2B48]/70 transition-colors hover:bg-[#F4F1EE] hover:text-[#1A2B48] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147560]"
+        className="rounded-lg px-4 py-2 text-sm font-medium text-brand-primary/70 transition-colors hover:bg-brand-neutral hover:text-brand-primary disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
       >
         {copy.cancelButton}
       </button>
@@ -147,7 +140,7 @@ function DeactivateModalFooter({
         onClick={onConfirm}
         disabled={isSubmitting || isLoadingImpact || !hasImpact || !canConfirm}
         aria-busy={isSubmitting}
-        className="inline-flex items-center gap-2 rounded-xl bg-red-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
+        className="inline-flex items-center gap-2 rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-red-700 disabled:cursor-not-allowed disabled:bg-brand-primary/10 disabled:text-brand-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
       >
         {isSubmitting && <SpinnerIcon />}
         <span>{isSubmitting ? copy.confirmingButton : copy.confirmButton}</span>
@@ -199,12 +192,12 @@ export function DeactivateCategoryModal({
     <Modal
       isOpen={isOpen}
       onClose={isSubmitting ? () => {} : handleClose}
-      title={copy.title}
+      title={copy.title(category?.name)}
       closeAriaLabel={copy.closeAriaLabel}
     >
       <div className="space-y-4">
         {(error || impactError) && (
-          <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+          <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
             {error || impactError}
           </div>
         )}
@@ -213,17 +206,17 @@ export function DeactivateCategoryModal({
 
         {!isLoadingImpact && impact && category && (
           <>
-            <DeactivateModalContent impact={impact} categoryName={category.name} />
+            <DeactivateModalContent impact={impact} />
             <div className="space-y-3">
               {requiresConfirmation && (
-                <label htmlFor={confirmationId} className="flex items-start gap-2 text-sm text-[#1A2B48]">
+                <label htmlFor={confirmationId} className="flex items-start gap-2 text-sm text-brand-primary">
                   <input
                     id={confirmationId}
                     type="checkbox"
                     checked={confirmedOngoingOrders}
                     onChange={(event) => setConfirmedOngoingOrders(event.target.checked)}
                     disabled={isSubmitting}
-                    className="mt-0.5 size-4 rounded border-[#1A2B48]/30 text-[#147560] focus:ring-[#147560]"
+                    className="mt-0.5 size-4 rounded border-brand-primary/30 text-brand-secondary focus:ring-brand-secondary"
                   />
                   <span>{copy.confirmationLabel}</span>
                 </label>

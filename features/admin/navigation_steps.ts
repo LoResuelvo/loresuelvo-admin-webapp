@@ -77,7 +77,7 @@ Then(
 
 Then("soy redirigido a la página de bienvenida pública", async function (this: CustomWorld) {
   await this.page.waitForURL((url) => url.pathname === ROUTES.home);
-  await this.page.getByText("Lo Resuelvo", { exact: true }).waitFor();
+  await this.page.getByText("LoResuelvo", { exact: true }).waitFor();
   await this.page.getByRole("button", { name: "Iniciar sesión", exact: true }).waitFor();
 });
 

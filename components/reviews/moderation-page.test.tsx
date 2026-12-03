@@ -147,8 +147,7 @@ describe("ModerationPage", () => {
     const dialog = await screen.findByRole("dialog");
     expect(within(dialog).getByRole("heading", { name: "Detalle de la reseña" })).toBeInTheDocument();
     expect(within(dialog).getByText(historyDetail.description)).toBeInTheDocument();
-    expect(within(dialog).getByText("ID de reseña:")).toBeInTheDocument();
-    expect(within(dialog).getByText("101")).toBeInTheDocument();
+    expect(within(dialog).getByText("ID de reseña: 101")).toBeInTheDocument();
     expect(within(dialog).getByText("work_order-101")).toBeInTheDocument();
     expect(within(dialog).getByText(historyDetail.report!.explanation)).toBeInTheDocument();
     expect(within(dialog).getByText("7", { exact: true })).toBeInTheDocument();

@@ -8,9 +8,9 @@ export function AuditedChatLoadingState() {
       data-testid="audited-chat-loading"
       className="space-y-4 py-6"
     >
-      <div className="flex items-center justify-center gap-3 text-sm text-[#536176]">
+      <div className="flex items-center justify-center gap-3 text-sm text-brand-muted">
         <svg
-          className="size-5 animate-spin text-[#147560]"
+          className="size-5 animate-spin text-brand-secondary"
           xmlns="http://www.w3.org/2000/svg"
           fill="none"
           viewBox="0 0 24 24"
@@ -33,9 +33,9 @@ export function AuditedChatLoadingState() {
         <span className="font-medium">{translations.operations.chat.loading}</span>
       </div>
       <div className="space-y-3 px-2">
-        <div className="h-16 w-3/4 rounded-xl bg-slate-100 animate-pulse" />
-        <div className="h-16 w-3/4 ml-auto rounded-xl bg-slate-100 animate-pulse" />
-        <div className="h-12 w-2/3 rounded-xl bg-slate-100 animate-pulse" />
+        <div className="h-16 w-3/4 rounded-lg bg-brand-neutral animate-pulse" />
+        <div className="h-16 w-3/4 ml-auto rounded-lg bg-brand-neutral animate-pulse" />
+        <div className="h-12 w-2/3 rounded-lg bg-brand-neutral animate-pulse" />
       </div>
     </div>
   );

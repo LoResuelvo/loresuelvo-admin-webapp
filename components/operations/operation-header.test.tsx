@@ -79,7 +79,7 @@ describe("OperationHeader", () => {
 
     const button = screen.getByTestId("inspect-chat-button");
     expect(button).toBeInTheDocument();
-    expect(button).toHaveTextContent("Inspeccionar conversación");
+    expect(button).toHaveTextContent("Ver chat");
 
     button.click();
     expect(handleInspect).toHaveBeenCalledTimes(1);

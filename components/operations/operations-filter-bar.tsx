@@ -30,7 +30,7 @@ function SearchIcon() {
   return (
     <svg
       aria-hidden="true"
-      className="size-4 text-[#536176]"
+      className="size-4 text-brand-muted"
       fill="none"
       viewBox="0 0 24 24"
       stroke="currentColor"
@@ -69,7 +69,7 @@ function ParticipantSearchInput({
         value={searchQuery ?? ""}
         onChange={(e) => onSearchChange?.(e.target.value)}
         placeholder={filters.search.placeholder}
-        className="w-full rounded-md border border-[#1A2B48]/15 bg-white py-2 pl-10 pr-4 text-sm text-[#1A2B48] placeholder-[#536176] transition-colors focus:border-[#147560] focus:outline-hidden focus:ring-1 focus:ring-[#147560]"
+        className="w-full rounded-md border border-brand-primary/15 bg-white py-2 pl-10 pr-4 text-sm text-brand-primary placeholder-brand-muted transition-colors focus:border-brand-secondary focus:outline-hidden focus:ring-1 focus:ring-brand-secondary"
       />
     </div>
   );
@@ -96,7 +96,7 @@ function CategoryFilterSelect({
         aria-label={filters.category.label}
         value={selectedCategoryId ?? ""}
         onChange={(e) => onCategoryChange?.(e.target.value ? Number(e.target.value) : "")}
-        className="w-full rounded-md border border-[#1A2B48]/15 bg-white px-3 py-2 text-sm text-[#1A2B48] transition-colors focus:border-[#147560] focus:outline-hidden focus:ring-1 focus:ring-[#147560]"
+        className="w-full rounded-md border border-brand-primary/15 bg-white px-3 py-2 text-sm text-brand-primary transition-colors focus:border-brand-secondary focus:outline-hidden focus:ring-1 focus:ring-brand-secondary"
       >
         <option value="">{filters.category.all}</option>
         {categoryOptions.map((cat) => (
@@ -128,7 +128,7 @@ function BottleneckFilterSelect({
         aria-label={filters.bottleneck.label}
         value={selectedBottleneck ?? ""}
         onChange={(e) => onBottleneckChange?.(e.target.value as BottleneckType | "")}
-        className="w-full rounded-md border border-[#1A2B48]/15 bg-white px-3 py-2 text-sm text-[#1A2B48] transition-colors focus:border-[#147560] focus:outline-hidden focus:ring-1 focus:ring-[#147560]"
+        className="w-full rounded-md border border-brand-primary/15 bg-white px-3 py-2 text-sm text-brand-primary transition-colors focus:border-brand-secondary focus:outline-hidden focus:ring-1 focus:ring-brand-secondary"
       >
         <option value="">{filters.bottleneck.all}</option>
         {BOTTLENECK_OPTIONS.map((key) => (
@@ -151,7 +151,7 @@ export function OperationsFilterBar({
   onBottleneckChange,
 }: OperationsFilterBarProps) {
   return (
-    <div className="flex flex-wrap items-center gap-2.5 border-b border-[#dce1e5] pb-4" data-testid="operations-filter-bar">
+    <div className="flex flex-wrap items-center gap-2.5 border-b border-brand-border pb-4" data-testid="operations-filter-bar">
       <ParticipantSearchInput
         searchQuery={searchQuery}
         onSearchChange={onSearchChange}

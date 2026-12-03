@@ -113,7 +113,7 @@ describe("OperationalConditionsPanel", () => {
     );
 
     expect(screen.getByText("En revisión")).toBeInTheDocument();
-    expect(screen.getByText("Identidad en revisión")).toBeInTheDocument();
+    expect(screen.getByText("Esperá el resultado de la revisión")).toBeInTheDocument();
     expect(screen.queryByText(/suspendid/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/inhabilitad/i)).not.toBeInTheDocument();
   });

@@ -15,7 +15,7 @@ export function UsersTabs({ activeTab, onTabChange, className = "" }: UsersTabsP
     <div
       role="tablist"
       aria-label={translations.users.title}
-      className={`flex border-b border-[#1A2B48]/10 gap-6 ${className}`.trim()}
+      className={`flex border-b border-brand-primary/10 gap-6 ${className}`.trim()}
     >
       <button
         type="button"
@@ -25,10 +25,10 @@ export function UsersTabs({ activeTab, onTabChange, className = "" }: UsersTabsP
         aria-controls="panel-consumers"
         tabIndex={activeTab === "consumers" ? 0 : -1}
         onClick={() => onTabChange?.("consumers")}
-        className={`pb-3 px-1 text-sm font-semibold border-b-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147560] ${
+        className={`pb-3 px-1 text-sm font-semibold border-b-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary ${
           activeTab === "consumers"
-            ? "border-[#147560] text-[#147560]"
-            : "border-transparent text-[#536176] hover:text-[#1A2B48] hover:border-[#1A2B48]/20"
+            ? "border-brand-secondary text-brand-secondary"
+            : "border-transparent text-brand-muted hover:text-brand-primary hover:border-brand-primary/20"
         }`}
       >
         {copy.consumers}
@@ -41,10 +41,10 @@ export function UsersTabs({ activeTab, onTabChange, className = "" }: UsersTabsP
         aria-controls="panel-providers"
         tabIndex={activeTab === "providers" ? 0 : -1}
         onClick={() => onTabChange?.("providers")}
-        className={`pb-3 px-1 text-sm font-semibold border-b-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147560] ${
+        className={`pb-3 px-1 text-sm font-semibold border-b-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary ${
           activeTab === "providers"
-            ? "border-[#147560] text-[#147560]"
-            : "border-transparent text-[#536176] hover:text-[#1A2B48] hover:border-[#1A2B48]/20"
+            ? "border-brand-secondary text-brand-secondary"
+            : "border-transparent text-brand-muted hover:text-brand-primary hover:border-brand-primary/20"
         }`}
       >
         {copy.providers}

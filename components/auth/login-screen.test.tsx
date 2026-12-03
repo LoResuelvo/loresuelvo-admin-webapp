@@ -7,7 +7,7 @@ describe("LoginScreen", () => {
   it("presents the administrator entry without password or registration controls", () => {
     render(<LoginScreen onSignIn={vi.fn()} />);
 
-    expect(screen.getByText("Lo Resuelvo")).toBeVisible();
+    expect(screen.getByText("LoResuelvo")).toBeVisible();
     expect(screen.getByRole("button", { name: "Iniciar sesión" })).toBeEnabled();
     expect(screen.getByText("Accedé con tu cuenta de administrador.")).toBeVisible();
     expect(screen.getByText("Acceso exclusivo para personal autorizado.")).toBeVisible();

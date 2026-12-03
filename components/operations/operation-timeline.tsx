@@ -1,96 +1,65 @@
 import type { TimelineMilestone } from "@/domain/operations/unified-operation-detail";
+import { translations } from "@/infrastructure/i18n/translations";
+import { formatDateTime } from "@/lib/date-format";
 
 export interface OperationTimelineProps {
   readonly milestones: readonly TimelineMilestone[];
 }
 
-function formatTimestamp(timestamp: string): string {
-  try {
-    const date = new Date(timestamp);
-    if (Number.isNaN(date.getTime())) return timestamp;
-    return new Intl.DateTimeFormat("es-AR", {
-      day: "2-digit",
-      month: "2-digit",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: false,
-    }).format(date);
-  } catch {
-    return timestamp;
-  }
+function CheckIcon() {
+  return (
+    <svg aria-hidden="true" className="size-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+    </svg>
+  );
 }
 
-function TimelineItem({
-  milestone,
-  index,
-  isLast,
-}: {
-  milestone: TimelineMilestone;
-  index: number;
-  isLast: boolean;
-}) {
-  const formattedDate = formatTimestamp(milestone.timestamp);
-
+function TimelineItem({ milestone, index }: { milestone: TimelineMilestone; index: number }) {
   return (
     <li
       data-testid="timeline-milestone"
-      className="relative flex items-start gap-4 pb-6 last:pb-0"
+      className="relative flex min-w-0 items-start gap-3 sm:flex-1 sm:flex-col sm:gap-2"
     >
-      {!isLast && (
-        <span
-          aria-hidden="true"
-          className="absolute left-4 top-8 -bottom-1 w-0.5 bg-[#1A2B48]/15"
-        />
-      )}
       <div
         data-testid="milestone-step"
-        className="relative z-10 flex size-8 shrink-0 items-center justify-center rounded-full bg-[#147560] text-xs font-bold text-white shadow-xs"
+        aria-label={`${translations.operations.timelineSection.step} ${index + 1}`}
+        className="relative z-10 flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-secondary text-white"
       >
-        {index + 1}
+        <CheckIcon />
       </div>
-      <div className="min-w-0 flex-1 pt-1">
-        <p className="text-sm font-semibold text-[#1A2B48]">{milestone.title}</p>
-        <time
-          dateTime={milestone.timestamp}
-          className="mt-0.5 block text-xs font-medium text-[#536176]"
-        >
-          {formattedDate}
+      <div className="min-w-0">
+        <p className="text-sm font-semibold text-brand-primary">{milestone.title}</p>
+        <time dateTime={milestone.timestamp} className="mt-0.5 block text-xs tabular-nums text-brand-muted">
+          {formatDateTime(milestone.timestamp)}
         </time>
       </div>
     </li>
   );
 }
 
+/** Compact summary of the service milestones, shown at the top of the operation file. */
 export function OperationTimeline({ milestones }: OperationTimelineProps) {
+  const copy = translations.operations.timelineSection;
+
   return (
     <section
       data-testid="operation-timeline"
-      aria-label="Línea de tiempo del recorrido del servicio"
+      aria-label={copy.ariaLabel}
       className="admin-detail-section"
     >
-      <header className="border-b border-[#1A2B48]/10 pb-4">
-        <h2 className="text-base font-semibold text-[#1A2B48]">
-          Línea de tiempo del servicio
-        </h2>
-        <p className="mt-0.5 text-xs text-[#536176]">
-          Historial cronológico de eventos y avance de la contratación
-        </p>
-      </header>
+      <h2 className="text-base font-semibold text-brand-primary">{copy.title}</h2>
 
-      <div className="mt-6">
+      <div className="mt-4">
         {milestones.length === 0 ? (
-          <p className="text-sm text-[#536176]">
-            No hay eventos registrados en la línea de tiempo.
-          </p>
+          <p className="text-sm text-brand-muted">{copy.empty}</p>
         ) : (
-          <ol className="relative">
+          <ol className="relative flex flex-col gap-4 sm:flex-row sm:gap-6">
+            <span aria-hidden="true" className="absolute left-3 top-3 bottom-3 w-px bg-brand-primary/15 sm:inset-x-3 sm:bottom-auto sm:left-3 sm:h-px sm:w-auto" />
             {milestones.map((milestone, idx) => (
               <TimelineItem
                 key={`${milestone.type}-${milestone.timestamp}-${idx}`}
                 milestone={milestone}
                 index={idx}
-                isLast={idx === milestones.length - 1}
               />
             ))}
           </ol>

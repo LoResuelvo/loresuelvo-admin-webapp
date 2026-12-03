@@ -24,8 +24,8 @@ When("entro a la página de inicio", async function (this: CustomWorld) {
   await this.page.goto(new URL(ROUTES.home, this.appUrl).href);
 });
 
-Then("veo la identidad de Lo Resuelvo y el botón {string}", async function (this: CustomWorld, label: string) {
-  await this.page.getByText("Lo Resuelvo", { exact: true }).waitFor();
+Then("veo la identidad de LoResuelvo y el botón {string}", async function (this: CustomWorld, label: string) {
+  await this.page.getByText("LoResuelvo", { exact: true }).waitFor();
   await this.page.getByRole("button", { name: label, exact: true }).waitFor();
 });
 
@@ -107,7 +107,7 @@ Given("que tengo una sesión activa", async function (this: CustomWorld) {
   await this.context.clearCookies();
 });
 
-Given("tengo una cuenta de administrador habilitada en Lo Resuelvo", async function (this: CustomWorld) {
+Given("tengo una cuenta de administrador habilitada en LoResuelvo", async function (this: CustomWorld) {
   await stubRefreshedAdminAccess(this);
   await stubOperationsForAdminLanding(this);
 });
@@ -142,12 +142,12 @@ Then("veo un mensaje que indica que debo iniciar sesión nuevamente", async func
   await this.page.getByRole("button", { name: "Iniciar sesión", exact: true }).waitFor();
 });
 
-Given("mi cuenta no está habilitada en Lo Resuelvo", async function (this: CustomWorld) {
+Given("mi cuenta no está habilitada en LoResuelvo", async function (this: CustomWorld) {
   await this.page.route(new URL(ROUTES.adminAccess, this.appUrl).href, route => route.fulfill({ status: 404, contentType: "application/json", body: JSON.stringify({ status: "notProvisioned" }) }));
 });
 
 Then("veo un mensaje que indica que mi cuenta no está habilitada y que debo contactar al responsable del entorno", async function (this: CustomWorld) {
-  await this.page.getByRole("alert").getByText("Tu cuenta no está habilitada en Lo Resuelvo. Contactá al responsable del entorno.").waitFor();
+  await this.page.getByRole("alert").getByText("Tu cuenta no está habilitada en LoResuelvo. Contactá al responsable del entorno.").waitFor();
 });
 
 Then("no veo contenido administrativo ni una opción de registro", async function (this: CustomWorld) {
@@ -155,12 +155,12 @@ Then("no veo contenido administrativo ni una opción de registro", async functio
   assert.equal(await this.page.getByText(/registr|crear cuenta/i).count(), 0);
 });
 
-Given(/^mi cuenta de Lo Resuelvo es de (?:cliente|prestador)$/, async function (this: CustomWorld) {
+Given(/^mi cuenta de LoResuelvo es de (?:cliente|prestador)$/, async function (this: CustomWorld) {
   await this.page.route(new URL(ROUTES.adminAccess, this.appUrl).href, route => route.fulfill({ status: 403, contentType: "application/json", body: JSON.stringify({ status: "forbidden" }) }));
 });
 
 Then("veo un mensaje que indica que el acceso está reservado a administradores", async function (this: CustomWorld) {
-  await this.page.getByRole("alert").getByText("Este acceso está reservado a administradores de Lo Resuelvo.").waitFor();
+  await this.page.getByRole("alert").getByText("Este acceso está reservado a administradores de LoResuelvo.").waitFor();
 });
 
 Given("el servicio de consulta de mi perfil no está disponible", async function (this: CustomWorld) {

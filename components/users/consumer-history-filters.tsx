@@ -36,7 +36,7 @@ export function ConsumerHistoryFilters({
           aria-label={filters.typeLabel}
           value={selectedType}
           onChange={(e) => onTypeChange?.(e.target.value)}
-          className="rounded-xl border border-[#1A2B48]/15 bg-white px-3 py-2 text-sm text-[#1A2B48] transition-colors focus:border-[#147560] focus:outline-hidden focus:ring-1 focus:ring-[#147560]"
+          className="rounded-lg border border-brand-primary/15 bg-white px-3 py-2 text-sm text-brand-primary transition-colors focus:border-brand-secondary focus:outline-hidden focus:ring-1 focus:ring-brand-secondary"
         >
           <option value="all">{filters.allTypes}</option>
           <option value="work_order">{filters.types.work_order}</option>
@@ -55,7 +55,7 @@ export function ConsumerHistoryFilters({
           value={selectedStatus}
           onChange={(e) => onStatusChange?.(e.target.value)}
           disabled={statusOptions.length === 0}
-          className="rounded-xl border border-[#1A2B48]/15 bg-white px-3 py-2 text-sm text-[#1A2B48] transition-colors focus:border-[#147560] focus:outline-hidden focus:ring-1 focus:ring-[#147560]"
+          className="rounded-lg border border-brand-primary/15 bg-white px-3 py-2 text-sm text-brand-primary transition-colors focus:border-brand-secondary focus:outline-hidden focus:ring-1 focus:ring-brand-secondary"
         >
           <option value="all">{filters.allStatuses}</option>
           {statusOptions.map((status) => (

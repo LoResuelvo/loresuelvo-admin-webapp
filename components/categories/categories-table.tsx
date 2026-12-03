@@ -1,5 +1,6 @@
 import type { Category } from "@/domain/categories/category";
 import { translations } from "@/infrastructure/i18n/translations";
+import { statusBadgeBaseClass, statusToneBadgeClass } from "@/components/ui/status-tone";
 
 function EditIcon() {
   return (
@@ -70,14 +71,12 @@ function CategoryRow({ category, onEditCategory, onDeactivateCategory }: Categor
 
   return (
     <tr className="transition-colors hover:bg-[#f8f9fa]">
-      <td className="px-6 py-4 font-medium text-[#1A2B48]">
+      <td className="px-6 py-4 font-medium text-brand-primary">
         {category.name}
       </td>
       <td className="whitespace-nowrap px-6 py-4">
         <span
-          className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${
-            isActive ? "bg-green-50 text-green-700" : "bg-gray-100 text-gray-700"
-          }`}
+          className={`${statusBadgeBaseClass} ${statusToneBadgeClass[isActive ? "success" : "neutral"]}`}
         >
           {isActive ? copy.status.active : copy.status.inactive}
         </span>
@@ -87,8 +86,9 @@ function CategoryRow({ category, onEditCategory, onDeactivateCategory }: Categor
           <button
             type="button"
             onClick={() => onEditCategory?.(category)}
-            aria-label={`${copy.actions.edit} rubro ${category.name}`}
-            className="inline-flex size-10 items-center justify-center rounded-lg text-[#1A2B48]/60 transition-colors hover:bg-[#F4F1EE] hover:text-[#1A2B48] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147560]"
+            aria-label={copy.actions.editTooltip(category.name)}
+            title={copy.actions.editTooltip(category.name)}
+            className="inline-flex size-10 items-center justify-center rounded-lg text-brand-primary/60 transition-colors hover:bg-brand-neutral hover:text-brand-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
           >
             <EditIcon />
           </button>
@@ -96,8 +96,9 @@ function CategoryRow({ category, onEditCategory, onDeactivateCategory }: Categor
             <button
               type="button"
               onClick={() => onDeactivateCategory?.(category)}
-              aria-label={`${copy.actions.deactivate} rubro ${category.name}`}
-              className="inline-flex size-10 items-center justify-center rounded-lg text-[#1A2B48]/60 transition-colors hover:bg-red-50 hover:text-red-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
+              aria-label={copy.actions.deactivateTooltip(category.name)}
+              title={copy.actions.deactivateTooltip(category.name)}
+              className="inline-flex size-10 items-center justify-center rounded-lg text-brand-primary/60 transition-colors hover:bg-red-50 hover:text-red-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
             >
               <DeactivateIcon />
             </button>
@@ -121,7 +122,7 @@ export function CategoriesTable({
 }: CategoriesTableProps) {
   return (
     <div className="admin-table-frame">
-      <table className="w-full text-left text-sm text-[#1A2B48]">
+      <table className="w-full text-left text-sm text-brand-primary">
         <CategoryTableHeader />
         <tbody className="divide-y divide-[#e8ebee]">
           {categories.map((category) => (

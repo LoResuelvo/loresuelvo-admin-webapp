@@ -34,12 +34,12 @@ export function ResolutionModalFooter({
   submittingLabel,
 }: ResolutionModalFooterProps) {
   return (
-    <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#1A2B48]/10">
+    <div className="flex items-center justify-end gap-3 pt-3 border-t border-brand-primary/10">
       <button
         type="button"
         onClick={onCancel}
         disabled={isSubmitting}
-        className="rounded-xl px-4 py-2 text-sm font-medium text-[#1A2B48]/70 transition-colors hover:bg-[#F4F1EE] hover:text-[#1A2B48] disabled:cursor-not-allowed disabled:opacity-50"
+        className="rounded-lg px-4 py-2 text-sm font-medium text-brand-primary/70 transition-colors hover:bg-brand-neutral hover:text-brand-primary disabled:cursor-not-allowed disabled:opacity-50"
       >
         {cancelLabel}
       </button>
@@ -47,7 +47,7 @@ export function ResolutionModalFooter({
         type="submit"
         disabled={isSubmitting}
         aria-busy={isSubmitting}
-        className="inline-flex items-center gap-2 rounded-xl bg-[#147560] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#105F4E] disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex items-center gap-2 rounded-lg bg-brand-secondary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-secondary-hover disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isSubmitting && <SpinnerIcon />}
         <span>{isSubmitting ? submittingLabel : submitLabel}</span>

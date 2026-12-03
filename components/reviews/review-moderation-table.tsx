@@ -5,6 +5,8 @@ import type {
 } from "@/domain/reviews/review-moderation";
 import { translations } from "@/infrastructure/i18n/translations";
 import { ROUTES } from "@/lib/routes";
+import { EmptyValue } from "@/components/ui/empty-value";
+import { statusBadgeBaseClass, statusToneBadgeClass, type StatusTone } from "@/components/ui/status-tone";
 
 export type { ReviewModerationItem, ReviewStatus };
 
@@ -18,9 +20,9 @@ export interface ReviewModerationTableProps {
   onRestoreReview?: (review: ReviewModerationItem) => void;
 }
 
-const statusStyles: Record<ReviewStatus, string> = {
-  hidden: "bg-rose-50 text-rose-700 border-rose-200",
-  visible: "bg-emerald-50 text-emerald-700 border-emerald-200",
+const statusTones: Record<ReviewStatus, StatusTone> = {
+  hidden: "danger",
+  visible: "success",
 };
 
 function formatDate(isoOrDate: string): string {
@@ -38,7 +40,7 @@ function formatDate(isoOrDate: string): string {
 
 function StarIcon() {
   return (
-    <svg aria-hidden="true" className="size-4 text-amber-500 fill-amber-400" viewBox="0 0 20 20">
+    <svg aria-hidden="true" className="size-4 fill-brand-tertiary text-brand-tertiary" viewBox="0 0 20 20">
       <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
     </svg>
   );
@@ -47,10 +49,10 @@ function StarIcon() {
 function ReviewStatusBadge({ status }: { status: ReviewStatus }) {
   const copy = translations.moderation.status;
   const label = copy[status] ?? status;
-  const style = statusStyles[status] ?? "bg-slate-50 text-slate-600 border-slate-200";
+  const tone = statusTones[status] ?? "neutral";
 
   return (
-    <span className={`inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium ${style}`}>
+    <span className={`${statusBadgeBaseClass} ${statusToneBadgeClass[tone]}`}>
       {label}
     </span>
   );
@@ -79,16 +81,15 @@ interface ReviewProfileLinkProps {
 }
 
 function ReviewProfileLink({ role, name, id, href }: ReviewProfileLinkProps) {
-  const copy = translations.moderation.table;
 
   return (
     <div className="min-w-0">
-      <span className="block text-[11px] font-medium text-[#536176]">{role}</span>
+      <span className="block text-[11px] font-medium text-brand-muted">{role}</span>
       <Link
         href={href}
         onClick={(event) => event.stopPropagation()}
         onKeyDown={(event) => event.stopPropagation()}
-        className="block truncate font-medium text-[#147560] underline underline-offset-2"
+        className="block truncate font-medium text-brand-primary underline-offset-2 hover:text-brand-secondary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
       >
         {name ?? `${role} #${id}`}
       </Link>
@@ -113,7 +114,7 @@ function ReviewActionButtons({ review, onView, onHide, onRestore }: ReviewAction
         event.stopPropagation();
         onRestore?.(review);
       }}
-      className="inline-flex items-center rounded-lg border border-[#147560]/30 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-[#147560] transition-colors hover:bg-emerald-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147560]"
+      className="inline-flex items-center rounded-md px-2 py-1 text-xs font-medium text-brand-secondary transition-colors hover:bg-brand-secondary/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
     >
       {actions.restore}
     </button>
@@ -125,7 +126,7 @@ function ReviewActionButtons({ review, onView, onHide, onRestore }: ReviewAction
         event.stopPropagation();
         onHide?.(review);
       }}
-      className="inline-flex items-center rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600"
+      className="inline-flex items-center rounded-md px-2 py-1 text-xs font-medium text-red-700 transition-colors hover:bg-red-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
     >
       {actions.hide}
     </button>
@@ -140,7 +141,7 @@ function ReviewActionButtons({ review, onView, onHide, onRestore }: ReviewAction
           event.stopPropagation();
           onView?.(review);
         }}
-        className="rounded-lg border border-[#1A2B48]/20 px-2.5 py-1 text-xs font-semibold text-[#1A2B48] hover:bg-[#F4F1EE] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147560]"
+        className="rounded-lg border border-brand-primary/20 px-2.5 py-1 text-xs font-semibold text-brand-primary hover:bg-brand-neutral focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
       >
         {actions.viewDetails}
       </button>
@@ -181,10 +182,10 @@ function ReviewModerationTableRow({
       }}
       tabIndex={onSelectReview ? 0 : undefined}
       className={`transition-colors hover:bg-[#f8f9fa] ${
-        onSelectReview ? "cursor-pointer focus:bg-[#F4F1EE]/50 focus:outline-none focus:ring-1 focus:ring-[#147560]" : ""
+        onSelectReview ? "cursor-pointer focus:bg-brand-neutral/50 focus:outline-none focus:ring-1 focus:ring-brand-secondary" : ""
       }`.trim()}
     >
-      <td className="space-y-2 px-3 py-3 text-sm text-[#1A2B48]">
+      <td className="space-y-2 px-3 py-3 text-sm text-brand-primary">
         <ReviewProfileLink
           role={copy.author}
           name={review.consumerName}
@@ -199,9 +200,9 @@ function ReviewModerationTableRow({
         />
       </td>
       <td className="px-3 py-3 text-sm">
-        <div className="flex items-center gap-1.5" aria-label={`Calificación: ${review.rating} de 5`}>
+        <div className="flex items-center gap-1.5" aria-label={copy.ratingLabel.replace("{rating}", String(review.rating))}>
           <StarIcon />
-          <span className="font-semibold text-[#1A2B48]">{review.rating}</span>
+          <span className="font-semibold text-brand-primary">{review.rating}</span>
         </div>
       </td>
       <td className="px-3 py-3 text-sm">
@@ -209,15 +210,15 @@ function ReviewModerationTableRow({
           {review.pendingReportCount > 0 ? (
             <span
               aria-label={`${review.pendingReportCount} ${reportCountLabel}`}
-              className="inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-900"
+              className="inline-flex items-center rounded-full border border-brand-tertiary/60 bg-brand-tertiary-soft px-2 py-0.5 text-xs font-semibold text-brand-tertiary-fg"
             >
               {review.pendingReportCount} {reportCountLabel}
             </span>
           ) : (
-            <span className="text-xs text-[#536176]">{copy.noReason}</span>
+            <span className="text-sm"><EmptyValue label={copy.noReason} /></span>
           )}
           {reportedOn !== "—" && (
-            <p className="text-xs text-[#536176]">
+            <p className="text-xs text-brand-muted">
               {copy.reportedOn} <time dateTime={review.reportedOn ?? undefined}>{reportedOn}</time>
             </p>
           )}
@@ -246,8 +247,8 @@ export function ReviewModerationTable({
 
   if (reviews.length === 0) {
     return (
-      <div className={`rounded-2xl border border-[#1A2B48]/10 bg-white p-12 text-center ${className}`.trim()}>
-        <p className="text-sm font-medium text-[#536176]">{emptyMessage || copy.empty}</p>
+      <div className={`rounded-lg border border-brand-primary/10 bg-white p-12 text-center ${className}`.trim()}>
+        <p className="text-sm font-medium text-brand-muted">{emptyMessage || copy.empty}</p>
       </div>
     );
   }

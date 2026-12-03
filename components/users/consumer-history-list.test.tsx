@@ -43,7 +43,7 @@ describe("ConsumerHistoryList", () => {
     expect(within(table).getByText("Juan Gómez")).toBeInTheDocument();
     expect(within(table).getByText("Completada")).toBeInTheDocument();
 
-    const links = screen.getAllByRole("link", { name: "Ver en Centro de Operaciones" });
+    const links = screen.getAllByRole("link", { name: "Ver operación" });
     expect(links).toHaveLength(2);
     expect(links[0]).toHaveAttribute("href", "/operaciones/105");
     expect(links[1]).toHaveAttribute("href", "/operaciones/106");

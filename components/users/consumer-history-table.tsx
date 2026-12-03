@@ -2,21 +2,23 @@ import Link from "next/link";
 import type { ConsumerHistoryItem } from "@/domain/users/consumer-history";
 import { translations } from "@/infrastructure/i18n/translations";
 import { ROUTES } from "@/lib/routes";
+import { ArrowLinkIcon } from "@/components/ui/arrow-link-icon";
+import { InitialsAvatar } from "@/components/ui/initials-avatar";
 
 export interface ConsumerHistoryTableProps {
   history: ConsumerHistoryItem[];
 }
 
 const STATUS_STYLES: Record<string, string> = {
-  scheduled: "bg-blue-50 text-blue-700 border-blue-200",
-  awaiting_payment: "bg-amber-50 text-amber-700 border-amber-200",
-  paid: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  accepted: "bg-blue-50 text-blue-700 border-blue-200",
-  rejected: "bg-red-50 text-red-700 border-red-200",
-  in_progress: "bg-blue-50 text-blue-700 border-blue-200",
-  completed: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  cancelled: "bg-red-50 text-red-700 border-red-200",
-  pending: "bg-amber-50 text-amber-700 border-amber-200",
+  scheduled: "border-brand-primary/15 bg-brand-neutral text-brand-primary",
+  awaiting_payment: "border-brand-tertiary/60 bg-brand-tertiary-soft text-brand-tertiary-fg",
+  paid: "border-brand-secondary/25 bg-brand-secondary/10 text-brand-secondary-hover",
+  accepted: "border-brand-primary/15 bg-brand-neutral text-brand-primary",
+  rejected: "border-red-200 bg-red-50 text-red-700",
+  in_progress: "border-brand-primary/15 bg-brand-neutral text-brand-primary",
+  completed: "border-brand-secondary/25 bg-brand-secondary/10 text-brand-secondary-hover",
+  cancelled: "border-red-200 bg-red-50 text-red-700",
+  pending: "border-brand-tertiary/60 bg-brand-tertiary-soft text-brand-tertiary-fg",
 };
 
 function formatDate(isoOrDate: string): string {
@@ -35,32 +37,19 @@ function formatDate(isoOrDate: string): string {
 function ConsumerHistoryRow({ item }: { item: ConsumerHistoryItem }) {
   const copy = translations.users.consumerDetail.history;
   const statusClass =
-    STATUS_STYLES[item.status] ?? "bg-gray-100 text-gray-700 border-gray-200";
+    STATUS_STYLES[item.status] ?? "border-brand-border bg-white text-brand-muted";
   const statusLabel =
     (copy.statuses as Record<string, string>)[item.status] ?? item.status;
 
   return (
-    <tr className="transition-colors hover:bg-[#F4F1EE]/30">
-      <td className="px-6 py-4 whitespace-nowrap text-[#536176]">
+    <tr className="transition-colors hover:bg-brand-neutral/30">
+      <td className="px-6 py-4 whitespace-nowrap text-brand-muted">
         {formatDate(item.createdAt)}
       </td>
       <td className="px-6 py-4">
         <div className="flex items-center gap-2">
-          {item.provider.profilePhotoUrl ? (
-            <img
-              src={item.provider.profilePhotoUrl}
-              alt={item.provider.name}
-              className="size-7 rounded-full object-cover border border-[#1A2B48]/10"
-            />
-          ) : (
-            <div
-              aria-label={item.provider.name}
-              className="flex size-7 items-center justify-center rounded-full bg-[#1A2B48]/10 font-bold text-xs text-[#1A2B48]"
-            >
-              {item.provider.name.charAt(0)}
-            </div>
-          )}
-          <span className="font-medium text-[#1A2B48]">{item.provider.name}</span>
+          <InitialsAvatar fullName={item.provider.name} photoUrl={item.provider.profilePhotoUrl} size="sm" />
+          <span className="font-medium text-brand-primary">{item.provider.name}</span>
         </div>
       </td>
       <td className="px-6 py-4 whitespace-nowrap">
@@ -73,9 +62,10 @@ function ConsumerHistoryRow({ item }: { item: ConsumerHistoryItem }) {
       <td className="px-6 py-4 whitespace-nowrap text-right">
         <Link
           href={ROUTES.operationDetail(item.operationId)}
-          className="inline-flex items-center rounded-lg border border-[#147560]/30 bg-white px-3 py-1.5 text-xs font-medium text-[#147560] transition-colors hover:bg-[#147560]/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147560]"
+          className="group inline-flex items-center gap-1 rounded-sm text-sm font-medium text-brand-secondary hover:text-brand-secondary-hover hover:underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
         >
           {copy.viewOperation}
+          <ArrowLinkIcon />
         </Link>
       </td>
     </tr>
@@ -87,8 +77,8 @@ export function ConsumerHistoryTable({ history }: ConsumerHistoryTableProps) {
 
   return (
     <div className="overflow-x-auto">
-      <table className="w-full text-left text-sm text-[#1A2B48]">
-        <thead className="border-b border-[#1A2B48]/10 bg-[#F4F1EE]/50 text-xs font-semibold uppercase tracking-wider text-[#1A2B48]/60">
+      <table className="w-full text-left text-sm text-brand-primary">
+        <thead className="admin-table-heading">
           <tr>
             <th scope="col" className="px-6 py-4">{columns.date}</th>
             <th scope="col" className="px-6 py-4">{columns.provider}</th>
@@ -96,7 +86,7 @@ export function ConsumerHistoryTable({ history }: ConsumerHistoryTableProps) {
             <th scope="col" className="px-6 py-4 text-right">{columns.actions}</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-[#1A2B48]/5">
+        <tbody className="divide-y divide-brand-primary/5">
           {history.map((item) => (
             <ConsumerHistoryRow
               key={`${item.resourceType}-${item.resourceId}`}

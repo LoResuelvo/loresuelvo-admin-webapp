@@ -36,9 +36,9 @@ function AuditedChatErrorState({
   return (
     <div
       role="alert"
-      className={`rounded-xl border p-4 text-center space-y-3 ${
+      className={`rounded-lg border p-4 text-center space-y-3 ${
         isForbidden
-          ? "border-amber-200 bg-amber-50 text-amber-800"
+          ? "border-brand-tertiary/60 bg-brand-tertiary-soft text-brand-tertiary-fg"
           : "border-red-200 bg-red-50 text-red-800"
       }`}
     >
@@ -49,7 +49,7 @@ function AuditedChatErrorState({
           onClick={onBack}
           className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
             isForbidden
-              ? "border border-amber-300 bg-white text-amber-800 hover:bg-amber-50"
+              ? "border border-brand-tertiary bg-white text-brand-tertiary-fg hover:bg-brand-tertiary-soft"
               : "border border-red-300 bg-white text-red-800 hover:bg-red-50"
           }`}
         >
@@ -89,7 +89,7 @@ function AuditedChatSuccessView({
   return (
     <div className="space-y-4">
       {result.sharedConversation && (
-        <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">
+        <p className="rounded-lg bg-brand-tertiary-soft p-3 text-sm text-brand-tertiary-fg">
           {translations.operations.chat.sharedConversation}
         </p>
       )}
@@ -100,18 +100,18 @@ function AuditedChatSuccessView({
       />
       {result.nextCursor && (
         <button type="button" onClick={onLoadMore} disabled={isLoading}
-          className="rounded-lg border border-[#1A2B48]/20 px-3 py-1.5 text-sm font-medium disabled:opacity-50">
+          className="rounded-lg border border-brand-primary/20 px-3 py-1.5 text-sm font-medium disabled:opacity-50">
           {isLoading ? translations.operations.chat.loading : translations.operations.chat.loadMore}
         </button>
       )}
-      <div className="flex items-center justify-between pt-3 border-t border-[#1A2B48]/10 text-xs text-[#536176]">
+      <div className="flex items-center justify-between pt-3 border-t border-brand-primary/10 text-xs text-brand-muted">
         <span role="status" aria-live="polite">
           {translations.operations.chat.loadedMessages}: {result.items.length}
         </span>
         <button
           type="button"
           onClick={onClose}
-          className="rounded-lg border border-[#1A2B48]/20 px-3 py-1.5 text-xs font-medium text-[#1A2B48] hover:bg-[#F4F1EE]"
+          className="rounded-lg border border-brand-primary/20 px-3 py-1.5 text-xs font-medium text-brand-primary hover:bg-brand-neutral"
         >
           {translations.operations.chat.close}
         </button>

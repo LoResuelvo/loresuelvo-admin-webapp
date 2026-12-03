@@ -9,6 +9,8 @@ import {
 } from "@/app/(dashboard)/operaciones/actions";
 import { translations } from "@/infrastructure/i18n/translations";
 import { ROUTES } from "@/lib/routes";
+import { ARGENTINA_TIME_ZONE, formatDateTime } from "@/lib/date-format";
+import { orderStatusLabel } from "./order-status";
 import { OperationHeader } from "./operation-header";
 import { OperationTimeline } from "./operation-timeline";
 import { OperationRequestCard } from "./operation-request-card";
@@ -42,7 +44,7 @@ function DetailAlert({
   return (
     <div
       role="alert"
-      className={`rounded-2xl border ${borderColor} ${bgColor} p-6 text-center ${textColor}`}
+      className={`rounded-lg border ${borderColor} ${bgColor} p-6 text-center ${textColor}`}
     >
       <p className="font-semibold text-lg">{message}</p>
       {description && <p className="mt-1 text-sm opacity-90">{description}</p>}
@@ -50,7 +52,7 @@ function DetailAlert({
         <div className="mt-4">
           <Link
             href={backLink.href}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#147560]/20 bg-white px-4 py-2 text-sm font-medium text-[#147560] shadow-2xs hover:bg-[#147560]/5 transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-brand-secondary/20 bg-white px-4 py-2 text-sm font-medium text-brand-secondary hover:bg-brand-secondary/5 transition-colors"
           >
             {backLink.label}
           </Link>
@@ -60,7 +62,7 @@ function DetailAlert({
         <button
           type="button"
           onClick={onRetry}
-          className="mt-4 inline-flex items-center rounded-lg bg-[#147560] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#105F4E]"
+          className="mt-4 inline-flex items-center rounded-lg bg-brand-secondary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-secondary-hover"
         >
           {translations.operations.retry}
         </button>
@@ -118,23 +120,12 @@ function getOverdueSchedule(
     return undefined;
   }
 
-  const scheduledTimestamp = Date.parse(order.scheduledFor);
-  if (!Number.isFinite(scheduledTimestamp) || scheduledTimestamp >= now) return undefined;
+  const scheduledTimestamp = new Date(order.scheduledFor);
+  if (Number.isNaN(scheduledTimestamp.getTime()) || scheduledTimestamp.getTime() >= now) return undefined;
 
   return {
-    date: new Intl.DateTimeFormat("es-AR", {
-      day: "2-digit",
-      month: "2-digit",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-      hourCycle: "h23",
-      timeZone: "America/Argentina/Buenos_Aires",
-    }).format(scheduledTimestamp),
-    status:
-      translations.operations.order.status[
-        order.status as keyof typeof translations.operations.order.status
-      ] ?? order.status,
+    date: formatDateTime(scheduledTimestamp, { timeZone: ARGENTINA_TIME_ZONE }),
+    status: orderStatusLabel(order.status),
   };
 }
 
@@ -177,6 +168,7 @@ function OperationDetailContent({
         overdueOrderStatus={overdueSchedule?.status}
         onInspectChat={() => setIsChatDialogOpen(true)}
       />
+      <OperationTimeline milestones={operation.timeline.map(m => ({ ...m, title: translations.operations.timeline[m.type as keyof typeof translations.operations.timeline] ?? m.title }))} />
       {operation.request && <OperationRequestCard request={operation.request} />}
       <OperationProposalCard proposals={operation.proposals} />
       <OperationOrderCard order={operation.order} />
@@ -184,7 +176,6 @@ function OperationDetailContent({
         completionReport={operation.order?.completionReport}
         review={operation.order?.review}
       />
-      <OperationTimeline milestones={operation.timeline.map(m => ({ ...m, title: translations.operations.timeline[m.type as keyof typeof translations.operations.timeline] ?? m.title }))} />
       {!!operation.relatedProposals?.length && <section aria-label={translations.operations.relatedProposals}>
         <h2>{translations.operations.relatedProposals}</h2>
         {operation.relatedProposals.map(proposal => <Link key={proposal.operationId} href={ROUTES.operationDetail(proposal.operationId)}>{proposal.description}</Link>)}
@@ -211,9 +202,9 @@ export function OperationDetailClient({ id }: OperationDetailClientProps) {
       <DetailAlert
         message={error ?? translations.operations.detail.forbidden}
         description={translations.operations.detail.forbiddenDescription}
-        borderColor="border-amber-200"
-        bgColor="bg-amber-50"
-        textColor="text-amber-800"
+        borderColor="border-brand-tertiary/60"
+        bgColor="bg-brand-tertiary-soft"
+        textColor="text-brand-tertiary-fg"
       />
     );
   }
@@ -223,9 +214,9 @@ export function OperationDetailClient({ id }: OperationDetailClientProps) {
       <DetailAlert
         message={error ?? translations.operations.detail.notFound}
         description={translations.operations.detail.notFoundDescription}
-        borderColor="border-slate-200"
-        bgColor="bg-slate-50"
-        textColor="text-slate-700"
+        borderColor="border-brand-border"
+        bgColor="bg-brand-neutral/60"
+        textColor="text-brand-primary"
         backLink={{
           href: ROUTES.operations,
           label: translations.operations.detail.backToList,

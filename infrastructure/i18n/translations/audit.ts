@@ -38,6 +38,7 @@ export const auditTranslations = {
     operatorPlaceholder: "Ingresá el ID del operador...",
     dateFrom: "Fecha desde",
     dateTo: "Fecha hasta",
+    datePlaceholder: "dd/mm/aaaa",
     clear: "Limpiar filtros",
   },
   detail: {
@@ -59,6 +60,6 @@ export const auditTranslations = {
   loadingMore: "Cargando más registros...",
   loadMore: "Cargar más",
   error: "No pudimos cargar los registros de auditoría. Reintentá en unos minutos. Si el problema continúa, contactá al equipo de soporte.",
-  forbidden: "No posees permisos suficientes para acceder a la consola de auditoría.",
+  forbidden: "No tenés permisos para acceder a la consola de auditoría.",
   retry: "Reintentar",
 } as const;

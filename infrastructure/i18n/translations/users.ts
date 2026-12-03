@@ -59,9 +59,11 @@ export const usersTranslations = {
     retry: "Reintentar",
   },
   diagnostic: {
-    title: "Diagnóstico Operativo",
+    title: "Ficha del prestador",
+    regionLabel: "Diagnóstico operativo del prestador",
     checks: {
       title: "Evidencia del diagnóstico",
+      summary: "Ver evidencia del diagnóstico",
       results: { pass: "Correcto", warning: "Atención", unknown: "Sin evidencia suficiente" },
       controls: { identity_verification: "Verificación de identidad", payment_account_connection: "Conexión de cobros", payment_token_expiry: "Vigencia de credenciales de cobro", calendar_connection: "Conexión de calendario" },
       reasons: {
@@ -82,7 +84,7 @@ export const usersTranslations = {
       categoryLabel: "Rubro asignado",
     },
     conditions: {
-      title: "Condiciones Operativas",
+      title: "Condiciones operativas",
       identity: {
         title: "Identidad",
         status: {
@@ -95,10 +97,13 @@ export const usersTranslations = {
           declined: "Rechazado",
           unverified: "Sin verificar",
         },
-        verifiedTitle: "Identidad validada",
-        pendingTitle: "Verificación pendiente",
-        inReviewTitle: "Identidad en revisión",
-        unverifiedTitle: "Sin verificar",
+        nextStep: {
+          approved: "No requiere acción",
+          inReview: "Esperá el resultado de la revisión",
+          inProgress: "Esperá a que termine la verificación",
+          start: "Pedile que verifique su identidad",
+          retry: "Pedile que vuelva a verificar su identidad",
+        },
         verifiedAtLabel: "Verificado",
       },
       payments: {
@@ -117,21 +122,22 @@ export const usersTranslations = {
         inactive: "Inactiva",
         activeForRequests: "Habilitada para solicitudes",
         inactiveForRequests: "Inactiva para solicitudes",
-        configured: "configuradas",
-        noZones: "Sin zonas asignadas",
+        receivesIn: (active: number, total: number) => `Recibe solicitudes en ${active} de ${total} zonas`,
+        noZones: "Sin zonas asignadas: no recibe solicitudes",
       },
       calendar: {
         actionRequired: "Requiere autorización",
-        linked: "Cuenta de calendario vinculada",
-        unlinked: "Sin cuenta de calendario vinculada",
+        linked: "Sus turnos se sincronizan con el calendario",
+        unlinked: "Pedile que vincule su calendario",
+        reauthorize: "Pedile que vuelva a autorizar el calendario",
         title: "Calendario",
         connected: "Conectado",
         disconnected: "Desconectado",
       },
     },
     activity: {
-      title: "Resumen de Actividad",
-      subtitle: "Actividad reciente y reputación registrada del prestador",
+      title: "Resumen de actividad",
+      subtitle: "Actividad reciente y reputación del prestador",
       notAvailable: "No informado",
       metrics: {
         totalRequests: "Solicitudes recibidas",
@@ -141,13 +147,13 @@ export const usersTranslations = {
         reviewsCount: "opiniones",
       },
       recentOperations: {
-        title: "Historial de Contrataciones",
+        title: "Historial de contrataciones",
         types: { job_request: "Solicitud", service_proposal: "Propuesta", work_order: "Orden" },
         client: "Cliente",
         category: "Rubro",
         status: "Estado",
         date: "Fecha",
-        viewDetail: "Ver en Centro de Operaciones",
+        viewDetail: "Ver operación",
         empty: "No registra contrataciones recientes",
         statuses: {
           pending: "Pendiente", accepted: "Aceptada", rejected: "Rechazada",
@@ -169,10 +175,10 @@ export const usersTranslations = {
     retry: "Reintentar",
   },
   consumerDetail: {
-    title: "Ficha del Consumidor",
+    title: "Ficha del consumidor",
     backToList: "Volver a usuarios",
     profile: {
-      title: "Datos del Consumidor",
+      title: "Datos del consumidor",
       emailLabel: "Correo",
       phoneLabel: "Teléfono",
       registeredAtLabel: "Fecha de registro",
@@ -181,8 +187,7 @@ export const usersTranslations = {
       notAvailable: "No disponible",
     },
     history: {
-      title: "Historial de Contrataciones",
-      subtitle: "Registro cronológico de servicios contratados en la plataforma",
+      title: "Historial de contrataciones",
       columns: {
         date: "Fecha",
         category: "Rubro",
@@ -219,7 +224,7 @@ export const usersTranslations = {
       loadingMore: "Cargando más interacciones...",
       loadMore: "Cargar más interacciones",
       retry: "Reintentar",
-      viewOperation: "Ver en Centro de Operaciones",
+      viewOperation: "Ver operación",
       empty: "El consumidor no registra contrataciones previas",
     },
     loading: "Cargando ficha del consumidor...",

@@ -48,7 +48,7 @@ describe("ClaimsTable", () => {
 
     expect(screen.getByText("Fecha")).toBeInTheDocument();
     expect(screen.getByText("Reclamante")).toBeInTheDocument();
-    expect(screen.getByText("Demandado")).toBeInTheDocument();
+    expect(screen.getByText("Contraparte")).toBeInTheDocument();
     expect(screen.getByText("Rubro")).toBeInTheDocument();
     expect(screen.getByText("Estado")).toBeInTheDocument();
     expect(screen.getByText("Urgencia")).toBeInTheDocument();

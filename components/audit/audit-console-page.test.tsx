@@ -92,13 +92,13 @@ describe("AuditConsolePage", () => {
   it("displays forbidden message when user lacks permissions", async () => {
     vi.mocked(getAuditLogsAction).mockResolvedValue({
       success: false,
-      error: "No posees permisos suficientes para acceder a la consola de auditoría.",
+      error: "No tenés permisos para acceder a la consola de auditoría.",
       isForbidden: true,
     });
 
     render(<AuditConsolePage />);
     await waitFor(() => {
-      expect(screen.getByText("No posees permisos suficientes para acceder a la consola de auditoría.")).toBeInTheDocument();
+      expect(screen.getByText("No tenés permisos para acceder a la consola de auditoría.")).toBeInTheDocument();
     });
     expect(screen.getByRole("alert")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Reintentar" })).not.toBeInTheDocument();

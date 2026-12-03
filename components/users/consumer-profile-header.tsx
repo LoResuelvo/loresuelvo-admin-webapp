@@ -1,4 +1,6 @@
 import { translations } from "@/infrastructure/i18n/translations";
+import { EmptyValue } from "@/components/ui/empty-value";
+import { InitialsAvatar } from "@/components/ui/initials-avatar";
 
 export interface ConsumerCoverageZone {
   id: number;
@@ -16,50 +18,10 @@ export interface ConsumerProfileHeaderProps {
 }
 
 function formatDate(isoOrDate: string): string {
-  try {
-    const parts = isoOrDate.split("T")[0].split("-");
-    if (parts.length === 3) {
-      const [year, month, day] = parts;
-      return `${day}/${month}/${year}`;
-    }
-    return isoOrDate;
-  } catch {
-    return isoOrDate;
-  }
-}
-
-function ConsumerAvatar({
-  fullName,
-  profilePhotoUrl,
-}: {
-  fullName: string;
-  profilePhotoUrl?: string;
-}) {
-  const initials = fullName
-    .split(" ")
-    .map((part) => part.charAt(0))
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
-
-  if (profilePhotoUrl) {
-    return (
-      <img
-        src={profilePhotoUrl}
-        alt={fullName}
-        className="size-16 rounded-full border border-[#1A2B48]/10 object-cover"
-      />
-    );
-  }
-
-  return (
-    <div
-      aria-label={fullName}
-      className="flex size-16 items-center justify-center rounded-full bg-[#1A2B48]/10 font-bold text-lg text-[#1A2B48]"
-    >
-      {initials}
-    </div>
-  );
+  const parts = isoOrDate.split("T")[0].split("-");
+  if (parts.length !== 3) return isoOrDate;
+  const [year, month, day] = parts;
+  return `${day}/${month}/${year}`;
 }
 
 function ConsumerContactInfo({
@@ -72,13 +34,13 @@ function ConsumerContactInfo({
   const copy = translations.users.consumerDetail.profile;
 
   return (
-    <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[#536176]">
+    <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-brand-muted">
       <span>
-        <strong className="font-medium text-[#1A2B48]/70">{copy.emailLabel}:</strong> {email}
+        <strong className="font-medium text-brand-primary/70">{copy.emailLabel}:</strong> {email}
       </span>
-      <span aria-hidden="true" className="text-[#1A2B48]/20">•</span>
+      <span aria-hidden="true" className="text-brand-primary/20">•</span>
       <span>
-        <strong className="font-medium text-[#1A2B48]/70">{copy.registeredAtLabel}:</strong> {formatDate(registeredAt)}
+        <strong className="font-medium text-brand-primary/70">{copy.registeredAtLabel}:</strong> {formatDate(registeredAt)}
       </span>
     </div>
   );
@@ -94,16 +56,22 @@ function ConsumerAddressBadge({
   const copy = translations.users.consumerDetail.profile;
 
   return (
-    <div className="flex flex-col items-start gap-1 rounded-xl bg-[#F4F1EE]/50 px-4 py-3 sm:items-end">
-      <span className="text-xs font-semibold uppercase tracking-wider text-[#1A2B48]/60">
-        {copy.addressLabel}
-      </span>
-      <span className="font-semibold text-sm text-[#1A2B48]">
-        {currentAddress ?? copy.notAvailable}
-      </span>
-      <span className="inline-flex items-center rounded-lg bg-[#147560]/10 px-2.5 py-0.5 font-medium text-xs text-[#147560]">
-        {coverageZone?.name ?? copy.notAvailable}
-      </span>
+    <div className="flex flex-col items-start gap-1 sm:items-end">
+      <span className="text-xs font-medium text-brand-muted">{copy.addressLabel}</span>
+      {currentAddress || coverageZone ? (
+        <>
+          {currentAddress && <span className="text-sm font-semibold text-brand-primary">{currentAddress}</span>}
+          {coverageZone && (
+            <span className="inline-flex items-center rounded-md bg-brand-secondary/10 px-2.5 py-0.5 text-xs font-medium text-brand-secondary-hover">
+              {coverageZone.name}
+            </span>
+          )}
+        </>
+      ) : (
+        <span className="text-sm">
+          <EmptyValue label={copy.notAvailable} />
+        </span>
+      )}
     </div>
   );
 }
@@ -122,12 +90,12 @@ export function ConsumerProfileHeader({
   return (
     <div
       data-testid="consumer-profile-header"
-      className="flex flex-col gap-6 rounded-2xl border border-[#1A2B48]/10 bg-white p-6 shadow-xs sm:flex-row sm:items-center sm:justify-between"
+      className="flex flex-col gap-6 rounded-lg border border-brand-primary/10 bg-white p-6 sm:flex-row sm:items-center sm:justify-between"
     >
       <div className="flex items-center gap-4">
-        <ConsumerAvatar fullName={fullName} profilePhotoUrl={profilePhotoUrl} />
+        <InitialsAvatar fullName={fullName} photoUrl={profilePhotoUrl} size="lg" />
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-[#1A2B48] sm:text-2xl">
+          <h1 className="text-xl font-bold tracking-tight text-brand-primary sm:text-2xl">
             {fullName}
           </h1>
           <ConsumerContactInfo email={email} registeredAt={registeredAt} />

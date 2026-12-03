@@ -23,13 +23,13 @@ function ModerationError({
     : error;
 
   return (
-    <div role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-6 text-center text-red-700">
+    <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-6 text-center text-red-700">
       <p className="font-medium">{message}</p>
       {!isForbidden && (
         <button
           type="button"
           onClick={onRetry}
-          className="mt-4 inline-flex items-center rounded-lg bg-[#147560] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#105F4E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147560]"
+          className="mt-4 inline-flex items-center rounded-lg bg-brand-secondary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-secondary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
         >
           {translations.moderation.retry}
         </button>
@@ -50,16 +50,18 @@ function ModerationFeedbackBanner({
       data-testid="moderation-feedback"
       role="status"
       aria-live="polite"
-      className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-medium text-emerald-800"
+      className="flex items-center justify-between rounded-lg border border-brand-secondary/25 bg-brand-secondary/10 p-4 text-sm font-medium text-brand-secondary-hover"
     >
       <span>{message}</span>
       <button
         type="button"
         onClick={onDismiss}
-        aria-label="Cerrar notificación"
-        className="text-xs font-semibold text-emerald-700 hover:text-emerald-900"
+        aria-label={translations.moderation.feedback.dismiss}
+        className="rounded-md p-1 text-brand-secondary-hover hover:bg-brand-secondary/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-secondary"
       >
-        ✕
+        <svg aria-hidden="true" className="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
+        </svg>
       </button>
     </div>
   );

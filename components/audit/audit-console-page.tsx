@@ -13,7 +13,7 @@ function AuditForbidden({ message }: { message: string }) {
   return (
     <div
       role="alert"
-      className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-center text-amber-800"
+      className="rounded-lg border border-brand-tertiary/60 bg-brand-tertiary-soft p-6 text-center text-brand-tertiary-fg"
     >
       <p className="font-medium">{message}</p>
     </div>
@@ -23,12 +23,12 @@ function AuditForbidden({ message }: { message: string }) {
 function AuditErrorView({ error, onRetry }: { error: string; onRetry: () => void }) {
   const copy = translations.audit;
   return (
-    <div role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-6 text-center text-red-700">
+    <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-6 text-center text-red-700">
       <p className="font-medium">{error}</p>
       <button
         type="button"
         onClick={onRetry}
-        className="mt-4 inline-flex items-center rounded-lg bg-[#147560] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#105F4E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147560]"
+        className="mt-4 inline-flex items-center rounded-lg bg-brand-secondary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-secondary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
       >
         {copy.retry}
       </button>
@@ -149,7 +149,7 @@ export function AuditConsolePage({ initialFilters }: AuditConsolePageProps) {
             onClick={() => void loadNextPage(filters, nextCursor)}
             disabled={isLoadingMore}
             aria-busy={isLoadingMore}
-            className="inline-flex items-center rounded-lg border border-[#147560] px-4 py-2 text-sm font-medium text-[#147560] transition-colors hover:bg-[#147560]/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147560] disabled:cursor-wait disabled:opacity-60"
+            className="inline-flex items-center rounded-lg border border-brand-secondary px-4 py-2 text-sm font-medium text-brand-secondary transition-colors hover:bg-brand-secondary/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary disabled:cursor-wait disabled:opacity-60"
           >
             {isLoadingMore
               ? copy.loadingMore

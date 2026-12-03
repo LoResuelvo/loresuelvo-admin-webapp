@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { translations } from "@/infrastructure/i18n/translations";
 
@@ -29,10 +30,11 @@ export function LoginScreen({ onSignIn, notice }: LoginScreenProps) {
   }
 
   return (
-    <main className="grid min-h-svh grid-rows-[auto_1fr] bg-[#F4F1EE] text-[#1A2B48] lg:grid-cols-[1fr_1.05fr] lg:grid-rows-1">
-      <section className="relative isolate flex flex-col overflow-hidden bg-[#1A2B48] px-6 py-8 text-[#F4F1EE] sm:px-12 lg:min-h-svh lg:p-16">
+    <main className="grid min-h-svh grid-rows-[auto_1fr] bg-brand-neutral text-brand-primary lg:grid-cols-[1fr_1.05fr] lg:grid-rows-1">
+      <section className="relative isolate flex flex-col overflow-hidden bg-brand-primary px-6 py-8 text-brand-neutral sm:px-12 lg:min-h-svh lg:p-16">
         <div className="flex items-center gap-3">
-          <p className="text-xl font-semibold tracking-tight">{copy.brand}</p>
+          <Image src="/brand/logo-mark.png" alt="" width={38} height={34} className="h-9 w-auto shrink-0 rounded-md bg-brand-neutral p-1" priority />
+          <p className="font-heading text-xl font-semibold tracking-tight">{copy.brand}</p>
         </div>
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -right-40 -z-10 hidden size-[32rem] rounded-full border border-white/10 lg:block">
           <div className="absolute inset-12 rounded-full border border-white/10" />
@@ -42,24 +44,22 @@ export function LoginScreen({ onSignIn, notice }: LoginScreenProps) {
 
       <section aria-labelledby="login-heading" className="flex min-w-0 flex-col justify-center px-6 py-16 sm:px-12 lg:px-16 xl:px-24">
         <div className="mx-auto w-full max-w-md">
-          <p className="mb-8 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#147560]">
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
-            {copy.area}
-          </p>
-          <p className="mt-5 text-base leading-relaxed text-[#536176]">{copy.description}</p>
-          {visibleNotice && <p role="alert" className="mt-6 rounded-xl border border-[#1A2B48]/15 bg-white p-4 text-sm leading-relaxed text-[#1A2B48]">{visibleNotice}</p>}
+          <p className="text-sm font-semibold text-brand-secondary">{copy.area}</p>
+          <h1 id="login-heading" className="mt-2 font-heading text-3xl font-semibold tracking-tight text-brand-primary">{copy.heading}</h1>
+          <p className="mt-5 text-base leading-relaxed text-brand-muted">{copy.description}</p>
+          {visibleNotice && <p role="alert" className="mt-6 rounded-lg border border-brand-primary/15 bg-white p-4 text-sm leading-relaxed text-brand-primary">{visibleNotice}</p>}
           <button
             type="button"
             onClick={startSignIn}
             disabled={isRedirecting}
             aria-busy={isRedirecting}
-            className="mt-10 flex min-h-14 w-full items-center justify-between gap-4 rounded-xl bg-[#147560] px-6 py-4 text-base font-semibold text-white shadow-sm transition-colors hover:bg-[#105F4E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#147560] motion-reduce:transition-none disabled:cursor-wait disabled:opacity-75"
+            className="mt-10 flex min-h-14 w-full items-center justify-between gap-4 rounded-lg bg-brand-secondary px-6 py-4 text-base font-semibold text-white transition-colors hover:bg-brand-secondary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-secondary motion-reduce:transition-none disabled:cursor-wait disabled:opacity-75"
           >
             {copy.signIn}
             <span aria-hidden="true" className="text-xl">→</span>
           </button>
-          {isRedirecting && <p role="status" className="mt-4 text-sm text-[#536176]">{copy.redirecting}</p>}
-          <p className="mt-8 border-t border-[#1A2B48]/15 pt-6 text-sm leading-relaxed text-[#536176]">{copy.accessNotice}</p>
+          {isRedirecting && <p role="status" className="mt-4 text-sm text-brand-muted">{copy.redirecting}</p>}
+          <p className="mt-8 border-t border-brand-primary/15 pt-6 text-sm leading-relaxed text-brand-muted">{copy.accessNotice}</p>
         </div>
       </section>
     </main>

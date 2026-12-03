@@ -30,6 +30,6 @@ describe("OperationProposalCard", () => {
     expect(screen.getByText(/20%.*de seña/i)).toBeInTheDocument();
     expect(screen.getByText("3 días")).toBeInTheDocument();
     expect(screen.getByText("Desmonte de bacha y recambio de cañería.")).toBeInTheDocument();
-    expect(screen.getByText("Aceptado")).toBeInTheDocument();
+    expect(screen.queryByText("Aceptado")).not.toBeInTheDocument();
   });
 });

@@ -23,11 +23,11 @@ function createProps(overrides: Partial<PaymentsViewProps> = {}): PaymentsViewPr
 describe("PaymentsView", () => {
   it("renders the current payment intent and opens its API-backed details", async () => {
     render(<PaymentsView {...createProps()} />);
-    expect(screen.getByRole("heading", { name: "Consola de pagos" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Pagos" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Cliente #1" })).toBeInTheDocument();
     expect(screen.queryByText("0f8fad5b-d9cb-469f-a165-70867728950e")).not.toBeInTheDocument();
 
-    await userEvent.setup().click(screen.getByRole("button", { name: "Ver desglose y referencias" }));
+    await userEvent.setup().click(screen.getByRole("button", { name: "Ver detalle" }));
     const dialog = screen.getByRole("dialog", { name: "Detalle del pago" });
     expect(within(dialog).getByText("0f8fad5b-d9cb-469f-a165-70867728950e")).toBeInTheDocument();
     expect(within(dialog).getByText("ID de propuesta de servicio")).toBeInTheDocument();
@@ -51,7 +51,7 @@ describe("PaymentsView", () => {
   it("renders empty state when the API returns no payments", () => {
     render(<PaymentsView {...createProps({ items: [] })} />);
     expect(screen.getByTestId("payments-empty")).toBeInTheDocument();
-    expect(screen.getByText("No hay transacciones disponibles")).toBeInTheDocument();
+    expect(screen.getByText("Todavía no hay pagos para mostrar")).toBeInTheDocument();
   });
 
   it("applies a search through the server-filter action callback", async () => {

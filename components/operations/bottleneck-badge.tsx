@@ -1,5 +1,6 @@
 import type { BottleneckType } from "@/domain/operations/operation-summary";
 import { translations } from "@/infrastructure/i18n/translations";
+import { statusToneDotClass, type StatusTone } from "@/components/ui/status-tone";
 
 export type { BottleneckType };
 
@@ -8,50 +9,34 @@ export interface BottleneckBadgeProps {
   className?: string;
 }
 
-const bottleneckConfig: Record<
-  BottleneckType,
-  { container: string; dot: string }
-> = {
-  request_pending_over_24h: {
-    container: "bg-amber-50 text-amber-800 border-amber-200",
-    dot: "bg-amber-500",
-  },
-  booking_deadline_passed: {
-    container: "bg-orange-50 text-orange-800 border-orange-200",
-    dot: "bg-orange-500",
-  },
-  scheduled_today: {
-    container: "text-[#536176]",
-    dot: "bg-[#82938b]",
-  },
-  delayed: {
-    container: "bg-rose-50 text-rose-800 border-rose-200",
-    dot: "bg-rose-500",
-  },
-  pending_final_payment: {
-    container: "text-amber-800",
-    dot: "bg-amber-500",
-  },
-  stalled: {
-    container: "bg-red-50 text-red-800 border-red-200",
-    dot: "bg-red-500",
-  },
-  none: {
-    container: "text-[#536176]",
-    dot: "bg-[#82938b]",
-  },
+const bottleneckTones: Record<BottleneckType, StatusTone> = {
+  request_pending_over_24h: "pending",
+  booking_deadline_passed: "pending",
+  scheduled_today: "neutral",
+  delayed: "danger",
+  pending_final_payment: "pending",
+  stalled: "danger",
+  none: "neutral",
+};
+
+const toneText: Record<StatusTone, string> = {
+  neutral: "text-brand-muted",
+  pending: "text-brand-tertiary-fg",
+  success: "text-brand-secondary-hover",
+  danger: "text-red-700",
+  info: "text-brand-primary",
 };
 
 export function BottleneckBadge({ bottleneck, className = "" }: BottleneckBadgeProps) {
-  const config = bottleneckConfig[bottleneck] ?? bottleneckConfig.none;
+  const tone = bottleneckTones[bottleneck] ?? bottleneckTones.none;
   const label = translations.operations.bottleneck[bottleneck] ?? translations.operations.bottleneck.none;
 
   return (
     <span
       data-testid="bottleneck-badge"
-      className={`inline-flex items-center gap-1.5 text-xs font-medium ${config.container} ${className}`.trim()}
+      className={`inline-flex items-center gap-1.5 text-xs font-medium ${toneText[tone]} ${className}`.trim()}
     >
-      <span aria-hidden="true" className={`size-1.5 rounded-full ${config.dot}`} />
+      <span aria-hidden="true" className={`size-1.5 rounded-full ${statusToneDotClass[tone]}`} />
       <span>{label}</span>
     </span>
   );

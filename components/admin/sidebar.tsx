@@ -2,6 +2,7 @@ import type { AdminProfile } from "@/domain/auth/admin-profile";
 import { translations } from "@/infrastructure/i18n/translations";
 import { ROUTES } from "@/lib/routes";
 import { AdminNavigation } from "./admin-navigation";
+import { BrandMark } from "./brand-mark";
 
 export interface SidebarProps {
   profile: AdminProfile;
@@ -9,22 +10,14 @@ export interface SidebarProps {
 }
 
 function SidebarHeader({ profile }: { profile: AdminProfile }) {
-  const copy = translations.navigation;
   return (
-    <header role="banner" className="p-5 border-b border-[#1A2B48]/10">
-      <div>
-        <span className="text-lg font-semibold tracking-tight text-[#1A2B48]">
-          {copy.brand}
-        </span>
-        <p className="mt-0.5 text-xs font-medium text-[#536176]">
-          {copy.area}
-        </p>
-      </div>
-      <div className="mt-4 pt-4 border-t border-[#1A2B48]/10 min-w-0">
-        <p className="break-words font-semibold text-sm text-[#1A2B48]">
+    <header role="banner" className="p-5 border-b border-brand-primary/10">
+      <BrandMark />
+      <div className="mt-4 pt-4 border-t border-brand-primary/10 min-w-0">
+        <p className="break-words font-semibold text-sm text-brand-primary">
           {profile.firstName} {profile.lastName}
         </p>
-        <p className="mt-0.5 break-all text-xs text-[#536176]">
+        <p className="mt-0.5 break-all text-xs text-brand-muted">
           {profile.email}
         </p>
       </div>
@@ -43,10 +36,10 @@ function LogoutIcon() {
 function SidebarFooter() {
   const copy = translations.navigation;
   return (
-    <div className="p-3 border-t border-[#1A2B48]/10">
+    <div className="p-3 border-t border-brand-primary/10">
       <a
         href={ROUTES.logout}
-        className="flex items-center gap-3 w-full px-3 py-2.5 rounded-md text-sm font-medium text-[#536176] hover:bg-[#F4F1EE] hover:text-[#1A2B48] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147560] transition-colors"
+        className="flex items-center gap-3 w-full px-3 py-2.5 rounded-md text-sm font-medium text-brand-muted hover:bg-brand-neutral hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary transition-colors"
       >
         <LogoutIcon />
         <span>{copy.signOut}</span>
@@ -61,7 +54,7 @@ export function Sidebar({ profile, className = "" }: SidebarProps) {
   return (
     <aside
       aria-label={copy.mainNav}
-      className={`sticky top-0 h-svh w-56 shrink-0 overflow-y-auto bg-[#f6f8f7] border-r border-[#1A2B48]/10 flex flex-col ${className}`.trim()}
+      className={`sticky top-0 h-svh w-56 shrink-0 overflow-y-auto bg-[#f6f8f7] border-r border-brand-primary/10 flex flex-col ${className}`.trim()}
     >
       <SidebarHeader profile={profile} />
       <AdminNavigation />

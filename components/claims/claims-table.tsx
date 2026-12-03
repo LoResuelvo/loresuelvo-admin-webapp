@@ -1,5 +1,6 @@
 import type { Claim, ClaimantType, ClaimStatus, ClaimUrgency } from "@/domain/claims/claim";
 import { translations } from "@/infrastructure/i18n/translations";
+import { EmptyValue } from "@/components/ui/empty-value";
 
 export type { ClaimantType, ClaimStatus, ClaimUrgency };
 export type ClaimItem = Claim;
@@ -12,16 +13,16 @@ export interface ClaimsTableProps {
 }
 
 const statusStyles: Record<ClaimStatus, string> = {
-  open: "bg-blue-50 text-blue-700 border-blue-200",
-  in_review: "bg-amber-50 text-amber-700 border-amber-200",
-  resolved: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  dismissed: "bg-slate-100 text-slate-700 border-slate-300",
+  open: "border-brand-primary/15 bg-brand-neutral text-brand-primary",
+  in_review: "border-brand-tertiary/60 bg-brand-tertiary-soft text-brand-tertiary-fg",
+  resolved: "border-brand-secondary/25 bg-brand-secondary/10 text-brand-secondary-hover",
+  dismissed: "border-brand-border bg-white text-brand-muted",
 };
 
 const urgencyStyles: Record<ClaimUrgency, string> = {
-  high: "bg-rose-50 text-rose-700 border-rose-200",
-  medium: "bg-amber-50 text-amber-700 border-amber-200",
-  low: "bg-slate-100 text-slate-600 border-slate-200",
+  high: "border-red-200 bg-red-50 text-red-700",
+  medium: "border-brand-tertiary/60 bg-brand-tertiary-soft text-brand-tertiary-fg",
+  low: "border-brand-border bg-white text-brand-muted",
 };
 
 function formatDate(isoOrDate: string): string {
@@ -40,7 +41,7 @@ function formatDate(isoOrDate: string): string {
 function ClaimStatusBadge({ status }: { status: ClaimStatus }) {
   const copy = translations.claims.status;
   const label = copy[status] ?? status;
-  const style = statusStyles[status] ?? "bg-slate-50 text-slate-600 border-slate-200";
+  const style = statusStyles[status] ?? "border-brand-border bg-white text-brand-muted";
 
   return (
     <span className={`inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium ${style}`}>
@@ -52,7 +53,7 @@ function ClaimStatusBadge({ status }: { status: ClaimStatus }) {
 function ClaimUrgencyBadge({ urgency }: { urgency: ClaimUrgency }) {
   const copy = translations.claims.urgency;
   const label = copy[urgency] ?? urgency;
-  const style = urgencyStyles[urgency] ?? "bg-slate-50 text-slate-600 border-slate-200";
+  const style = urgencyStyles[urgency] ?? "border-brand-border bg-white text-brand-muted";
 
   return (
     <span className={`inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium ${style}`}>
@@ -64,7 +65,7 @@ function ClaimUrgencyBadge({ urgency }: { urgency: ClaimUrgency }) {
 function ClaimsTableHeader() {
   const copy = translations.claims.table;
   return (
-    <thead className="border-b border-[#1A2B48]/10 bg-[#F4F1EE]/50 text-xs font-semibold uppercase tracking-wider text-[#1A2B48]/60">
+    <thead className="admin-table-heading">
       <tr>
         <th scope="col" className="px-6 py-4">{copy.date}</th>
         <th scope="col" className="px-6 py-4">{copy.claimant}</th>
@@ -94,33 +95,33 @@ function ClaimsTableRow({ claim, onSelectClaim }: ClaimsTableRowProps) {
         }
       }}
       tabIndex={onSelectClaim ? 0 : undefined}
-      className={`transition-colors hover:bg-[#F4F1EE]/30 ${
-        onSelectClaim ? "cursor-pointer focus:bg-[#F4F1EE]/50 focus:outline-none focus:ring-1 focus:ring-[#147560]" : ""
+      className={`transition-colors hover:bg-brand-neutral/30 ${
+        onSelectClaim ? "cursor-pointer focus:bg-brand-neutral/50 focus:outline-none focus:ring-1 focus:ring-brand-secondary" : ""
       }`.trim()}
     >
-      <td className="px-6 py-4 whitespace-nowrap text-[#536176] font-mono text-xs">
+      <td className="px-6 py-4 whitespace-nowrap text-brand-muted font-mono text-xs">
         {formatDate(claim.createdAt)}
       </td>
       <td className="px-6 py-4 whitespace-nowrap">
-        <div className="font-medium text-[#1A2B48]">{claim.claimantName}</div>
+        <div className="font-medium text-brand-primary">{claim.claimantName}</div>
         {claim.claimantEmail && claim.claimantEmail !== claim.claimantName && (
-          <div className="text-xs text-[#536176]">{claim.claimantEmail}</div>
+          <div className="text-xs text-brand-muted">{claim.claimantEmail}</div>
         )}
-        <div className="text-xs text-[#536176]">
+        <div className="text-xs text-brand-muted">
           {copy.claimantType[claim.claimantType] ?? claim.claimantType}
         </div>
       </td>
       <td className="px-6 py-4 whitespace-nowrap">
-        <div className="font-medium text-[#1A2B48]">{claim.respondentName ?? copy.notAvailable}</div>
+        <div className="font-medium text-brand-primary">{claim.respondentName ?? <EmptyValue label={copy.notAvailable} />}</div>
       </td>
-      <td className="px-6 py-4 font-medium text-[#1A2B48] whitespace-nowrap">
-        {claim.categoryName ?? copy.notAvailable}
+      <td className="px-6 py-4 font-medium text-brand-primary whitespace-nowrap">
+        {claim.categoryName ?? <EmptyValue label={copy.notAvailable} />}
       </td>
       <td className="px-6 py-4 whitespace-nowrap">
         <ClaimStatusBadge status={claim.status} />
       </td>
       <td className="px-6 py-4 whitespace-nowrap">
-        {claim.urgency ? <ClaimUrgencyBadge urgency={claim.urgency} /> : copy.notAvailable}
+        {claim.urgency ? <ClaimUrgencyBadge urgency={claim.urgency} /> : <EmptyValue label={copy.notAvailable} />}
       </td>
     </tr>
   );
@@ -136,13 +137,13 @@ export function ClaimsTable({
   const emptyText = emptyMessage ?? copy.table.empty;
 
   return (
-    <div className={`overflow-x-auto rounded-2xl border border-[#1A2B48]/10 bg-white shadow-xs ${className}`.trim()}>
-      <table aria-label={copy.table.ariaLabel} className="w-full text-left text-sm text-[#1A2B48]">
+    <div className={`overflow-x-auto rounded-lg border border-brand-primary/10 bg-white ${className}`.trim()}>
+      <table aria-label={copy.table.ariaLabel} className="w-full text-left text-sm text-brand-primary">
         <ClaimsTableHeader />
-        <tbody className="divide-y divide-[#1A2B48]/5">
+        <tbody className="divide-y divide-brand-primary/5">
           {claims.length === 0 ? (
             <tr>
-              <td colSpan={6} className="px-6 py-8 text-center text-sm text-[#536176]">
+              <td colSpan={6} className="px-6 py-8 text-center text-sm text-brand-muted">
                 {emptyText}
               </td>
             </tr>

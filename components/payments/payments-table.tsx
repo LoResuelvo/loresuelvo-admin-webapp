@@ -5,6 +5,7 @@ import { PaymentDetailsDialog } from "./payment-details-dialog";
 import { PaymentPurposeBadge } from "./payment-purpose-badge";
 import { PaymentStatusBadge } from "./payment-status-badge";
 import { translations } from "@/infrastructure/i18n/translations";
+import { ARGENTINA_TIME_ZONE, formatDateTime } from "@/lib/date-format";
 import { ROUTES } from "@/lib/routes";
 
 export interface PaymentsTableProps {
@@ -13,11 +14,7 @@ export interface PaymentsTableProps {
 }
 
 function formatDate(value: string): string {
-  return new Intl.DateTimeFormat("es-AR", {
-    dateStyle: "short",
-    timeStyle: "short",
-    timeZone: "America/Argentina/Buenos_Aires",
-  }).format(new Date(value));
+  return formatDateTime(value, { timeZone: ARGENTINA_TIME_ZONE });
 }
 
 function getAnomalyMessages(payment: PaymentIntentSummary): string[] {
@@ -42,10 +39,10 @@ function PaymentParticipant({
 }) {
   return (
     <div className="min-w-0">
-      <span className="block text-[11px] font-medium text-[#536176]">{role}</span>
+      <span className="block text-[11px] font-medium text-brand-muted">{role}</span>
       <Link
         href={href}
-        className="block truncate font-medium text-[#147560] underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147560]"
+        className="block truncate font-medium text-brand-secondary underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
       >
         {name ?? `${role} #${id}`}
       </Link>
@@ -57,7 +54,7 @@ function PaymentAnomalyAlert({ messages }: { messages: string[] }) {
   if (messages.length === 0) return null;
 
   return (
-    <div role="alert" className="mt-2 space-y-1 rounded-md border border-amber-200 bg-amber-50 p-2 text-xs text-amber-900">
+    <div role="alert" className="mt-2 space-y-1 rounded-md border border-brand-tertiary/60 bg-brand-tertiary-soft p-2 text-xs text-brand-tertiary-fg">
       {messages.map((message) => <p key={message}>{message}</p>)}
     </div>
   );
@@ -68,7 +65,7 @@ export function PaymentsTable({ items, className = "" }: PaymentsTableProps) {
 
   return (
     <div className={`admin-table-frame ${className}`.trim()}>
-      <table aria-label={table.ariaLabel} className="w-full min-w-[700px] table-fixed text-left text-sm text-[#1A2B48]">
+      <table aria-label={table.ariaLabel} className="w-full min-w-[700px] table-fixed text-left text-sm text-brand-primary">
         <thead className="admin-table-heading">
           <tr>
             <th scope="col" className="px-3 py-3">{table.date}</th>
@@ -82,7 +79,7 @@ export function PaymentsTable({ items, className = "" }: PaymentsTableProps) {
         <tbody className="divide-y divide-[#e8ebee]">
           {items.map((item) => (
             <tr key={item.id} className="transition-colors hover:bg-[#f8f9fa]">
-              <td className="px-3 py-3 text-xs text-[#536176]">
+              <td className="px-3 py-3 text-xs text-brand-muted">
                 <time dateTime={item.createdOn}>{formatDate(item.createdOn)}</time>
               </td>
               <td className="space-y-2 px-3 py-3">

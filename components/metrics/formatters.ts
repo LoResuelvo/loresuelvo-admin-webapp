@@ -1,6 +1,6 @@
 export function formatDurationMinutes(minutes: number | null | undefined): string {
   if (minutes === null || minutes === undefined) {
-    return "-";
+    return "—";
   }
   if (minutes < 60) {
     return `${minutes} min`;
@@ -73,7 +73,7 @@ export function formatEffectivePeriod(
   timeZone?: string,
   exclusiveEndLabel?: string,
 ): string {
-  if (!from || !to) return "-";
+  if (!from || !to) return "—";
 
   const hasExplicitTimeZoneBoundaries = from.includes("T") && to.includes("T");
   const exclusiveEndSuffix = hasExplicitTimeZoneBoundaries && exclusiveEndLabel

@@ -82,7 +82,7 @@ describe("ClaimsInboxPage", () => {
   it("renders forbidden alert when user lacks permission", async () => {
     vi.mocked(getClaimsAction).mockResolvedValue({
       success: false,
-      error: "No posees permisos suficientes para gestionar reclamos.",
+      error: "No tenés permisos para gestionar reclamos.",
       isForbidden: true,
     });
 
@@ -90,7 +90,7 @@ describe("ClaimsInboxPage", () => {
 
     await waitFor(() => {
       expect(
-        screen.getByText("No posees permisos suficientes para gestionar reclamos."),
+        screen.getByText("No tenés permisos para gestionar reclamos."),
       ).toBeInTheDocument();
     });
   });

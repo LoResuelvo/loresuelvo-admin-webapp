@@ -1,4 +1,4 @@
-Feature: Consola de pagos y desglose económico
+Feature: Pagos y desglose económico
   Como operador autorizado de LoResuelvo
   quiero consultar los pagos y sus condiciones financieras
   para auditar cobros, señas, saldos y retenciones del marketplace

@@ -7,7 +7,7 @@ describe("OperationsFilterBar", () => {
   it("renders bottleneck filter combobox with default label and options", () => {
     render(<OperationsFilterBar />);
 
-    const select = screen.getByRole("combobox", { name: "Alerta Operativa" });
+    const select = screen.getByRole("combobox", { name: "Alerta operativa" });
     expect(select).toBeInTheDocument();
     expect(screen.getByRole("option", { name: "Todas las alertas" })).toBeInTheDocument();
     expect(screen.getByRole("option", { name: "Estancada > 72h" })).toBeInTheDocument();
@@ -19,7 +19,7 @@ describe("OperationsFilterBar", () => {
   it("reflects the selectedBottleneck prop value", () => {
     render(<OperationsFilterBar selectedBottleneck="stalled" />);
 
-    const select = screen.getByRole("combobox", { name: "Alerta Operativa" }) as HTMLSelectElement;
+    const select = screen.getByRole("combobox", { name: "Alerta operativa" }) as HTMLSelectElement;
     expect(select.value).toBe("stalled");
   });
 
@@ -28,7 +28,7 @@ describe("OperationsFilterBar", () => {
     const handleBottleneckChange = vi.fn();
     render(<OperationsFilterBar onBottleneckChange={handleBottleneckChange} />);
 
-    const select = screen.getByRole("combobox", { name: "Alerta Operativa" });
+    const select = screen.getByRole("combobox", { name: "Alerta operativa" });
     await user.selectOptions(select, "stalled");
 
     expect(handleBottleneckChange).toHaveBeenCalledWith("stalled");

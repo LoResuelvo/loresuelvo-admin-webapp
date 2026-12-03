@@ -51,7 +51,7 @@ function ConsumerHistoryForbidden() {
   return (
     <div
       role="alert"
-      className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-center text-amber-800"
+      className="rounded-lg border border-brand-tertiary/60 bg-brand-tertiary-soft p-6 text-center text-brand-tertiary-fg"
     >
       <p className="font-medium">{translations.users.consumerDetail.forbidden}</p>
     </div>
@@ -65,13 +65,13 @@ function ConsumerHistoryNotFound() {
     <div
       role="alert"
       data-testid="consumer-not-found"
-      className="rounded-2xl border border-[#1A2B48]/10 bg-white p-12 text-center shadow-xs"
+      className="rounded-lg border border-brand-primary/10 bg-white p-12 text-center"
     >
-      <p className="text-base font-medium text-[#1A2B48]/80">{copy.notFound}</p>
+      <p className="text-base font-medium text-brand-primary/80">{copy.notFound}</p>
       <div className="mt-4">
         <Link
           href={ROUTES.users}
-          className="inline-flex items-center text-sm font-medium text-[#147560] hover:underline"
+          className="inline-flex items-center text-sm font-medium text-brand-secondary hover:underline"
         >
           {copy.backToList}
         </Link>
@@ -90,14 +90,14 @@ function ConsumerHistoryError({
   return (
     <div
       role="alert"
-      className="rounded-2xl border border-red-200 bg-red-50 p-6 text-center text-red-700"
+      className="rounded-lg border border-red-200 bg-red-50 p-6 text-center text-red-700"
     >
       <p className="font-medium">{error}</p>
       {onRetry && (
         <button
           type="button"
           onClick={onRetry}
-          className="mt-4 inline-flex items-center rounded-lg bg-[#147560] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#105F4E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147560]"
+          className="mt-4 inline-flex items-center rounded-lg bg-brand-secondary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-secondary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
         >
           {translations.users.consumerDetail.retry}
         </button>

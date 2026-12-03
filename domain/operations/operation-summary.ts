@@ -37,3 +37,16 @@ export interface OperationSummary {
   readonly updatedAt: string | null;
   readonly alerts?: readonly OperationAlert[];
 }
+
+/**
+ * Who has to act next, as shown to the admin. The API leaves the owner empty on
+ * purpose once the deposit deadline passed, because the next step cannot be deduced.
+ */
+export type NextActionOwner = ActionResponsible | "booking_expired";
+
+export function resolveNextActionOwner(
+  operation: Pick<OperationSummary, "nextActionBy" | "alerts">,
+): NextActionOwner | null {
+  if (operation.nextActionBy !== null) return operation.nextActionBy;
+  return operation.alerts?.includes("booking_deadline_passed") ? "booking_expired" : null;
+}

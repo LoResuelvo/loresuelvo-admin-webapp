@@ -6,9 +6,13 @@ import type {
   OperationStatus,
   OperationSummary,
 } from "@/domain/operations/operation-summary";
+import { resolveNextActionOwner } from "@/domain/operations/operation-summary";
 import { translations } from "@/infrastructure/i18n/translations";
 import { BottleneckBadge } from "./bottleneck-badge";
 import { ResponsibleBadge } from "./responsible-badge";
+import { OperationStatusBadge } from "./operation-status-badge";
+import { EmptyValue } from "@/components/ui/empty-value";
+import { statusToneBadgeClass, type StatusTone } from "@/components/ui/status-tone";
 
 export type {
   ActionResponsible,
@@ -24,20 +28,28 @@ export interface OperationsTableProps {
   onSelectOperation?: (operation: OperationSummary) => void;
 }
 
-const alertStyles: Record<OperationAlert, string> = {
-  request_pending_over_24h: "border-amber-500 text-amber-900",
-  booking_deadline_passed: "border-amber-500 text-amber-900",
-  delayed: "border-red-500 text-red-800",
-  stalled: "border-red-500 text-red-800",
+const alertTones: Record<OperationAlert, Extract<StatusTone, "pending" | "danger">> = {
+  request_pending_over_24h: "pending",
+  booking_deadline_passed: "pending",
+  delayed: "danger",
+  stalled: "danger",
 };
 
-function StatusBadge({ status }: { status: OperationStatus }) {
-  const label = translations.operations.status[status];
+const rowHighlight: Record<"pending" | "danger", string> = {
+  pending: "shadow-[inset_3px_0_0_var(--color-brand-tertiary)]",
+  danger: "shadow-[inset_3px_0_0_var(--color-brand-danger)]",
+};
 
+function highestAlertTone(alerts: readonly OperationAlert[] | undefined): "pending" | "danger" | null {
+  if (!alerts?.length) return null;
+  return alerts.some((alert) => alertTones[alert] === "danger") ? "danger" : "pending";
+}
+
+function AlertIcon() {
   return (
-    <span className="inline-flex max-w-full items-center rounded-sm bg-[#f1f3f5] px-2 py-1 text-xs font-medium leading-tight text-[#405064]">
-      {label}
-    </span>
+    <svg aria-hidden="true" className="size-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
+    </svg>
   );
 }
 
@@ -49,8 +61,9 @@ function OperationAlertBadges({ alerts }: { alerts: readonly OperationAlert[] })
       {alerts.map((alert) => (
         <span
           key={alert}
-          className={`inline-flex max-w-full items-center border-l-2 pl-2 text-xs font-medium ${alertStyles[alert]}`}
+          className={`inline-flex max-w-full items-center gap-1 rounded-md border px-1.5 py-0.5 text-xs font-semibold ${statusToneBadgeClass[alertTones[alert]]}`}
         >
+          <AlertIcon />
           {labels[alert]}
         </span>
       ))}
@@ -61,7 +74,7 @@ function OperationAlertBadges({ alerts }: { alerts: readonly OperationAlert[] })
 export function OperationsTable({ operations, onSelectOperation }: OperationsTableProps) {
   return (
     <div className="admin-table-frame">
-      <table aria-label={translations.operations.table.caption} className="w-full min-w-[700px] table-fixed text-left text-sm text-[#1A2B48]">
+      <table aria-label={translations.operations.table.caption} className="w-full min-w-[700px] table-fixed text-left text-sm text-brand-primary">
         <thead className="admin-table-heading">
           <tr>
             <th scope="col" className="px-3 py-3">{translations.operations.table.columns.consumer}</th>
@@ -73,7 +86,9 @@ export function OperationsTable({ operations, onSelectOperation }: OperationsTab
           </tr>
         </thead>
         <tbody className="divide-y divide-[#e8ebee]">
-          {operations.map((op) => (
+          {operations.map((op) => {
+            const alertTone = highestAlertTone(op.alerts);
+            return (
             <tr
               key={op.id}
               onClick={() => onSelectOperation?.(op)}
@@ -84,26 +99,27 @@ export function OperationsTable({ operations, onSelectOperation }: OperationsTab
                 }
               }}
               tabIndex={onSelectOperation ? 0 : undefined}
-              className={`transition-colors hover:bg-[#f8f9fa] ${onSelectOperation ? "cursor-pointer focus:bg-[#F4F1EE]/50 focus:outline-none focus:ring-1 focus:ring-[#147560]" : ""}`.trim()}
+              data-alert={alertTone ?? undefined}
+              className={`transition-colors hover:bg-[#f8f9fa] ${alertTone ? rowHighlight[alertTone] : ""} ${onSelectOperation ? "cursor-pointer focus:bg-brand-neutral/50 focus:outline-none focus:ring-1 focus:ring-brand-secondary" : ""}`.trim()}
             >
 
               <td className="min-w-0 px-3 py-3">
-                <div className="truncate font-medium text-[#1A2B48]">
+                <div className="truncate font-medium text-brand-primary">
                   {op.consumer.name} {op.consumer.surname}
                 </div>
-                {op.consumer.email && <div className="truncate text-xs text-[#536176]">{op.consumer.email}</div>}
+                {op.consumer.email && <div className="truncate text-xs text-brand-muted">{op.consumer.email}</div>}
               </td>
               <td className="min-w-0 px-3 py-3">
-                <div className="truncate font-medium text-[#1A2B48]">
+                <div className="truncate font-medium text-brand-primary">
                   {op.provider.name} {op.provider.surname}
                 </div>
-                {op.provider.email && <div className="truncate text-xs text-[#536176]">{op.provider.email}</div>}
+                {op.provider.email && <div className="truncate text-xs text-brand-muted">{op.provider.email}</div>}
               </td>
-              <td className="px-3 py-3 font-medium text-[#1A2B48]">
-                {op.category?.name ?? translations.operations.unavailable}
+              <td className="px-3 py-3 font-medium text-brand-primary">
+                {op.category?.name ?? <EmptyValue label={translations.operations.unavailable} />}
               </td>
               <td className="px-3 py-3">
-                <StatusBadge status={op.status} />
+                <OperationStatusBadge status={op.status} />
               </td>
               <td className="px-3 py-3">
                 {op.alerts?.length ? (
@@ -113,10 +129,11 @@ export function OperationsTable({ operations, onSelectOperation }: OperationsTab
                 )}
               </td>
               <td className="px-3 py-3">
-                <ResponsibleBadge responsible={op.nextActionBy} />
+                <ResponsibleBadge owner={resolveNextActionOwner(op)} />
               </td>
             </tr>
-          ))}
+            );
+          })}
         </tbody>
       </table>
     </div>

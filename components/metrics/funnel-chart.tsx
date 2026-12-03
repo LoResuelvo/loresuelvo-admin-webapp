@@ -18,25 +18,25 @@ function FunnelChartRow({ step }: { step: FunnelStepData }) {
       className="space-y-1.5"
     >
       <div className="flex items-center justify-between text-xs">
-        <span className="font-medium text-[#1A2B48]">
+        <span className="font-medium text-brand-primary">
           {step.label}
         </span>
-        <div className="flex items-center gap-3 text-[#536176]">
-          <span className="font-semibold text-[#1A2B48]">
+        <div className="flex items-center gap-3 text-brand-muted">
+          <span className="font-semibold text-brand-primary">
             {step.count.toLocaleString("es-AR")}
           </span>
           <span>
             ({step.conversionFromStart === null ? t.unavailable : `${formatPercentage(step.conversionFromStart)} ${t.fromInitialBase}`})
           </span>
           {step.avgDurationMinutes ? (
-            <span className="text-[11px] text-[#536176]/80">
-              ⏱ {formatDurationMinutes(step.avgDurationMinutes)}
+            <span className="text-[11px] text-brand-muted/80">
+              {formatDurationMinutes(step.avgDurationMinutes)}
             </span>
           ) : null}
         </div>
       </div>
 
-      <div className="w-full bg-[#F4F1EE] rounded-lg h-7 p-1 flex items-center">
+      <div className="w-full bg-brand-neutral rounded-lg h-7 p-1 flex items-center">
         <div
           data-testid={`funnel-chart-bar-${step.stepName}`}
           role="progressbar"
@@ -44,7 +44,7 @@ function FunnelChartRow({ step }: { step: FunnelStepData }) {
           aria-valuemin={0}
           aria-valuemax={100}
           aria-label={`${step.label}: ${step.conversionFromStart === null ? t.unavailable : `${formatPercentage(step.conversionFromStart)} ${t.fromInitialBase}`}`}
-          className={`min-w-0 bg-gradient-to-r from-[#147560] to-[#1A2B48] h-full rounded-md transition-all duration-300 flex items-center text-[11px] font-semibold text-white justify-end ${widthPercent > 0 ? "px-2" : "px-0"}`}
+          className={`min-w-0 bg-brand-secondary h-full rounded-md transition-all duration-300 flex items-center text-[11px] font-semibold text-white justify-end ${widthPercent > 0 ? "px-2" : "px-0"}`}
           style={{ width: `${widthPercent}%` }}
         >
           {widthPercent >= 20 ? formatPercentage(step.conversionFromStart) : ""}
@@ -57,11 +57,11 @@ function FunnelChartRow({ step }: { step: FunnelStepData }) {
 export function FunnelChart({ steps }: FunnelChartProps) {
   return (
     <section
-      aria-label="Gráfico de embudo operativo"
-      className="p-6 rounded-2xl bg-white border border-[#1A2B48]/10 shadow-sm"
+      aria-label={translations.metrics.chartAriaLabel}
+      className="p-6 rounded-lg bg-white border border-brand-primary/10"
     >
-      <h2 className="text-base font-semibold text-[#1A2B48] mb-4">
-        Flujo de Conversión por Etapa
+      <h2 className="text-base font-semibold text-brand-primary mb-4">
+        {translations.metrics.chartTitle}
       </h2>
 
       <div className="space-y-4">

@@ -1,5 +1,6 @@
 import type { AuditedMessage } from "@/domain/operations/audited-message";
 import { translations } from "@/infrastructure/i18n/translations";
+import { formatDateTime } from "@/lib/date-format";
 
 export interface AuditedMessagesListProps {
   readonly messages: readonly AuditedMessage[];
@@ -8,16 +9,7 @@ export interface AuditedMessagesListProps {
 }
 
 function formatMessageTime(isoString: string): string {
-  try {
-    const date = new Date(isoString);
-    if (isNaN(date.getTime())) return isoString;
-    return new Intl.DateTimeFormat("es-AR", {
-      dateStyle: "short",
-      timeStyle: "short",
-    }).format(date);
-  } catch {
-    return isoString;
-  }
+  return formatDateTime(isoString);
 }
 
 interface AuditedMessageItemProps {
@@ -47,30 +39,32 @@ function AuditedMessageItem({
     <article
       data-testid={testId}
       aria-label={`Mensaje de ${roleLabel}`}
-      className={`flex flex-col gap-1 rounded-xl p-3.5 text-sm transition-all ${
+      className={`flex flex-col gap-1 rounded-lg p-3.5 text-sm transition-all ${
         isConsumer
-          ? "bg-[#147560]/10 border border-[#147560]/20 mr-6 self-start text-[#1A2B48]"
-          : "bg-blue-50/70 border border-blue-200 ml-6 self-end text-[#1A2B48]"
+          ? "bg-brand-secondary/10 border border-brand-secondary/20 mr-6 self-start text-brand-primary"
+          : "bg-brand-neutral border border-brand-primary/10 ml-6 self-end text-brand-primary"
       }`}
     >
       <div className="flex items-center justify-between gap-4 text-xs">
-        <span className="font-semibold text-[#147560]">{displayName}</span>
-        <time dateTime={message.sentAt} className="text-[#536176] font-mono text-[11px]">
+        <span className="font-semibold text-brand-secondary">{displayName}</span>
+        <time dateTime={message.sentAt} className="text-brand-muted tabular-nums text-[11px]">
           {formatMessageTime(message.sentAt)}
         </time>
       </div>
       <p className="mt-1 whitespace-pre-wrap leading-relaxed">{message.content}</p>
       {message.attachments && message.attachments.length > 0 && (
-        <div className="mt-2 flex flex-wrap gap-2 pt-2 border-t border-[#1A2B48]/10">
+        <div className="mt-2 flex flex-wrap gap-2 pt-2 border-t border-brand-primary/10">
           {message.attachments.map((att) => (
             <a
               key={att.id}
               href={att.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 rounded-md bg-white/80 px-2 py-1 text-xs font-medium text-[#147560] border border-[#147560]/20 hover:bg-white transition-colors"
+              className="inline-flex items-center gap-1 rounded-md bg-white/80 px-2 py-1 text-xs font-medium text-brand-secondary border border-brand-secondary/20 hover:bg-white transition-colors"
             >
-              <span>📎</span>
+              <svg aria-hidden="true" className="size-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13" />
+              </svg>
               <span className="truncate max-w-[150px]">{att.fileName}</span>
             </a>
           ))}
@@ -89,9 +83,9 @@ export function AuditedMessagesList({
     return (
       <div
         data-testid="audited-messages-empty"
-        className="rounded-xl border border-dashed border-[#1A2B48]/20 bg-[#F4F1EE]/30 p-8 text-center"
+        className="rounded-lg border border-dashed border-brand-primary/20 bg-brand-neutral/30 p-8 text-center"
       >
-        <p className="text-sm font-medium text-[#536176]">
+        <p className="text-sm font-medium text-brand-muted">
           {translations.operations.chat.empty}
         </p>
       </div>

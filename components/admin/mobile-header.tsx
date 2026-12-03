@@ -6,6 +6,7 @@ import { translations } from "@/infrastructure/i18n/translations";
 import { ROUTES } from "@/lib/routes";
 import * as Dialog from "@radix-ui/react-dialog";
 import { AdminNavigation } from "./admin-navigation";
+import { BrandMark } from "./brand-mark";
 import { DialogSurface } from "@/components/ui/dialog-surface";
 
 export interface MobileHeaderProps {
@@ -45,14 +46,7 @@ function MobileHeaderBar({ isOpen }: MobileHeaderBarProps) {
   const copy = translations.navigation;
   return (
     <div className="flex items-center justify-between px-4 py-3">
-      <div>
-        <span className="text-lg font-semibold tracking-tight text-[#1A2B48]">
-          {copy.brand}
-        </span>
-        <p className="text-[10px] font-medium text-[#536176]">
-          {copy.area}
-        </p>
-      </div>
+      <BrandMark />
 
       <Dialog.Trigger asChild>
         <button
@@ -60,7 +54,7 @@ function MobileHeaderBar({ isOpen }: MobileHeaderBarProps) {
           aria-expanded={isOpen}
           aria-controls="mobile-nav-menu"
           aria-label={copy.openMenu}
-          className="p-2 rounded-lg text-[#1A2B48] hover:bg-[#F4F1EE] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147560]"
+          className="p-2 rounded-lg text-brand-primary hover:bg-brand-neutral transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
         >
           <MenuIcon />
         </button>
@@ -72,21 +66,14 @@ function MobileHeaderBar({ isOpen }: MobileHeaderBarProps) {
 function DrawerHeader({ onClose }: { onClose: () => void }) {
   const copy = translations.navigation;
   return (
-    <div className="flex items-center justify-between p-4 border-b border-[#1A2B48]/10">
-      <div>
-        <span className="text-lg font-semibold tracking-tight text-[#1A2B48]">
-          {copy.brand}
-        </span>
-        <p className="text-[10px] font-medium text-[#536176]">
-          {copy.area}
-        </p>
-      </div>
+    <div className="flex items-center justify-between p-4 border-b border-brand-primary/10">
+      <BrandMark />
 
       <button
         type="button"
         aria-label={copy.closeMenu}
         onClick={onClose}
-        className="p-2 rounded-lg text-[#536176] hover:bg-[#F4F1EE] hover:text-[#1A2B48] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147560]"
+        className="p-2 rounded-lg text-brand-muted hover:bg-brand-neutral hover:text-brand-primary transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
       >
         <CloseIcon />
       </button>
@@ -97,11 +84,11 @@ function DrawerHeader({ onClose }: { onClose: () => void }) {
 function DrawerFooter() {
   const copy = translations.navigation;
   return (
-    <div className="p-4 border-t border-[#1A2B48]/10">
+    <div className="p-4 border-t border-brand-primary/10">
       <a
         href={ROUTES.logout}
         role="button"
-        className="flex items-center gap-3 w-full px-3 py-2.5 rounded-md text-sm font-medium text-[#536176] hover:bg-[#F4F1EE] hover:text-[#1A2B48] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147560] transition-colors"
+        className="flex items-center gap-3 w-full px-3 py-2.5 rounded-md text-sm font-medium text-brand-muted hover:bg-brand-neutral hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary transition-colors"
       >
         <LogoutIcon />
         <span>{copy.signOut}</span>
@@ -129,11 +116,11 @@ function MobileDrawer({ profile, onClose }: MobileDrawerProps) {
       <div>
         <DrawerHeader onClose={onClose} />
 
-        <div className="p-4 border-b border-[#1A2B48]/10 min-w-0">
-          <p className="break-words font-semibold text-sm text-[#1A2B48]">
+        <div className="p-4 border-b border-brand-primary/10 min-w-0">
+          <p className="break-words font-semibold text-sm text-brand-primary">
             {profile.firstName} {profile.lastName}
           </p>
-          <p className="mt-0.5 break-all text-xs text-[#536176]">
+          <p className="mt-0.5 break-all text-xs text-brand-muted">
             {profile.email}
           </p>
         </div>
@@ -151,7 +138,7 @@ export function MobileHeader({ profile, className = "" }: MobileHeaderProps) {
 
   return (
     <Dialog.Root open={isOpen} onOpenChange={setIsOpen}>
-      <div className={`bg-white border-b border-[#1A2B48]/10 ${className}`.trim()}>
+      <div className={`bg-white border-b border-brand-primary/10 ${className}`.trim()}>
         <MobileHeaderBar isOpen={isOpen} />
         <MobileDrawer profile={profile} onClose={() => setIsOpen(false)} />
       </div>

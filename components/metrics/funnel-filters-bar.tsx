@@ -1,4 +1,8 @@
+"use client";
+
+import { useState } from "react";
 import { translations } from "@/infrastructure/i18n/translations";
+import { DateInput } from "@/components/ui/date-input";
 import type { FunnelSource } from "@/domain/metrics/funnel";
 import type { FunnelView } from "./types";
 
@@ -42,7 +46,7 @@ function FunnelSourceSelect({
   const { source } = translations.metrics;
   return (
     <div className="flex items-center gap-2">
-      <label htmlFor="metrics-source-select" className="text-sm font-medium text-[#1A2B48]">
+      <label htmlFor="metrics-source-select" className="text-sm font-medium text-brand-primary">
         {source.label}
       </label>
       <select
@@ -54,7 +58,7 @@ function FunnelSourceSelect({
           const nextView = availableViews.find((item) => item === event.target.value);
           if (nextView) onViewChange?.(nextView);
         }}
-        className="rounded-xl border border-[#1A2B48]/15 bg-white px-3 py-2 text-sm text-[#1A2B48] transition-colors focus:border-[#147560] focus:outline-hidden focus:ring-1 focus:ring-[#147560]"
+        className="rounded-lg border border-brand-primary/15 bg-white px-3 py-2 text-sm text-brand-primary transition-colors focus:border-brand-secondary focus:outline-hidden focus:ring-1 focus:ring-brand-secondary"
       >
         {availableViews.map((item) => (
           <option key={item} value={item}>{source[item]}</option>
@@ -64,30 +68,40 @@ function FunnelSourceSelect({
   );
 }
 
+const CUSTOM_PERIOD = "custom";
+
 function PeriodFilterSelect({
   selectedPeriod,
-  onPeriodChange,
+  isCustom,
+  onPresetChange,
+  onCustomSelect,
 }: {
   selectedPeriod: PeriodOption;
-  onPeriodChange?: (period: PeriodOption) => void;
+  isCustom: boolean;
+  onPresetChange: (period: PeriodOption) => void;
+  onCustomSelect: () => void;
 }) {
   const { filters } = translations.metrics;
   return (
     <div className="flex items-center gap-2">
-      <label htmlFor="metrics-period-select" className="text-sm font-medium text-[#1A2B48]">
+      <label htmlFor="metrics-period-select" className="text-sm font-medium text-brand-primary">
         {filters.period.label}
       </label>
       <select
         id="metrics-period-select"
         data-testid="metrics-period-select"
         aria-label={filters.period.label}
-        value={selectedPeriod}
-        onChange={(e) => onPeriodChange?.(e.target.value as PeriodOption)}
-        className="rounded-xl border border-[#1A2B48]/15 bg-white px-3 py-2 text-sm text-[#1A2B48] transition-colors focus:border-[#147560] focus:outline-hidden focus:ring-1 focus:ring-[#147560]"
+        value={isCustom ? CUSTOM_PERIOD : selectedPeriod}
+        onChange={(e) => {
+          if (e.target.value === CUSTOM_PERIOD) onCustomSelect();
+          else onPresetChange(e.target.value as PeriodOption);
+        }}
+        className="rounded-lg border border-brand-primary/15 bg-white px-3 py-2 text-sm text-brand-primary transition-colors focus:border-brand-secondary focus:outline-hidden focus:ring-1 focus:ring-brand-secondary"
       >
         <option value="7d">{filters.period.last7Days}</option>
         <option value="30d">{filters.period.last30Days}</option>
         <option value="90d">{filters.period.last90Days}</option>
+        <option value={CUSTOM_PERIOD}>{filters.period.custom}</option>
       </select>
     </div>
   );
@@ -102,11 +116,10 @@ function CategoryFilterSelect({
   onCategoryChange?: (categoryId: number | "") => void;
   categoryOptions: readonly CategoryOption[];
 }) {
-  const categoryLabel = "Rubro";
-  const allLabel = "Todos los rubros";
+  const { label: categoryLabel, all: allLabel } = translations.metrics.filters.category;
   return (
     <div className="flex items-center gap-2">
-      <label htmlFor="metrics-category-select" className="text-sm font-medium text-[#1A2B48]">
+      <label htmlFor="metrics-category-select" className="text-sm font-medium text-brand-primary">
         {categoryLabel}
       </label>
       <select
@@ -115,7 +128,7 @@ function CategoryFilterSelect({
         aria-label={categoryLabel}
         value={selectedCategoryId ?? ""}
         onChange={(e) => onCategoryChange?.(e.target.value ? Number(e.target.value) : "")}
-        className="rounded-xl border border-[#1A2B48]/15 bg-white px-3 py-2 text-sm text-[#1A2B48] transition-colors focus:border-[#147560] focus:outline-hidden focus:ring-1 focus:ring-[#147560]"
+        className="rounded-lg border border-brand-primary/15 bg-white px-3 py-2 text-sm text-brand-primary transition-colors focus:border-brand-secondary focus:outline-hidden focus:ring-1 focus:ring-brand-secondary"
       >
         <option value="">{allLabel}</option>
         {categoryOptions.map((cat) => (
@@ -125,6 +138,9 @@ function CategoryFilterSelect({
     </div>
   );
 }
+
+const dateInputClassName =
+  "w-32 rounded-lg border border-brand-primary/15 bg-white px-3 py-2 text-sm text-brand-primary transition-colors focus:border-brand-secondary focus:outline-hidden focus:ring-1 focus:ring-brand-secondary";
 
 function DateRangeInputs({
   fromDate,
@@ -137,30 +153,31 @@ function DateRangeInputs({
   onFromDateChange?: (date: string) => void;
   onToDateChange?: (date: string) => void;
 }) {
+  const copy = translations.metrics.filters.dates;
   return (
     <div className="flex flex-wrap items-center gap-3">
       <div className="flex items-center gap-1.5">
-        <label htmlFor="metrics-from-date" className="text-sm font-medium text-[#1A2B48]">Desde</label>
-        <input
+        <label htmlFor="metrics-from-date" className="text-sm font-medium text-brand-primary">{copy.from}</label>
+        <DateInput
           id="metrics-from-date"
           data-testid="metrics-from-date"
-          type="date"
-          aria-label="Fecha desde"
+          aria-label={copy.fromAriaLabel}
+          placeholder={copy.placeholder}
           value={fromDate ?? ""}
-          onChange={(e) => onFromDateChange?.(e.target.value)}
-          className="rounded-xl border border-[#1A2B48]/15 bg-white px-3 py-2 text-sm text-[#1A2B48] transition-colors focus:border-[#147560] focus:outline-hidden focus:ring-1 focus:ring-[#147560]"
+          onValueChange={(date) => onFromDateChange?.(date)}
+          className={dateInputClassName}
         />
       </div>
       <div className="flex items-center gap-1.5">
-        <label htmlFor="metrics-to-date" className="text-sm font-medium text-[#1A2B48]">Hasta</label>
-        <input
+        <label htmlFor="metrics-to-date" className="text-sm font-medium text-brand-primary">{copy.to}</label>
+        <DateInput
           id="metrics-to-date"
           data-testid="metrics-to-date"
-          type="date"
-          aria-label="Fecha hasta"
+          aria-label={copy.toAriaLabel}
+          placeholder={copy.placeholder}
           value={toDate ?? ""}
-          onChange={(e) => onToDateChange?.(e.target.value)}
-          className="rounded-xl border border-[#1A2B48]/15 bg-white px-3 py-2 text-sm text-[#1A2B48] transition-colors focus:border-[#147560] focus:outline-hidden focus:ring-1 focus:ring-[#147560]"
+          onValueChange={(date) => onToDateChange?.(date)}
+          className={dateInputClassName}
         />
       </div>
     </div>
@@ -172,11 +189,10 @@ function ApplyFiltersButton({ onApply }: { onApply?: () => void }) {
     <button
       type="button"
       data-testid="metrics-apply-filters"
-      aria-label="Aplicar filtros"
       onClick={onApply}
-      className="rounded-xl bg-[#147560] px-4 py-2 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#115e4d] focus:outline-hidden focus:ring-2 focus:ring-[#147560] focus:ring-offset-2"
+      className="rounded-lg bg-brand-secondary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-secondary-hover focus:outline-hidden focus:ring-2 focus:ring-brand-secondary focus:ring-offset-2"
     >
-      Aplicar filtros
+      {translations.metrics.filters.apply}
     </button>
   );
 }
@@ -200,6 +216,7 @@ export function FunnelFiltersBar({
   onApplyFilters,
   className = "",
 }: FunnelFiltersBarProps) {
+  const [isCustomPeriod, setIsCustomPeriod] = useState(false);
   const views: readonly FunnelView[] = availableViews ?? availableSources;
   const currentView: FunnelView = selectedView ?? selectedSource;
   const handleViewChange = (nextView: FunnelView) => {
@@ -212,7 +229,7 @@ export function FunnelFiltersBar({
   return (
     <div
       data-testid="funnel-filters-bar"
-      className={`flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#1A2B48]/10 bg-white p-4 shadow-xs ${className}`.trim()}
+      className={`flex flex-wrap items-center justify-between gap-4 rounded-lg border border-brand-primary/10 bg-white p-4 ${className}`.trim()}
     >
       <div className="flex flex-wrap items-center gap-4">
         <FunnelSourceSelect
@@ -222,19 +239,26 @@ export function FunnelFiltersBar({
         />
         <PeriodFilterSelect
           selectedPeriod={selectedPeriod}
-          onPeriodChange={onPeriodChange}
+          isCustom={isCustomPeriod}
+          onPresetChange={(period) => {
+            setIsCustomPeriod(false);
+            onPeriodChange?.(period);
+          }}
+          onCustomSelect={() => setIsCustomPeriod(true)}
         />
         <CategoryFilterSelect
           selectedCategoryId={selectedCategoryId}
           onCategoryChange={onCategoryChange}
           categoryOptions={categoryOptions}
         />
-        <DateRangeInputs
-          fromDate={fromDate}
-          toDate={toDate}
-          onFromDateChange={onFromDateChange}
-          onToDateChange={onToDateChange}
-        />
+        {isCustomPeriod && (
+          <DateRangeInputs
+            fromDate={fromDate}
+            toDate={toDate}
+            onFromDateChange={onFromDateChange}
+            onToDateChange={onToDateChange}
+          />
+        )}
       </div>
       <ApplyFiltersButton onApply={onApplyFilters} />
     </div>

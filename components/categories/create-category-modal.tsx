@@ -58,7 +58,7 @@ function CategoryModalFooter({
         type="button"
         onClick={onCancel}
         disabled={isSubmitting}
-        className="rounded-xl px-4 py-2 text-sm font-medium text-[#1A2B48]/70 transition-colors hover:bg-[#F4F1EE] hover:text-[#1A2B48] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147560]"
+        className="rounded-lg px-4 py-2 text-sm font-medium text-brand-primary/70 transition-colors hover:bg-brand-neutral hover:text-brand-primary disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
       >
         {cancelLabel}
       </button>
@@ -66,7 +66,7 @@ function CategoryModalFooter({
         type="submit"
         disabled={isSubmitting}
         aria-busy={isSubmitting}
-        className="inline-flex items-center gap-2 rounded-xl bg-[#147560] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#105F4E] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147560]"
+        className="inline-flex items-center gap-2 rounded-lg bg-brand-secondary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-secondary-hover disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
       >
         {isSubmitting && <SpinnerIcon />}
         <span>{isSubmitting ? submittingLabel : submitLabel}</span>
@@ -98,7 +98,7 @@ function CategoryNameField({
 }: CategoryNameFieldProps) {
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-medium text-[#1A2B48]">
+      <label htmlFor={id} className="block text-sm font-medium text-brand-primary">
         {label}
       </label>
       <input
@@ -112,10 +112,10 @@ function CategoryNameField({
         disabled={disabled}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? errorId : undefined}
-        className={`mt-1.5 block w-full rounded-xl border px-3.5 py-2.5 text-sm text-[#1A2B48] placeholder-[#1A2B48]/40 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:cursor-not-allowed disabled:bg-gray-100 ${
+        className={`mt-1.5 block w-full rounded-lg border px-3.5 py-2.5 text-sm text-brand-primary placeholder-brand-primary/40 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:cursor-not-allowed disabled:bg-gray-100 ${
           error
             ? "border-red-400 focus:border-red-500 focus:ring-red-400"
-            : "border-[#1A2B48]/20 focus:border-[#147560] focus:ring-[#147560]"
+            : "border-brand-primary/20 focus:border-brand-secondary focus:ring-brand-secondary"
         }`}
       />
       {error && (

@@ -32,7 +32,7 @@ export function ReviewStatusTabs({
     <nav
       role="tablist"
       aria-label={copy.title}
-      className={`inline-flex flex-wrap items-center gap-1 rounded-xl border border-[#1A2B48]/10 bg-white p-1.5 shadow-xs ${className}`.trim()}
+      className={`flex flex-wrap gap-6 border-b border-brand-primary/10 ${className}`.trim()}
     >
       {tabs.map((tab) => {
         const isSelected = currentStatus === tab.value;
@@ -43,10 +43,10 @@ export function ReviewStatusTabs({
             role="tab"
             aria-selected={isSelected}
             onClick={() => onStatusChange(tab.value)}
-            className={`rounded-lg px-4 py-2 text-sm transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147560] ${
+            className={`border-b-2 px-1 pb-3 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary ${
               isSelected
-                ? "bg-[#147560] font-semibold text-white shadow-xs"
-                : "font-medium text-[#536176] hover:bg-[#F4F1EE] hover:text-[#1A2B48]"
+                ? "border-brand-secondary text-brand-secondary"
+                : "border-transparent text-brand-muted hover:border-brand-primary/20 hover:text-brand-primary"
             }`}
           >
             {tab.label}

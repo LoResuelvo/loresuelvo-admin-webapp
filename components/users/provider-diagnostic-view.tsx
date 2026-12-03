@@ -1,3 +1,4 @@
+import { translations } from "@/infrastructure/i18n/translations";
 import { ProviderDiagnosticChecks } from "./provider-diagnostic-checks";
 import type { ProviderDiagnostic } from "@/domain/users/provider-diagnostic";
 import { ProviderProfileHeader } from "./provider-profile-header";
@@ -12,7 +13,7 @@ export function ProviderDiagnosticView({ diagnostic }: ProviderDiagnosticViewPro
   return (
     <div
       role="region"
-      aria-label="Diagnóstico operativo del prestador"
+      aria-label={translations.users.diagnostic.regionLabel}
       className="space-y-6"
     >
       <ProviderProfileHeader

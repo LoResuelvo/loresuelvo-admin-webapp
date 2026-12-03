@@ -41,17 +41,17 @@ export function Modal({
       if (!open) onClose();
     }}>
       <DialogSurface
-        className={`fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-white p-6 shadow-xl border border-[#1A2B48]/10 text-[#1A2B48] focus:outline-none max-h-[calc(100dvh-2rem)] overflow-y-auto ${className}`.trim()}
+        className={`fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-lg bg-white p-6 shadow-xl border border-brand-primary/10 text-brand-primary focus:outline-none max-h-[calc(100dvh-2rem)] overflow-y-auto ${className}`.trim()}
       >
-        <div className="flex items-center justify-between pb-4 border-b border-[#1A2B48]/10">
-          <Dialog.Title className="text-lg font-semibold tracking-tight text-[#1A2B48]">
+        <div className="flex items-center justify-between pb-4 border-b border-brand-primary/10">
+          <Dialog.Title className="text-lg font-semibold tracking-tight text-brand-primary">
             {title}
           </Dialog.Title>
           <button
             type="button"
             onClick={onClose}
             aria-label={closeAriaLabel}
-            className="rounded-lg p-1.5 text-[#1A2B48]/60 transition-colors hover:bg-[#F4F1EE] hover:text-[#1A2B48] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147560]"
+            className="rounded-lg p-1.5 text-brand-primary/60 transition-colors hover:bg-brand-neutral hover:text-brand-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
           >
             <CloseIcon />
           </button>

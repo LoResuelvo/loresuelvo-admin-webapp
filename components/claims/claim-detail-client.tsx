@@ -34,14 +34,14 @@ function DetailAlert({
   return (
     <div
       role="alert"
-      className={`rounded-2xl border ${borderColor} ${bgColor} p-6 text-center ${textColor}`}
+      className={`rounded-lg border ${borderColor} ${bgColor} p-6 text-center ${textColor}`}
     >
       <p className="font-semibold text-lg">{message}</p>
       {backLink && (
         <div className="mt-4">
           <Link
             href={backLink.href}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#147560]/20 bg-white px-4 py-2 text-sm font-medium text-[#147560] shadow-2xs hover:bg-[#147560]/5 transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-brand-secondary/20 bg-white px-4 py-2 text-sm font-medium text-brand-secondary hover:bg-brand-secondary/5 transition-colors"
           >
             {backLink.label}
           </Link>
@@ -51,7 +51,7 @@ function DetailAlert({
         <button
           type="button"
           onClick={onRetry}
-          className="mt-4 inline-flex items-center rounded-lg bg-[#147560] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#105F4E]"
+          className="mt-4 inline-flex items-center rounded-lg bg-brand-secondary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-secondary-hover"
         >
           {translations.claims.retry}
         </button>
@@ -176,9 +176,9 @@ function ClaimDetailStatusView({
     return (
       <DetailAlert
         message={error ?? copy.forbidden}
-        borderColor="border-amber-200"
-        bgColor="bg-amber-50"
-        textColor="text-amber-800"
+        borderColor="border-brand-tertiary/60"
+        bgColor="bg-brand-tertiary-soft"
+        textColor="text-brand-tertiary-fg"
         backLink={{ href: ROUTES.claims, label: copy.detail.backToList }}
       />
     );
@@ -187,9 +187,9 @@ function ClaimDetailStatusView({
     return (
       <DetailAlert
         message={error ?? copy.detail.notFound}
-        borderColor="border-slate-200"
-        bgColor="bg-slate-50"
-        textColor="text-slate-700"
+        borderColor="border-brand-border"
+        bgColor="bg-brand-neutral/60"
+        textColor="text-brand-primary"
         backLink={{ href: ROUTES.claims, label: copy.detail.backToList }}
       />
     );

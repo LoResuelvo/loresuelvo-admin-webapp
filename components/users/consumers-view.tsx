@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Consumer } from "@/domain/users/consumer";
 import { translations } from "@/infrastructure/i18n/translations";
 import { ROUTES } from "@/lib/routes";
+import { InitialsAvatar } from "@/components/ui/initials-avatar";
 
 export interface ConsumersViewProps {
   consumers?: Consumer[];
@@ -30,7 +31,7 @@ function SearchIcon() {
   return (
     <svg
       aria-hidden="true"
-      className="size-4 text-[#536176]"
+      className="size-4 text-brand-muted"
       fill="none"
       viewBox="0 0 24 24"
       stroke="currentColor"
@@ -54,9 +55,9 @@ function ConsumersLoading() {
     >
       <span
         aria-hidden="true"
-        className="mb-4 block size-8 rounded-full border-2 border-[#147560]/20 border-t-[#147560] motion-safe:animate-spin"
+        className="mb-4 block size-8 rounded-full border-2 border-brand-secondary/20 border-t-brand-secondary motion-safe:animate-spin"
       />
-      <p className="text-sm font-medium text-[#1A2B48]/70">
+      <p className="text-sm font-medium text-brand-primary/70">
         {translations.users.loading}
       </p>
     </div>
@@ -67,7 +68,7 @@ function ConsumersForbidden() {
   return (
     <div
       role="alert"
-      className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-center text-amber-800"
+      className="rounded-lg border border-brand-tertiary/60 bg-brand-tertiary-soft p-6 text-center text-brand-tertiary-fg"
     >
       <p className="font-medium">{translations.users.forbidden}</p>
     </div>
@@ -84,14 +85,14 @@ function ConsumersError({
   return (
     <div
       role="alert"
-      className="rounded-2xl border border-red-200 bg-red-50 p-6 text-center text-red-700"
+      className="rounded-lg border border-red-200 bg-red-50 p-6 text-center text-red-700"
     >
       <p className="font-medium">{error}</p>
       {onRetry && (
         <button
           type="button"
           onClick={onRetry}
-          className="mt-4 inline-flex items-center rounded-lg bg-[#147560] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#105F4E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147560]"
+          className="mt-4 inline-flex items-center rounded-lg bg-brand-secondary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-secondary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
         >
           {translations.users.retry}
         </button>
@@ -104,9 +105,9 @@ function ConsumersEmpty() {
   return (
     <div
       role="status"
-      className="rounded-2xl border border-[#1A2B48]/10 bg-white p-12 text-center shadow-xs"
+      className="rounded-lg border border-brand-primary/10 bg-white p-12 text-center"
     >
-      <p className="text-base font-medium text-[#1A2B48]/80">
+      <p className="text-base font-medium text-brand-primary/80">
         {translations.users.empty}
       </p>
     </div>
@@ -114,38 +115,24 @@ function ConsumersEmpty() {
 }
 
 function ConsumerRow({ consumer }: { consumer: Consumer }) {
-  const initials = `${consumer.name.charAt(0)}${consumer.surname.charAt(0)}`.toUpperCase();
 
   return (
     <tr className="transition-colors hover:bg-[#f8f9fa]">
       <td className="px-6 py-4">
         <div className="flex min-w-0 items-center gap-3">
-          {consumer.profilePhotoUrl ? (
-            <img
-              src={consumer.profilePhotoUrl}
-              alt={`${consumer.name} ${consumer.surname}`}
-              className="size-10 shrink-0 rounded-full border border-[#1A2B48]/10 object-cover"
-            />
-          ) : (
-            <div
-              aria-label={`${consumer.name} ${consumer.surname}`}
-              className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#1A2B48]/10 font-semibold text-xs text-[#1A2B48]"
-            >
-              {initials}
-            </div>
-          )}
+          <InitialsAvatar fullName={`${consumer.name} ${consumer.surname}`} photoUrl={consumer.profilePhotoUrl} />
           <div className="min-w-0">
             <Link
               href={ROUTES.consumerDetail(consumer.id)}
-              className="block truncate font-semibold text-[#147560] hover:underline"
+              className="block truncate font-semibold text-brand-secondary hover:underline"
             >
               {consumer.name} {consumer.surname}
             </Link>
-            <p className="mt-0.5 break-all text-xs text-[#536176]">{consumer.email}</p>
+            <p className="mt-0.5 break-all text-xs text-brand-muted">{consumer.email}</p>
           </div>
         </div>
       </td>
-      <td className="px-6 py-4 text-[#536176]">{formatDate(consumer.createdOn)}</td>
+      <td className="px-6 py-4 text-brand-muted">{formatDate(consumer.createdOn)}</td>
     </tr>
   );
 }
@@ -155,7 +142,7 @@ function ConsumersTable({ consumers }: { consumers: readonly Consumer[] }) {
 
   return (
     <div className="admin-table-frame">
-      <table aria-label={translations.users.table.caption} className="w-full text-left text-sm text-[#1A2B48]">
+      <table aria-label={translations.users.table.caption} className="w-full text-left text-sm text-brand-primary">
         <thead className="admin-table-heading">
           <tr>
             <th scope="col" className="px-6 py-4">{columns.user}</th>
@@ -204,7 +191,7 @@ export function ConsumersView({
             value={searchQuery}
             onChange={(e) => onSearchChange?.(e.target.value)}
             placeholder={search.placeholder}
-            className="w-full rounded-xl border border-[#1A2B48]/15 bg-white py-2.5 pl-10 pr-4 text-sm text-[#1A2B48] placeholder-[#536176] transition-colors focus:border-[#147560] focus:outline-hidden focus:ring-1 focus:ring-[#147560]"
+            className="w-full rounded-lg border border-brand-primary/15 bg-white py-2.5 pl-10 pr-4 text-sm text-brand-primary placeholder-brand-muted transition-colors focus:border-brand-secondary focus:outline-hidden focus:ring-1 focus:ring-brand-secondary"
           />
         </div>
       </div>

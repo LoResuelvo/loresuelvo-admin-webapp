@@ -178,6 +178,10 @@ Given("que selecciono un rango de fechas sin actividad registrada", async functi
   const heading = this.page.getByRole("heading", { name: "Métricas" });
   await heading.waitFor({ state: "visible", timeout: 10000 });
 
+  const periodSelect = this.page.getByTestId("metrics-period-select");
+  await periodSelect.waitFor({ state: "visible", timeout: 10000 });
+  await periodSelect.selectOption("custom");
+
   const fromInput = this.page.getByLabel(/fecha desde|desde/i).or(this.page.getByTestId("metrics-from-date"));
   await fromInput.waitFor({ state: "visible", timeout: 10000 });
   await fromInput.fill("2020-01-01");

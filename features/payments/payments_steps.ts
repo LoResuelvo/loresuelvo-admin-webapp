@@ -38,7 +38,7 @@ Then(
     assert.ok(summary0.includes("Pagado"));
     await row0.getByRole("link", { name: "Cliente #1", exact: true }).waitFor();
     await row0.getByRole("link", { name: "Prestador #2", exact: true }).waitFor();
-    await row0.getByRole("button", { name: "Ver desglose y referencias" }).click();
+    await row0.getByRole("button", { name: "Ver detalle" }).click();
     const detail0 = this.page.getByRole("dialog");
     await detail0.waitFor({ state: "visible" });
     await detail0.getByRole("heading", { name: "Detalle del pago" }).waitFor();
@@ -60,7 +60,7 @@ Then(
     assert.ok(summary1.includes("Pagado"));
     await row1.getByRole("link", { name: "Cliente #3", exact: true }).waitFor();
     await row1.getByRole("link", { name: "Prestador #4", exact: true }).waitFor();
-    await row1.getByRole("button", { name: "Ver desglose y referencias" }).click();
+    await row1.getByRole("button", { name: "Ver detalle" }).click();
     const detail1 = this.page.getByRole("dialog");
     await detail1.waitFor({ state: "visible" });
     await detail1.getByRole("heading", { name: "Detalle del pago" }).waitFor();
@@ -152,7 +152,7 @@ Then(
     const rows = this.page.locator("tbody tr");
     assert.equal(await rows.count(), 1);
     await rows.first().getByRole("link", { name: "Cliente #3", exact: true }).waitFor();
-    await rows.first().getByRole("button", { name: "Ver desglose y referencias" }).click();
+    await rows.first().getByRole("button", { name: "Ver detalle" }).click();
     const detail = this.page.getByRole("dialog");
     await detail.waitFor({ state: "visible" });
     await detail.getByText("d9428888-122b-11e1-b85c-61cd3cbb3210", { exact: true }).waitFor();
@@ -227,7 +227,7 @@ Then(
     const emptyState = this.page.getByTestId("payments-empty");
     await emptyState.waitFor({ state: "visible" });
     const text = await emptyState.innerText();
-    assert.ok(text.includes("No hay transacciones disponibles"));
+    assert.ok(text.includes("Todavía no hay pagos para mostrar"));
   },
 );
 

@@ -1,12 +1,12 @@
 Feature: Iniciar sesión como administrador
   Como administrador
-  Quiero iniciar sesión en Lo Resuelvo
+  Quiero iniciar sesión en LoResuelvo
   Para acceder al área de administración
 
   Scenario: 01-ADM Mostrar la entrada de administración
     Given que no tengo una sesión activa
     When entro a la página de inicio
-    Then veo la identidad de Lo Resuelvo y el botón "Iniciar sesión"
+    Then veo la identidad de LoResuelvo y el botón "Iniciar sesión"
     And no veo un formulario de contraseña ni una opción de registro
 
   Scenario: 02-ADM Redirección al portal de autenticación
@@ -41,7 +41,7 @@ Feature: Iniciar sesión como administrador
 
   Scenario: 06-ADM Conservar el acceso al recargar
     Given que tengo una sesión activa
-    And tengo una cuenta de administrador habilitada en Lo Resuelvo
+    And tengo una cuenta de administrador habilitada en LoResuelvo
     And estoy en el área de administración
     When recargo la página
     Then vuelvo a acceder al área de administración con mi identidad verificada
@@ -55,14 +55,14 @@ Feature: Iniciar sesión como administrador
 
   Scenario: 08-ADM Acceso con una cuenta sin habilitación en la plataforma
     Given que inicié sesión exitosamente en Auth0
-    And mi cuenta no está habilitada en Lo Resuelvo
+    And mi cuenta no está habilitada en LoResuelvo
     When entro al área de administración
     Then veo un mensaje que indica que mi cuenta no está habilitada y que debo contactar al responsable del entorno
     And no veo contenido administrativo ni una opción de registro
 
   Scenario Outline: 09-ADM Restringir el acceso a cuentas no administrativas
     Given que inicié sesión exitosamente en Auth0
-    And mi cuenta de Lo Resuelvo es de <tipo>
+    And mi cuenta de LoResuelvo es de <tipo>
     When entro al área de administración
     Then veo un mensaje que indica que el acceso está reservado a administradores
     And no veo contenido administrativo
@@ -83,7 +83,7 @@ Feature: Iniciar sesión como administrador
   Scenario: 11-ADM Reintentar la verificación de acceso
     Given que veo un error temporal al verificar mi acceso
     And el servicio de consulta de mi perfil vuelve a estar disponible
-    And tengo una cuenta de administrador habilitada en Lo Resuelvo
+    And tengo una cuenta de administrador habilitada en LoResuelvo
     When hago clic en "Reintentar"
     Then accedo al área de administración con mi identidad verificada
 

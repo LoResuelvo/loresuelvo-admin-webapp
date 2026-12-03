@@ -41,7 +41,7 @@ describe("ProviderActivitySummary", () => {
     expect(screen.getByText("Carlos López")).toBeInTheDocument();
     expect(screen.getByText("Ana Martínez")).toBeInTheDocument();
 
-    const links = screen.getAllByRole("link", { name: /ver en centro de operaciones/i });
+    const links = screen.getAllByRole("link", { name: /ver operación/i });
     expect(links).toHaveLength(2);
     expect(links[0]).toHaveAttribute("href", ROUTES.operationDetail(105));
     expect(links[1]).toHaveAttribute("href", ROUTES.operationDetail(106));

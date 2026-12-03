@@ -1,5 +1,6 @@
 import type { AuditAction } from "@/domain/audit/audit-log";
 import { translations } from "@/infrastructure/i18n/translations";
+import { DateInput } from "@/components/ui/date-input";
 
 export interface AuditFiltersState {
   action?: AuditAction | "";
@@ -20,7 +21,7 @@ function SearchIcon() {
   return (
     <svg
       aria-hidden="true"
-      className="size-4 text-[#536176]"
+      className="size-4 text-brand-muted"
       fill="none"
       viewBox="0 0 24 24"
       stroke="currentColor"
@@ -53,7 +54,7 @@ function ActionFilterSelect({
         aria-label={copy.filters.actionLabel}
         value={value}
         onChange={(e) => onChange(e.target.value as AuditAction | "")}
-        className="h-10 rounded-xl border border-[#1A2B48]/10 bg-white px-3.5 text-sm text-[#1A2B48] focus:border-[#147560] focus:outline-hidden focus:ring-1 focus:ring-[#147560]"
+        className="h-10 rounded-lg border border-brand-primary/10 bg-white px-3.5 text-sm text-brand-primary focus:border-brand-secondary focus:outline-hidden focus:ring-1 focus:ring-brand-secondary"
       >
         <option value="">{copy.filters.actionAll}</option>
         {ACTION_OPTIONS.map((action) => (
@@ -92,7 +93,7 @@ function OperatorSearchInput({
         placeholder={copy.filters.operatorPlaceholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="h-10 w-full rounded-xl border border-[#1A2B48]/10 bg-white pl-10 pr-3.5 text-sm text-[#1A2B48] placeholder-[#536176]/70 focus:border-[#147560] focus:outline-hidden focus:ring-1 focus:ring-[#147560]"
+        className="h-10 w-full rounded-lg border border-brand-primary/10 bg-white pl-10 pr-3.5 text-sm text-brand-primary placeholder-brand-muted/70 focus:border-brand-secondary focus:outline-hidden focus:ring-1 focus:ring-brand-secondary"
       />
     </div>
   );
@@ -116,27 +117,27 @@ function DateRangeFilterInputs({
         <label htmlFor="audit-date-from" className="sr-only">
           {copy.filters.dateFrom}
         </label>
-        <input
+        <DateInput
           id="audit-date-from"
-          type="date"
           aria-label={copy.filters.dateFrom}
+          placeholder={copy.filters.datePlaceholder}
           value={from}
-          onChange={(e) => onFromChange(e.target.value)}
-          className="h-10 rounded-xl border border-[#1A2B48]/10 bg-white px-3 text-sm text-[#1A2B48] focus:border-[#147560] focus:outline-hidden focus:ring-1 focus:ring-[#147560]"
+          onValueChange={onFromChange}
+          className="h-10 w-32 rounded-lg border border-brand-primary/10 bg-white px-3 text-sm text-brand-primary focus:border-brand-secondary focus:outline-hidden focus:ring-1 focus:ring-brand-secondary"
         />
       </div>
-      <span className="text-xs text-[#536176]">–</span>
+      <span className="text-xs text-brand-muted">–</span>
       <div className="flex flex-col gap-1">
         <label htmlFor="audit-date-to" className="sr-only">
           {copy.filters.dateTo}
         </label>
-        <input
+        <DateInput
           id="audit-date-to"
-          type="date"
           aria-label={copy.filters.dateTo}
+          placeholder={copy.filters.datePlaceholder}
           value={to}
-          onChange={(e) => onToChange(e.target.value)}
-          className="h-10 rounded-xl border border-[#1A2B48]/10 bg-white px-3 text-sm text-[#1A2B48] focus:border-[#147560] focus:outline-hidden focus:ring-1 focus:ring-[#147560]"
+          onValueChange={onToChange}
+          className="h-10 w-32 rounded-lg border border-brand-primary/10 bg-white px-3 text-sm text-brand-primary focus:border-brand-secondary focus:outline-hidden focus:ring-1 focus:ring-brand-secondary"
         />
       </div>
     </div>
@@ -159,7 +160,7 @@ export function AuditFiltersBar({
     <div
       role="search"
       aria-label="Filtros de auditoría"
-      className={`flex flex-col gap-3 rounded-2xl border border-[#1A2B48]/10 bg-white p-4 shadow-xs lg:flex-row lg:items-center lg:justify-between ${className}`.trim()}
+      className={`flex flex-col gap-3 rounded-lg border border-brand-primary/10 bg-white p-4 lg:flex-row lg:items-center lg:justify-between ${className}`.trim()}
     >
       <div className="flex flex-1 flex-col gap-3 sm:flex-row sm:items-center">
         <ActionFilterSelect
@@ -182,7 +183,7 @@ export function AuditFiltersBar({
         <button
           type="button"
           onClick={handleClear}
-          className="self-start text-xs font-medium text-[#536176] hover:text-[#1A2B48] lg:self-center"
+          className="self-start text-xs font-medium text-brand-muted hover:text-brand-primary lg:self-center"
         >
           {copy.filters.clear}
         </button>

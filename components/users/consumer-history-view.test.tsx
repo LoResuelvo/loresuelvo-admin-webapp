@@ -21,7 +21,7 @@ describe("ConsumerHistoryView", () => {
     render(<ConsumerHistoryView consumer={consumerMock} />);
 
     expect(
-      screen.getByRole("region", { name: "Ficha del Consumidor" }),
+      screen.getByRole("region", { name: "Ficha del consumidor" }),
     ).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 1, name: "Carlos López" })).toBeInTheDocument();
     expect(screen.getByTestId("consumer-profile-header")).toBeInTheDocument();

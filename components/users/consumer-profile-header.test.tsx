@@ -47,6 +47,6 @@ describe("ConsumerProfileHeader", () => {
       />,
     );
 
-    expect(screen.getAllByText("No disponible")).toHaveLength(2);
+    expect(screen.getAllByText("No disponible")).toHaveLength(1);
   });
 });

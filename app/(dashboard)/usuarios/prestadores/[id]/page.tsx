@@ -18,7 +18,7 @@ export default async function ProviderDiagnosticPage({
       <div>
         <Link
           href={ROUTES.users}
-          className="inline-flex items-center gap-2 text-sm font-medium text-[#147560] hover:text-[#105F4E] transition-colors"
+          className="inline-flex items-center gap-2 text-sm font-medium text-brand-secondary hover:text-brand-secondary-hover transition-colors"
         >
           <svg
             aria-hidden="true"
@@ -38,8 +38,8 @@ export default async function ProviderDiagnosticPage({
         </Link>
       </div>
 
-      <header className="border-b border-[#1A2B48]/10 pb-4">
-        <h1 className="text-2xl font-semibold tracking-tight text-[#1A2B48]">
+      <header className="border-b border-brand-primary/10 pb-4">
+        <h1 className="text-2xl font-semibold tracking-tight text-brand-primary">
           {copy.title}
         </h1>
       </header>

@@ -22,7 +22,7 @@ describe("PaymentsPageClient", () => {
     expect(screen.getByTestId("payments-skeleton")).toBeInTheDocument();
 
     await waitFor(() => {
-      expect(screen.getByRole("button", { name: "Ver desglose y referencias" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Ver detalle" })).toBeInTheDocument();
       expect(actions.getPaymentsAction).toHaveBeenLastCalledWith({ limit: 20 });
     });
     expect(screen.queryByText("0f8fad5b-d9cb-469f-a165-70867728950e")).not.toBeInTheDocument();
@@ -37,7 +37,7 @@ describe("PaymentsPageClient", () => {
 
     const user = userEvent.setup();
     render(<PaymentsPageClient />);
-    await screen.findAllByRole("button", { name: "Ver desglose y referencias" });
+    await screen.findAllByRole("button", { name: "Ver detalle" });
 
     await user.selectOptions(screen.getByRole("combobox", { name: "Filtrar por propósito" }), "booking_deposit");
     await user.selectOptions(screen.getByRole("combobox", { name: "Filtrar por estado" }), "paid");
@@ -59,7 +59,7 @@ describe("PaymentsPageClient", () => {
 
     const user = userEvent.setup();
     render(<PaymentsPageClient />);
-    await screen.findByRole("button", { name: "Ver desglose y referencias" });
+    await screen.findByRole("button", { name: "Ver detalle" });
     await user.selectOptions(screen.getByRole("combobox", { name: "Buscar por" }), "externalPaymentId");
     await user.type(screen.getByRole("searchbox", { name: "Buscar pagos" }), "pay_1001");
     await user.click(screen.getByRole("button", { name: "Buscar" }));
@@ -80,7 +80,7 @@ describe("PaymentsPageClient", () => {
 
     const user = userEvent.setup();
     render(<PaymentsPageClient />);
-    await screen.findByRole("button", { name: "Ver desglose y referencias" });
+    await screen.findByRole("button", { name: "Ver detalle" });
     await user.selectOptions(screen.getByRole("combobox", { name: "Buscar por" }), "paymentIntentId");
     await user.type(screen.getByRole("searchbox", { name: "Buscar pagos" }), "not-a-uuid");
     await user.click(screen.getByRole("button", { name: "Buscar" }));
@@ -99,11 +99,11 @@ describe("PaymentsPageClient", () => {
 
     const user = userEvent.setup();
     render(<PaymentsPageClient />);
-    await screen.findByRole("button", { name: "Ver desglose y referencias" });
+    await screen.findByRole("button", { name: "Ver detalle" });
     await user.click(screen.getByRole("button", { name: "Cargar más pagos" }));
 
     await waitFor(() => {
-      expect(screen.getAllByRole("button", { name: "Ver desglose y referencias" })).toHaveLength(2);
+      expect(screen.getAllByRole("button", { name: "Ver detalle" })).toHaveLength(2);
       expect(screen.getByRole("link", { name: "Cliente #3" })).toBeInTheDocument();
       expect(actions.getPaymentsAction).toHaveBeenLastCalledWith({ limit: 20, cursor: "next-page" });
     });
@@ -120,7 +120,7 @@ describe("PaymentsPageClient", () => {
   it("handles forbidden state without exposing a retry action", async () => {
     vi.mocked(actions.getPaymentsAction).mockResolvedValue({
       success: false,
-      error: "No posees permisos para consultar información financiera. El acceso está restringido.",
+      error: "No tenés permisos para consultar información financiera.",
       isForbidden: true,
     });
 

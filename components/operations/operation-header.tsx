@@ -1,5 +1,8 @@
 import type { OperationStatus } from "@/domain/operations/operation-summary";
 import { translations } from "@/infrastructure/i18n/translations";
+import { EmptyValue } from "@/components/ui/empty-value";
+import { InitialsAvatar } from "@/components/ui/initials-avatar";
+import { OperationStatusBadge } from "./operation-status-badge";
 
 export interface OperationPartyHeaderInfo {
   readonly id: number;
@@ -34,28 +37,16 @@ function PartyCard({
   href: string;
 }) {
   const fullName = `${party.name} ${party.surname}`.trim();
-  const initials = `${party.name.charAt(0)}${party.surname.charAt(0)}`.toUpperCase();
 
   return (
     <div className="flex items-start gap-3 py-2">
-      <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#f1f3f5] font-semibold text-[#147560]">
-        {party.profilePhotoUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={party.profilePhotoUrl}
-            alt={fullName}
-            className="size-11 rounded-full object-cover"
-          />
-        ) : (
-          <span>{initials}</span>
-        )}
-      </div>
+      <InitialsAvatar fullName={fullName} photoUrl={party.profilePhotoUrl} />
       <div className="min-w-0 flex-1">
-        <span className="text-xs font-medium text-[#536176]">
+        <span className="text-xs font-medium text-brand-muted">
           {roleLabel}
         </span>
-        <Link href={href} className="block truncate text-base font-semibold text-[#147560] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147560]">{fullName}</Link>
-        {party.email && <p className="truncate text-sm text-[#536176]">{party.email}</p>}
+        <Link href={href} className="block truncate text-base font-semibold text-brand-primary underline-offset-4 hover:text-brand-secondary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary">{fullName}</Link>
+        {party.email && <p className="truncate text-sm text-brand-muted">{party.email}</p>}
       </div>
     </div>
   );
@@ -72,13 +63,11 @@ function HeaderTopBar({
   status: OperationStatus | null;
   onInspectChat?: () => void;
 }) {
-  const statusLabel = status ? translations.operations.status[status] : translations.operations.unavailable;
-
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1A2B48]/10 pb-4">
+    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-brand-primary/10 pb-4">
       <div className="flex items-center gap-3">
-        <span className="font-mono text-sm font-semibold text-[#536176]">#{id}</span>
-        <span className="inline-flex items-center rounded-md bg-[#147560]/10 px-2.5 py-1 text-xs font-semibold text-[#147560]">
+        <span className="text-sm font-semibold tabular-nums text-brand-muted">#{id}</span>
+        <span className="inline-flex items-center rounded-md bg-brand-secondary/10 px-2.5 py-1 text-xs font-semibold text-brand-secondary">
           {categoryName}
         </span>
       </div>
@@ -88,7 +77,7 @@ function HeaderTopBar({
             type="button"
             onClick={onInspectChat}
             data-testid="inspect-chat-button"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#147560]/20 bg-[#147560]/5 px-3 py-1 text-xs font-semibold text-[#147560] transition-colors hover:bg-[#147560]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147560]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-brand-secondary/20 bg-brand-secondary/5 px-3 py-1 text-xs font-semibold text-brand-secondary transition-colors hover:bg-brand-secondary/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
           >
             <svg
               aria-hidden="true"
@@ -107,23 +96,23 @@ function HeaderTopBar({
             <span>{translations.operations.chat.inspectButton}</span>
           </button>
         )}
-        <span
-          className="inline-flex items-center rounded-sm bg-[#f1f3f5] px-2 py-1 text-xs font-medium text-[#405064]"
-        >
-          {statusLabel}
-        </span>
+        {status ? (
+          <OperationStatusBadge status={status} />
+        ) : (
+          <EmptyValue label={translations.operations.unavailable} />
+        )}
       </div>
     </div>
   );
 }
 
-function AddressCard({ address }: { address: string }) {
+function AddressCard({ address }: { address: string | null }) {
   return (
-    <div className="border-l border-[#dce1e5] pl-4">
-      <div className="flex items-center gap-2 text-xs font-medium text-[#536176]">
+    <div className="border-l border-brand-border pl-4">
+      <div className="flex items-center gap-2 text-xs font-medium text-brand-muted">
         <svg
           aria-hidden="true"
-          className="size-4 shrink-0 text-[#147560]"
+          className="size-4 shrink-0 text-brand-secondary"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -142,7 +131,9 @@ function AddressCard({ address }: { address: string }) {
         </svg>
         <span>{translations.operations.detail.registeredAddress}</span>
       </div>
-      <p className="mt-1 text-sm font-medium text-[#1A2B48]">{address}</p>
+      <p className="mt-1 text-sm font-medium text-brand-primary">
+        {address ?? <EmptyValue label={translations.operations.unavailable} />}
+      </p>
     </div>
   );
 }
@@ -173,9 +164,9 @@ export function OperationHeader({
       {overdueScheduledDate && overdueOrderStatus && (
         <div
           role="alert"
-          className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-amber-900"
+          className="flex items-start gap-3 rounded-lg border border-brand-tertiary/60 bg-brand-tertiary-soft p-4 text-brand-tertiary-fg"
         >
-          <span aria-hidden="true" className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-amber-100 text-xs font-bold">!</span>
+          <span aria-hidden="true" className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-tertiary text-xs font-bold text-brand-primary">!</span>
           <div>
             <p className="text-sm font-semibold">{translations.operations.detail.scheduleWarningTitle}</p>
             <p className="mt-0.5 text-sm">
@@ -190,7 +181,7 @@ export function OperationHeader({
         <PartyCard roleLabel={translations.operations.responsible.consumer} party={consumer} href={ROUTES.consumerDetail(consumer.id)} />
         <PartyCard roleLabel={translations.operations.responsible.provider} party={provider} href={ROUTES.providerDetail(provider.id)} />
       </div>
-      <AddressCard address={currentAddress ?? translations.operations.unavailable} />
+      <AddressCard address={currentAddress} />
     </section>
   );
 }

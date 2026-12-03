@@ -29,7 +29,7 @@ function SearchIcon() {
   return (
     <svg
       aria-hidden="true"
-      className="size-4 text-[#536176]"
+      className="size-4 text-brand-muted"
       fill="none"
       viewBox="0 0 24 24"
       stroke="currentColor"
@@ -64,7 +64,7 @@ function CategoryFilterSelect({
         aria-label={filters.category.label}
         value={selectedCategory}
         onChange={(e) => onCategoryChange?.(e.target.value)}
-        className="rounded-xl border border-[#1A2B48]/15 bg-white px-3 py-2.5 text-sm text-[#1A2B48] transition-colors focus:border-[#147560] focus:outline-hidden focus:ring-1 focus:ring-[#147560]"
+        className="rounded-lg border border-brand-primary/15 bg-white px-3 py-2.5 text-sm text-brand-primary transition-colors focus:border-brand-secondary focus:outline-hidden focus:ring-1 focus:ring-brand-secondary"
       >
         <option value="">{filters.category.all}</option>
         {categoryOptions.map((cat) => (
@@ -95,7 +95,7 @@ function StatusFilterSelect({
         aria-label={filters.status.label}
         value={selectedStatus}
         onChange={(e) => onStatusChange?.(e.target.value as VerificationStatus | "")}
-        className="rounded-xl border border-[#1A2B48]/15 bg-white px-3 py-2.5 text-sm text-[#1A2B48] transition-colors focus:border-[#147560] focus:outline-hidden focus:ring-1 focus:ring-[#147560]"
+        className="rounded-lg border border-brand-primary/15 bg-white px-3 py-2.5 text-sm text-brand-primary transition-colors focus:border-brand-secondary focus:outline-hidden focus:ring-1 focus:ring-brand-secondary"
       >
         <option value="">{filters.status.all}</option>
         {VERIFICATION_STATUS_OPTIONS.map((status) => (
@@ -134,7 +134,7 @@ export function ProvidersFilterBar({
           value={searchQuery}
           onChange={(e) => onSearchChange?.(e.target.value)}
           placeholder={search.placeholder}
-          className="w-full rounded-xl border border-[#1A2B48]/15 bg-white py-2.5 pl-10 pr-4 text-sm text-[#1A2B48] placeholder-[#536176] transition-colors focus:border-[#147560] focus:outline-hidden focus:ring-1 focus:ring-[#147560]"
+          className="w-full rounded-lg border border-brand-primary/15 bg-white py-2.5 pl-10 pr-4 text-sm text-brand-primary placeholder-brand-muted transition-colors focus:border-brand-secondary focus:outline-hidden focus:ring-1 focus:ring-brand-secondary"
         />
       </div>
 

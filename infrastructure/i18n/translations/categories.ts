@@ -13,6 +13,8 @@ export const categoriesTranslations = {
     label: "Acciones",
     edit: "Editar",
     deactivate: "Desactivar",
+    editTooltip: (name: string) => `Editar rubro ${name}`,
+    deactivateTooltip: (name: string) => `Desactivar rubro ${name}`,
   },
   loading: "Cargando rubros...",
   empty: "No hay rubros registrados",
@@ -57,15 +59,16 @@ export const categoriesTranslations = {
     },
   },
   deactivateModal: {
-    title: "Desactivar rubro",
+    title: (categoryName?: string) => (categoryName ? `¿Desactivar ${categoryName}?` : "Desactivar rubro"),
     loading: "Evaluando impacto en prestadores y órdenes...",
+    impactHeading: "Qué pasa si lo desactivás",
     impactNotice: (providers: number) =>
       providers === 1
-        ? "Existe 1 prestador con este rubro asignado que dejará de recibir solicitudes."
-        : `Existen ${providers} prestadores con este rubro asignado que dejarán de recibir solicitudes.`,
+        ? "1 prestador deja de recibir solicitudes de este rubro."
+        : `${providers} prestadores dejan de recibir solicitudes de este rubro.`,
     noProvidersNotice: "No hay prestadores asignados a este rubro.",
     ongoingOrdersWarning: (orders: number) =>
-      `Hay ${orders} ${orders === 1 ? "orden" : "órdenes"} programadas o pendientes de pago. Si confirmás, esas operaciones existentes podrán continuar.`,
+      `${orders} ${orders === 1 ? "orden programada o pendiente de pago sigue" : "órdenes programadas o pendientes de pago siguen"} normalmente.`,
     confirmationLabel: "Confirmo la desactivación aunque existan órdenes en curso",
     versionRequired: "No se pudo obtener la versión actual del rubro. Actualizá el catálogo e intentá nuevamente.",
     confirmButton: "Confirmar desactivación",

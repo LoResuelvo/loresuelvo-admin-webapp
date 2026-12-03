@@ -35,7 +35,7 @@ describe("FunnelChart", () => {
     render(<FunnelChart steps={mockSteps} />);
 
     expect(
-      screen.getByRole("heading", { name: "Flujo de Conversión por Etapa" }),
+      screen.getByRole("heading", { name: "Conversión por etapa" }),
     ).toBeInTheDocument();
     expect(
       screen.getByTestId("funnel-chart-step-ai_diagnostics"),

@@ -4,6 +4,7 @@ import type {
 } from "@/domain/operations/unified-operation-detail";
 import { translations } from "@/infrastructure/i18n/translations";
 import { EvidencePhotoGallery } from "@/components/ui/evidence-photo-gallery";
+import { formatDateTime } from "@/lib/date-format";
 
 export interface OperationCompletionCardProps {
   readonly completionReport?: CompletionReport | null;
@@ -11,16 +12,7 @@ export interface OperationCompletionCardProps {
 }
 
 function formatDate(isoString?: string | null): string {
-  if (!isoString) return "";
-  try {
-    const date = new Date(isoString);
-    return new Intl.DateTimeFormat("es-AR", {
-      dateStyle: "medium",
-      timeStyle: "short",
-    }).format(date);
-  } catch {
-    return isoString;
-  }
+  return isoString ? formatDateTime(isoString) : "";
 }
 
 function StarRating({ rating }: { rating: number }) {
@@ -28,20 +20,20 @@ function StarRating({ rating }: { rating: number }) {
   return (
     <div
       className="flex items-center gap-1"
-      aria-label={`Calificación: ${clampedRating} de 5 estrellas`}
+      aria-label={translations.operations.review.ratingLabel.replace("{rating}", String(clampedRating))}
     >
       {[1, 2, 3, 4, 5].map((star) => (
         <span
           key={star}
           aria-hidden="true"
           className={`text-base ${
-            star <= clampedRating ? "text-amber-400" : "text-slate-200"
+            star <= clampedRating ? "text-brand-tertiary" : "text-brand-primary/15"
           }`}
         >
           ★
         </span>
       ))}
-      <span className="ml-1.5 text-xs font-bold text-[#1A2B48]">
+      <span className="ml-1.5 text-xs font-bold text-brand-primary">
         {clampedRating}/5
       </span>
     </div>
@@ -54,7 +46,7 @@ function EvidencePhotosGallery({ photos }: { photos: readonly string[] }) {
 
   return (
     <div className="space-y-2">
-      <h4 className="text-xs font-medium text-[#536176]">
+      <h4 className="text-xs font-medium text-brand-muted">
         {copy.evidencePhotos} ({photos.length})
       </h4>
       <EvidencePhotoGallery
@@ -71,22 +63,22 @@ function CompletionReportSection({ report }: { report: CompletionReport }) {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-sm font-semibold uppercase tracking-wider text-[#147560]">
+        <h3 className="text-sm font-semibold text-brand-primary">
           {copy.title}
         </h3>
         {report.completedAt && (
-          <span className="text-xs text-[#536176]">
+          <span className="text-xs text-brand-muted">
             {copy.completedAt}: {formatDate(report.completedAt)}
           </span>
         )}
       </div>
 
       {report.notes && (
-        <div className="border-l border-[#dce1e5] pl-4">
-          <h4 className="text-xs font-medium text-[#536176]">
+        <div className="border-l border-brand-border pl-4">
+          <h4 className="text-xs font-medium text-brand-muted">
             {copy.notes}
           </h4>
-          <p className="mt-1 text-sm leading-relaxed text-[#1A2B48]">{report.notes}</p>
+          <p className="mt-1 text-sm leading-relaxed text-brand-primary">{report.notes}</p>
         </div>
       )}
 
@@ -102,24 +94,21 @@ function CustomerReviewSection({ review }: { review: ServiceReview }) {
     <div
       data-testid="operation-review-card"
       aria-label={copy.title}
-      className="space-y-3 rounded-xl border border-amber-200/60 bg-amber-50/40 p-4"
+      className="space-y-3 rounded-lg border border-brand-tertiary/50 bg-brand-tertiary-soft p-4"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200/50 pb-2.5">
-        <div>
-          <h3 className="text-sm font-semibold text-[#1A2B48]">{copy.title}</h3>
-          <p className="text-xs text-[#536176]">{copy.subtitle}</p>
-        </div>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-brand-tertiary/40 pb-2.5">
+        <h3 className="text-sm font-semibold text-brand-primary">{copy.title}</h3>
         <div className="flex items-center gap-2">
           <StarRating rating={review.rating} />
         </div>
       </div>
 
       {review.comment && (
-        <p className="text-sm leading-relaxed text-[#1A2B48]">{review.comment}</p>
+        <blockquote className="border-l-2 border-brand-tertiary pl-3 text-sm italic leading-relaxed text-brand-primary">{review.comment}</blockquote>
       )}
 
       {review.createdAt && (
-        <p className="text-right text-xs text-[#536176]">
+        <p className="text-right text-xs text-brand-muted">
           {formatDate(review.createdAt)}
         </p>
       )}
@@ -138,16 +127,13 @@ export function OperationCompletionCard({
   return (
     <section
       data-testid="operation-completion-card"
-      aria-label="Finalización del servicio y reseña"
+      aria-label={translations.operations.closure.ariaLabel}
       className="space-y-5 admin-detail-section"
     >
-      <header className="border-b border-[#1A2B48]/10 pb-4">
-        <h2 className="text-base font-semibold text-[#1A2B48]">
-          Cierre y conformidad del servicio
+      <header className="border-b border-brand-primary/10 pb-4">
+        <h2 className="text-base font-semibold text-brand-primary">
+          {translations.operations.closure.title}
         </h2>
-        <p className="mt-0.5 text-xs text-[#536176]">
-          Informe del trabajo realizado, evidencias y valoración del cliente
-        </p>
       </header>
 
       {completionReport && <CompletionReportSection report={completionReport} />}

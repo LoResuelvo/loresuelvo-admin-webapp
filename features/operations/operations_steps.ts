@@ -114,7 +114,7 @@ Then(
   async function (this: CustomWorld) {
     const emptyState = this.page.getByTestId("operations-empty-state");
     await emptyState.waitFor({ state: "visible" });
-    assert.ok((await emptyState.innerText()).includes("No se encontraron operaciones disponibles"));
+    assert.ok((await emptyState.innerText()).includes("No hay operaciones para mostrar"));
   },
 );
 

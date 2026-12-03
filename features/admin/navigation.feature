@@ -6,7 +6,7 @@ Feature: Layout de navegación y cierre de sesión
   Scenario: 01-NAV Mostrar el layout de administración con identidad del administrador
     Given que estoy autenticado como administrador con nombre "Ana", apellido "Pérez" y correo "ana@example.com"
     When ingreso al área de administración
-    Then veo la identidad "Lo Resuelvo" y el indicador "Administración"
+    Then veo la identidad "LoResuelvo" y el indicador "Administración"
     And veo mi nombre "Ana", apellido "Pérez" y correo "ana@example.com"
     And accedo directamente a Operaciones
     And veo los enlaces de navegación "Usuarios" y "Rubros"
