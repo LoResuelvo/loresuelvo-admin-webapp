@@ -22,7 +22,7 @@ describe("AdminShell", () => {
     );
 
     expect(screen.getByRole("banner")).toBeVisible();
-    expect(within(screen.getByRole("banner")).getByText("Ana Pérez")).toBeVisible();
+    expect(within(screen.getByRole("banner")).queryByText("Ana Pérez")).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Usuarios" })).toBeVisible();
     expect(screen.getByRole("link", { name: "Rubros" })).toBeVisible();
     expect(screen.getByRole("button", { name: "Abrir menú de navegación" })).toBeVisible();

@@ -141,7 +141,7 @@ export function CategoriesPage({
   const deactivation = useCategoriesDeactivation(onGetImpact, onDeactivateCategory, setSuccessMessage);
 
   return (
-    <section aria-label={translations.categories.title} className="max-w-6xl space-y-6">
+    <section aria-label={translations.categories.title} className="max-w-3xl space-y-6">
       <CategoriesHeader onOpenModal={() => creation.setIsModalOpen(true)} />
 
       {successMessage && <CategoriesSuccessAlert message={successMessage} />}

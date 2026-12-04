@@ -32,10 +32,10 @@ export function ReviewDetailsModal({
         </div>
       )}
       {error && (
-        <div role="alert" className="flex flex-col gap-3 rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700 sm:flex-row sm:items-center sm:justify-between">
+        <div role="alert" className="flex flex-col gap-3 rounded-lg border border-brand-danger-line bg-brand-danger-soft p-3 text-sm text-brand-danger-strong sm:flex-row sm:items-center sm:justify-between">
           <span>{error}</span>
           {onRetry && (
-            <button type="button" onClick={onRetry} className="rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-700">
+            <button type="button" onClick={onRetry} className="rounded-lg bg-brand-danger px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-danger-strong">
               {copy.retry}
             </button>
           )}

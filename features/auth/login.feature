@@ -29,8 +29,8 @@ Feature: Iniciar sesión como administrador
     Given que inicié sesión exitosamente en Auth0
     And tengo una cuenta de administrador habilitada con nombre "Ana", apellido "Pérez" y correo "ana@example.com"
     When entro al área de administración
-    Then veo mi nombre "Ana", apellido "Pérez" y correo "ana@example.com"
-    And puedo acceder al área de administración
+    Then puedo acceder al área de administración
+    And no veo mi nombre "Ana", apellido "Pérez" ni correo "ana@example.com" en el panel
 
   Scenario: 05-ADM Acceso directo sin sesión activa
     Given que no tengo una sesión activa

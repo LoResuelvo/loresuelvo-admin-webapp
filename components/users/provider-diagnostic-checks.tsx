@@ -1,7 +1,8 @@
 import type { DiagnosticCheck } from "@/domain/users/provider-diagnostic";
 import { translations } from "@/infrastructure/i18n/translations";
 import { ARGENTINA_TIME_ZONE, formatDateTime } from "@/lib/date-format";
-import { statusToneDotClass, type StatusTone } from "@/components/ui/status-tone";
+import type { StatusTone } from "@/components/ui/status-tone";
+import { StatusIcon } from "@/components/ui/status-text";
 
 const resultTones: Record<DiagnosticCheck["result"], StatusTone> = {
   pass: "success",
@@ -34,10 +35,7 @@ export function ProviderDiagnosticChecks({ checks }: { checks: DiagnosticCheck[]
         <ul className="mt-3 divide-y divide-brand-primary/5 text-sm">
           {checks.map((check) => (
             <li key={check.control} className="flex flex-wrap items-center gap-x-3 gap-y-0.5 py-2">
-              <span
-                aria-hidden="true"
-                className={`size-1.5 shrink-0 rounded-full ${statusToneDotClass[resultTones[check.result] ?? "neutral"]}`}
-              />
+              <StatusIcon tone={resultTones[check.result] ?? "neutral"} />
               <span className="font-medium text-brand-primary">{controls[check.control] ?? check.control}</span>
               <span className="text-brand-muted">
                 {reasons[check.reasonCode] ?? check.reasonCode}

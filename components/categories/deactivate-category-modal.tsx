@@ -140,7 +140,7 @@ function DeactivateModalFooter({
         onClick={onConfirm}
         disabled={isSubmitting || isLoadingImpact || !hasImpact || !canConfirm}
         aria-busy={isSubmitting}
-        className="inline-flex items-center gap-2 rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-red-700 disabled:cursor-not-allowed disabled:bg-brand-primary/10 disabled:text-brand-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
+        className="inline-flex items-center gap-2 rounded-lg bg-brand-danger px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-danger-strong disabled:cursor-not-allowed disabled:bg-brand-primary/10 disabled:text-brand-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-danger"
       >
         {isSubmitting && <SpinnerIcon />}
         <span>{isSubmitting ? copy.confirmingButton : copy.confirmButton}</span>
@@ -197,7 +197,7 @@ export function DeactivateCategoryModal({
     >
       <div className="space-y-4">
         {(error || impactError) && (
-          <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+          <div role="alert" className="rounded-lg border border-brand-danger-line bg-brand-danger-soft p-3 text-sm text-brand-danger-strong">
             {error || impactError}
           </div>
         )}
@@ -225,7 +225,7 @@ export function DeactivateCategoryModal({
           </>
         )}
 
-        {validationError && <p role="alert" className="text-sm text-red-600">{validationError}</p>}
+        {validationError && <p role="alert" className="text-sm text-brand-danger">{validationError}</p>}
 
         <DeactivateModalFooter
           isSubmitting={isSubmitting}

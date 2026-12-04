@@ -100,7 +100,6 @@ describe("apiClaimRepository", () => {
         ],
       });
       expect(result.respondentName).toBeUndefined();
-      expect(result.urgency).toBeUndefined();
     });
 
     it("throws ClaimError('notFound') on 404 response", async () => {

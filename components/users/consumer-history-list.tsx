@@ -7,6 +7,7 @@ import type {
 import { translations } from "@/infrastructure/i18n/translations";
 import { ConsumerHistoryFilters } from "./consumer-history-filters";
 import { ConsumerHistoryTable } from "./consumer-history-table";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export interface ConsumerHistoryListProps {
   history: ConsumerHistoryItem[];
@@ -26,27 +27,13 @@ export interface ConsumerHistoryListProps {
 function ConsumerHistoryEmpty() {
   const copy = translations.users.consumerDetail.history;
 
-  return (
-    <div
-      role="status"
-      className="p-12 text-center text-brand-muted"
-    >
-      <p className="text-base font-medium">{copy.empty}</p>
-    </div>
-  );
+  return <EmptyState title={copy.empty} className="m-4" />;
 }
 
 function ConsumerHistoryFilteredEmpty() {
   const copy = translations.users.consumerDetail.history;
 
-  return (
-    <div
-      role="status"
-      className="p-12 text-center text-brand-muted"
-    >
-      <p className="text-base font-medium">{copy.filters.emptyFiltered}</p>
-    </div>
-  );
+  return <EmptyState title={copy.filters.emptyFiltered} className="m-4" />;
 }
 
 export function ConsumerHistoryList({
@@ -91,7 +78,7 @@ export function ConsumerHistoryList({
       </header>
 
       {error && (
-        <div role="alert" className="p-6 text-center text-red-700">
+        <div role="alert" className="p-6 text-center text-brand-danger-strong">
           <p>{error}</p>
           {onRetry && (
             <button

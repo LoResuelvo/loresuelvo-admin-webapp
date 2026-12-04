@@ -23,7 +23,7 @@ function AuditForbidden({ message }: { message: string }) {
 function AuditErrorView({ error, onRetry }: { error: string; onRetry: () => void }) {
   const copy = translations.audit;
   return (
-    <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-6 text-center text-red-700">
+    <div role="alert" className="rounded-lg border border-brand-danger-line bg-brand-danger-soft p-6 text-center text-brand-danger-strong">
       <p className="font-medium">{error}</p>
       <button
         type="button"
@@ -143,7 +143,7 @@ export function AuditConsolePage({ initialFilters }: AuditConsolePageProps) {
       )}
       {!status.loading && !status.error && !status.forbidden && nextCursor && (
         <div className="flex flex-col items-center gap-2">
-          {loadMoreError && <p role="alert" className="text-sm text-red-700">{loadMoreError}</p>}
+          {loadMoreError && <p role="alert" className="text-sm text-brand-danger-strong">{loadMoreError}</p>}
           <button
             type="button"
             onClick={() => void loadNextPage(filters, nextCursor)}

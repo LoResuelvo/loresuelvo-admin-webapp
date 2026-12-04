@@ -33,14 +33,17 @@ Then(
     assert.ok(text0.includes("ana@example.com"));
     assert.ok(text0.includes("Plomería"));
     assert.ok(text0.toLowerCase().includes("revisión") || text0.toLowerCase().includes("revision") || text0.includes("En revisión"));
-    assert.ok(text0.includes("No informado"));
+    assert.match(text0, /\d{2}\/\d{2}\/\d{4}/);
 
     const row1 = rows.nth(1);
     const text1 = await row1.innerText();
     assert.ok(text1.includes("martin@example.com"));
     assert.ok(text1.includes("Electricidad"));
     assert.ok(text1.toLowerCase().includes("abierto") || text1.includes("Abierto"));
-    assert.ok(text1.includes("No informado"));
+    assert.match(text1, /\d{2}\/\d{2}\/\d{4}/);
+
+    // The API does not report urgency, so the list must not show one.
+    assert.equal(await this.page.getByRole("columnheader", { name: /urgencia/i }).count(), 0);
   },
 );
 

@@ -143,7 +143,7 @@ function PaymentTransactions({ payment }: PaymentFinancialDetailsProps) {
                 {copy.transaction} #{transaction.id}
               </h4>
               <dl>
-                <DetailRow label={copy.processor}>{transaction.processor}</DetailRow>
+                <DetailRow label={copy.processor}>{copy.processors[transaction.processor] ?? transaction.processor}</DetailRow>
                 <DetailRow label={copy.transactionStatus}>
                   <span className="font-mono text-xs">{transaction.status}</span>
                 </DetailRow>

@@ -80,9 +80,10 @@ Given("tengo una cuenta de administrador habilitada con nombre {string}, apellid
   await stubOperationsForAdminLanding(this);
 });
 
-Then("veo mi nombre {string}, apellido {string} y correo {string}", async function (this: CustomWorld, firstName: string, lastName: string, email: string) {
-  await this.page.getByRole("banner").getByText(`${firstName} ${lastName}`, { exact: true }).waitFor();
-  await this.page.getByRole("banner").getByText(email, { exact: true }).waitFor();
+Then("no veo mi nombre {string}, apellido {string} ni correo {string} en el panel", async function (this: CustomWorld, firstName: string, lastName: string, email: string) {
+  await this.page.getByRole("navigation").first().waitFor();
+  assert.equal(await this.page.getByText(`${firstName} ${lastName}`).count(), 0);
+  assert.equal(await this.page.getByText(email).count(), 0);
 });
 
 Then("puedo acceder al área de administración", async function (this: CustomWorld) {
@@ -114,7 +115,7 @@ Given("tengo una cuenta de administrador habilitada en LoResuelvo", async functi
 
 Given("estoy en el área de administración", async function (this: CustomWorld) {
   await this.page.goto(new URL(ROUTES.admin, this.appUrl).href);
-  await this.page.getByRole("banner").getByText("Ana Pérez", { exact: true }).waitFor();
+  await this.page.getByRole("region", { name: "Operaciones" }).waitFor();
 });
 
 When("recargo la página", async function (this: CustomWorld) {
@@ -123,8 +124,7 @@ When("recargo la página", async function (this: CustomWorld) {
 
 Then("vuelvo a acceder al área de administración con mi identidad verificada", async function (this: CustomWorld) {
   await this.page.getByRole("region", { name: "Operaciones" }).waitFor();
-  await this.page.getByRole("banner").getByText("Ana Pérez García", { exact: true }).waitFor();
-  await this.page.getByRole("banner").getByText("ana@example.com", { exact: true }).waitFor();
+  await this.page.getByRole("button", { name: "Cerrar sesión" }).or(this.page.getByRole("link", { name: "Cerrar sesión" })).first().waitFor();
   assert.equal(this.adminAccessRequestCount, 2);
 });
 
@@ -201,8 +201,7 @@ When("hago clic en {string}", async function (this: CustomWorld, label: string) 
 
 Then("accedo al área de administración con mi identidad verificada", async function (this: CustomWorld) {
   await this.page.getByRole("region", { name: "Operaciones" }).waitFor();
-  await this.page.getByRole("banner").getByText("Ana Pérez", { exact: true }).waitFor();
-  await this.page.getByRole("banner").getByText("ana@example.com", { exact: true }).waitFor();
+  await this.page.getByRole("button", { name: "Cerrar sesión" }).or(this.page.getByRole("link", { name: "Cerrar sesión" })).first().waitFor();
   assert.equal(this.adminAccessRequestCount, 1);
   assert.equal(await this.page.getByRole("button", { name: "Reintentar" }).count(), 0);
 });

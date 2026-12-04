@@ -4,6 +4,7 @@ import { formatMoney } from "./format";
 import { PaymentDetailsDialog } from "./payment-details-dialog";
 import { PaymentPurposeBadge } from "./payment-purpose-badge";
 import { PaymentStatusBadge } from "./payment-status-badge";
+import { StatusText } from "@/components/ui/status-text";
 import { translations } from "@/infrastructure/i18n/translations";
 import { ARGENTINA_TIME_ZONE, formatDateTime } from "@/lib/date-format";
 import { ROUTES } from "@/lib/routes";
@@ -54,9 +55,13 @@ function PaymentAnomalyAlert({ messages }: { messages: string[] }) {
   if (messages.length === 0) return null;
 
   return (
-    <div role="alert" className="mt-2 space-y-1 rounded-md border border-brand-tertiary/60 bg-brand-tertiary-soft p-2 text-xs text-brand-tertiary-fg">
-      {messages.map((message) => <p key={message}>{message}</p>)}
-    </div>
+    <ul role="alert" className="mt-1.5 space-y-1">
+      {messages.map((message) => (
+        <li key={message}>
+          <StatusText tone="pending" size="xs">{message}</StatusText>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -76,9 +81,9 @@ export function PaymentsTable({ items, className = "" }: PaymentsTableProps) {
             <th scope="col" className="px-3 py-3">{table.details}</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-[#e8ebee]">
+        <tbody className="divide-y divide-brand-divider">
           {items.map((item) => (
-            <tr key={item.id} className="transition-colors hover:bg-[#f8f9fa]">
+            <tr key={item.id} className="transition-colors hover:bg-brand-row-hover">
               <td className="px-3 py-3 text-xs text-brand-muted">
                 <time dateTime={item.createdOn}>{formatDate(item.createdOn)}</time>
               </td>

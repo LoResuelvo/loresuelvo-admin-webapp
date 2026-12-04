@@ -32,7 +32,6 @@ describe("ClaimDetailView", () => {
 
     expect(screen.getByText(/101/)).toBeInTheDocument();
     expect(screen.getByText("En revisión")).toBeInTheDocument();
-    expect(screen.getByText(/Urgencia: No informado/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Ana Pérez" })).toHaveAttribute("href", "/usuarios/consumidores/10");
     expect(screen.getByText("ana@example.com")).toBeInTheDocument();
     expect(screen.getByText("ID: 10")).toBeInTheDocument();

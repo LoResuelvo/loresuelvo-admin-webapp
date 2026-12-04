@@ -34,7 +34,7 @@ export function ResolutionTypeSelect({
         disabled={disabled}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? errorId : undefined}
-        className="mt-1.5 block w-full rounded-lg border border-brand-primary/20 bg-white px-3.5 py-2.5 text-sm text-brand-primary transition-colors focus:border-brand-secondary focus:outline-none focus:ring-2 focus:ring-brand-secondary/20 disabled:cursor-not-allowed disabled:bg-gray-100"
+        className="mt-1.5 block w-full rounded-lg border border-brand-primary/20 bg-white px-3.5 py-2.5 text-sm text-brand-primary transition-colors focus:border-brand-secondary focus:outline-none focus:ring-2 focus:ring-brand-secondary/20 disabled:cursor-not-allowed disabled:bg-brand-neutral"
       >
         <option value="">{copy.typePlaceholder}</option>
         <option value="favor_consumer">{copy.types.favor_consumer}</option>
@@ -42,7 +42,7 @@ export function ResolutionTypeSelect({
         <option value="mutual_agreement">{copy.types.mutual_agreement}</option>
         <option value="dismissed">{copy.types.dismissed}</option>
       </select>
-      {error && <p id={errorId} role="alert" className="mt-1.5 text-xs font-medium text-red-600">{error}</p>}
+      {error && <p id={errorId} role="alert" className="mt-1.5 text-xs font-medium text-brand-danger">{error}</p>}
     </div>
   );
 }
@@ -80,14 +80,14 @@ export function ResolutionReasonTextarea({
         disabled={disabled}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? errorId : undefined}
-        className={`mt-1.5 block w-full rounded-lg border px-3.5 py-2.5 text-sm text-brand-primary placeholder-brand-primary/40 transition-colors focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:bg-gray-100 ${
+        className={`mt-1.5 block w-full rounded-lg border px-3.5 py-2.5 text-sm text-brand-primary placeholder-brand-primary/40 transition-colors focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:bg-brand-neutral ${
           error
-            ? "border-red-400 focus:border-red-500 focus:ring-red-400/20"
+            ? "border-brand-danger focus:border-brand-danger focus:ring-brand-danger/20"
             : "border-brand-primary/20 focus:border-brand-secondary focus:ring-brand-secondary/20"
         }`}
       />
       {error && (
-        <p id={errorId} role="alert" className="mt-1.5 text-xs font-medium text-red-600">
+        <p id={errorId} role="alert" className="mt-1.5 text-xs font-medium text-brand-danger">
           {error}
         </p>
       )}
@@ -123,7 +123,7 @@ export function ResolutionCompensationInput({
         onChange={(e) => onChange(e.target.value)}
         disabled={disabled}
         placeholder="0"
-        className="mt-1.5 block w-full rounded-lg border border-brand-primary/20 bg-white px-3.5 py-2.5 text-sm text-brand-primary transition-colors focus:border-brand-secondary focus:outline-none focus:ring-2 focus:ring-brand-secondary/20 disabled:cursor-not-allowed disabled:bg-gray-100"
+        className="mt-1.5 block w-full rounded-lg border border-brand-primary/20 bg-white px-3.5 py-2.5 text-sm text-brand-primary transition-colors focus:border-brand-secondary focus:outline-none focus:ring-2 focus:ring-brand-secondary/20 disabled:cursor-not-allowed disabled:bg-brand-neutral"
       />
     </div>
   );

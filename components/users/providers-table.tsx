@@ -9,7 +9,7 @@ function ProviderRow({ provider }: { provider: Provider }) {
   const zonesText = provider.coverageZones.map((z) => z.name).join(", ");
 
   return (
-    <tr className="transition-colors hover:bg-[#f8f9fa]">
+    <tr className="transition-colors hover:bg-brand-row-hover">
       <td className="px-6 py-4">
         <div className="flex min-w-0 items-center gap-3">
           <InitialsAvatar fullName={`${provider.name} ${provider.surname}`} photoUrl={provider.profilePhotoUrl} />
@@ -47,7 +47,7 @@ export function ProvidersTable({ providers }: { providers: readonly Provider[] }
             <th scope="col" className="px-6 py-4">{columns.verificationStatus}</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-[#e8ebee]">
+        <tbody className="divide-y divide-brand-divider">
           {providers.map((provider) => (
             <ProviderRow key={provider.id} provider={provider} />
           ))}

@@ -36,7 +36,7 @@ describe("ClaimsTable", () => {
 
     const row = screen.getByText("Ana Martínez").closest("tr")!;
     expect(within(row).getByText("ana@example.com")).toBeInTheDocument();
-    expect(within(row).getByText("Consumidor")).toBeInTheDocument();
+    expect(within(row).getByText("Cliente")).toBeInTheDocument();
   });
 
   it("renders table headers and rows with claim details", () => {
@@ -48,22 +48,20 @@ describe("ClaimsTable", () => {
 
     expect(screen.getByText("Fecha")).toBeInTheDocument();
     expect(screen.getByText("Reclamante")).toBeInTheDocument();
-    expect(screen.getByText("Contraparte")).toBeInTheDocument();
     expect(screen.getByText("Rubro")).toBeInTheDocument();
     expect(screen.getByText("Estado")).toBeInTheDocument();
-    expect(screen.getByText("Urgencia")).toBeInTheDocument();
+    expect(screen.queryByText("Contraparte")).not.toBeInTheDocument();
+    expect(screen.queryByText("Urgencia")).not.toBeInTheDocument();
 
     const row0 = screen.getByText("ana@example.com").closest("tr")!;
     expect(within(row0).getByText("24/09/2026")).toBeInTheDocument();
-    expect(within(row0).getByText("Consumidor")).toBeInTheDocument();
-    expect(within(row0).getAllByText("No informado")).toHaveLength(2);
+    expect(within(row0).getByText("Cliente")).toBeInTheDocument();
     expect(within(row0).getByText("Plomería")).toBeInTheDocument();
     expect(within(row0).getByText("En revisión")).toBeInTheDocument();
 
     const row1 = screen.getByText("martin@example.com").closest("tr")!;
     expect(within(row1).getByText("22/09/2026")).toBeInTheDocument();
     expect(within(row1).getByText("Prestador")).toBeInTheDocument();
-    expect(within(row1).getAllByText("No informado")).toHaveLength(2);
     expect(within(row1).getByText("Electricidad")).toBeInTheDocument();
     expect(within(row1).getByText("Abierto")).toBeInTheDocument();
   });

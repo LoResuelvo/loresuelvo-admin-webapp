@@ -26,7 +26,7 @@ const mockOperations: OperationSummary[] = [
       name: "Plomería",
     },
     status: "in_progress",
-    bottleneck: "stalled",
+    alerts: ["stalled"],
     nextActionBy: "provider",
     createdAt: "2026-09-18T10:00:00Z",
     updatedAt: "2026-09-20T14:30:00Z",
@@ -52,7 +52,7 @@ const mockOperations: OperationSummary[] = [
       name: "Electricidad",
     },
     status: "quoted",
-    bottleneck: "request_pending_over_24h",
+    alerts: ["request_pending_over_24h"],
     nextActionBy: "consumer",
     createdAt: "2026-09-21T09:00:00Z",
     updatedAt: "2026-09-22T11:00:00Z",
@@ -67,8 +67,8 @@ describe("OperationsTable", () => {
     expect(screen.getByRole("columnheader", { name: "Prestador" })).toBeInTheDocument();
     expect(screen.getByRole("columnheader", { name: "Rubro" })).toBeInTheDocument();
     expect(screen.getByRole("columnheader", { name: "Estado" })).toBeInTheDocument();
-    expect(screen.getByRole("columnheader", { name: "Alerta operativa" })).toBeInTheDocument();
-    expect(screen.getByRole("columnheader", { name: "Responsable" })).toBeInTheDocument();
+    expect(screen.getByRole("columnheader", { name: "Qué falta" })).toBeInTheDocument();
+    expect(screen.queryByRole("columnheader", { name: "Responsable" })).not.toBeInTheDocument();
   });
 
   it("renders operation data for each row", () => {
@@ -83,8 +83,7 @@ describe("OperationsTable", () => {
     expect(row1.getByText("carlos.lopez@example.com")).toBeInTheDocument();
     expect(row1.getByText("Plomería")).toBeInTheDocument();
     expect(row1.getByText("En progreso")).toBeInTheDocument();
-    expect(row1.getByText("Estancada > 72h")).toBeInTheDocument();
-    expect(row1.getByText("Prestador")).toBeInTheDocument();
+    expect(row1.getByText("Sin avances del prestador")).toBeInTheDocument();
 
     const row2 = within(rows[2]);
     expect(row2.getByText("María Gómez")).toBeInTheDocument();
@@ -93,11 +92,10 @@ describe("OperationsTable", () => {
     expect(row2.getByText("roberto.diaz@example.com")).toBeInTheDocument();
     expect(row2.getByText("Electricidad")).toBeInTheDocument();
     expect(row2.getByText("Cotizado")).toBeInTheDocument();
-    expect(row2.getByText("Solicitud pendiente > 24h")).toBeInTheDocument();
-    expect(row2.getByText("Cliente")).toBeInTheDocument();
+    expect(row2.getByText("El prestador no responde la solicitud")).toBeInTheDocument();
   });
 
-  it("renders every API operational alert with its warning label", () => {
+  it("shows only the most serious alert instead of stacking them", () => {
     render(
       <OperationsTable
         operations={[{
@@ -107,8 +105,8 @@ describe("OperationsTable", () => {
       />,
     );
 
-    expect(screen.getByText("Servicio demorado")).toBeVisible();
-    expect(screen.getByText("Estancada > 72h")).toBeVisible();
+    expect(screen.getByText("Pasó la fecha del servicio")).toBeVisible();
+    expect(screen.queryByText(/Sin avances/)).not.toBeInTheDocument();
   });
 
   it("calls onSelectOperation when row is clicked", async () => {
@@ -131,34 +129,40 @@ describe("OperationsTable", () => {
     expect(handleSelect).toHaveBeenCalledWith(mockOperations[0]);
   });
 
-  it("marks rows with operational alerts by severity and shows a dash for a missing owner", () => {
+  it("marks rows by severity and explains the problem in one sentence", () => {
     render(
       <OperationsTable
         operations={[
-          { ...mockOperations[0], id: "op-alert", alerts: ["stalled"], nextActionBy: null },
-          { ...mockOperations[0], id: "op-pending", alerts: ["request_pending_over_24h"] },
-          { ...mockOperations[0], id: "op-ok", alerts: [] },
+          { ...mockOperations[0], id: "op-alert", alerts: ["stalled", "request_pending_over_24h"], nextActionBy: "provider" },
+          { ...mockOperations[0], id: "op-pending", alerts: ["booking_deadline_passed"], nextActionBy: "consumer" },
+          { ...mockOperations[0], id: "op-ok", alerts: [], nextActionBy: "provider" },
         ]}
       />,
     );
 
     const rows = screen.getAllByRole("row").slice(1);
-    expect(rows[0]).toHaveAttribute("data-alert", "danger");
-    expect(rows[1]).toHaveAttribute("data-alert", "pending");
+    expect(rows[0]).toHaveAttribute("data-alert", "blocking");
+    expect(within(rows[0]).getByTestId("operation-next-step")).toHaveTextContent(/^El prestador no responde la solicitud$/);
+    expect(rows[1]).toHaveAttribute("data-alert", "late");
+    expect(within(rows[1]).getByTestId("operation-next-step")).toHaveTextContent("Venció la seña sin pagarLe toca al cliente");
     expect(rows[2]).not.toHaveAttribute("data-alert");
-    const owner = within(rows[0]).getByTestId("responsible-badge");
-    expect(owner).toHaveTextContent("—");
-    expect(owner).toHaveTextContent("Información no disponible");
+    expect(within(rows[2]).getByTestId("operation-next-step")).toHaveTextContent("Le toca al prestador");
   });
 
-  it("explains that the owner is undefined once the deposit deadline passed", () => {
+  it("does not invent an owner once the deposit deadline passed", () => {
     render(
       <OperationsTable
         operations={[{ ...mockOperations[0], alerts: ["booking_deadline_passed"], nextActionBy: null }]}
       />,
     );
 
-    expect(screen.getByTestId("responsible-badge")).toHaveTextContent("Sin definir, venció la seña");
+    expect(screen.getByTestId("operation-next-step")).toHaveTextContent(/^Venció la seña sin pagar$/);
+  });
+
+  it("marks the owner as unavailable when the API does not send it", () => {
+    render(<OperationsTable operations={[{ ...mockOperations[0], alerts: [], nextActionBy: null }]} />);
+
+    expect(screen.getByTestId("operation-next-step")).toHaveTextContent("Información no disponible");
   });
 });
 

@@ -1,6 +1,5 @@
 export type ClaimantType = "consumer" | "provider";
 export type ClaimStatus = "open" | "in_review" | "resolved" | "dismissed";
-export type ClaimUrgency = "high" | "medium" | "low";
 export type ResolutionType =
   | "favor_consumer"
   | "favor_provider"
@@ -29,7 +28,6 @@ export interface Claim {
   respondentEmail?: string;
   categoryName?: string;
   status: ClaimStatus;
-  urgency?: ClaimUrgency;
 }
 
 export interface ClaimFilters {

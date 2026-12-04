@@ -58,3 +58,21 @@ export function formatLongDateTime(value: string | Date, options: DateFormatOpti
   });
   return `${weekday.toLowerCase()} ${day} de ${month.toLowerCase()} de ${year}, ${formatTime(date, options)}`;
 }
+
+const RELATIVE_UNITS: ReadonlyArray<[Intl.RelativeTimeFormatUnit, number]> = [
+  ["day", 86_400_000],
+  ["hour", 3_600_000],
+  ["minute", 60_000],
+];
+
+/** "hace 3 horas", "ayer", "hace 5 días"; falls back to "recién" under a minute. */
+export function formatRelativeTime(value: string | Date, now: Date = new Date()): string {
+  const date = toDate(value);
+  if (!date) return String(value);
+  const elapsed = now.getTime() - date.getTime();
+  const formatter = new Intl.RelativeTimeFormat("es-AR", { numeric: "auto" });
+  for (const [unit, size] of RELATIVE_UNITS) {
+    if (Math.abs(elapsed) >= size) return formatter.format(-Math.trunc(elapsed / size), unit);
+  }
+  return "recién";
+}

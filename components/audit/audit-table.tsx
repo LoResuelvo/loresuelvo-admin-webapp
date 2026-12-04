@@ -1,6 +1,7 @@
 import type { AuditLogEntry } from "@/domain/audit/audit-log";
 import { translations } from "@/infrastructure/i18n/translations";
 import { formatAuditDateTime, formatAuditResource } from "./audit-formatters";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export type AuditTableItem = AuditLogEntry;
 
@@ -20,11 +21,7 @@ function AuditTableEmpty({
 }) {
   const copy = translations.audit;
   return (
-    <div className={`rounded-lg border border-brand-primary/10 bg-white p-12 text-center ${className}`.trim()}>
-      <p className="text-sm font-medium text-brand-muted">
-        {emptyMessage ?? copy.table.empty}
-      </p>
-    </div>
+    <EmptyState title={emptyMessage ?? copy.table.empty} className={className} />
   );
 }
 
@@ -53,7 +50,7 @@ function AuditTableRow({
       onClick={onSelectEntry ? () => onSelectEntry(entry) : undefined}
       onKeyDown={handleKeyDown}
       tabIndex={onSelectEntry ? 0 : undefined}
-      className={`transition-colors hover:bg-[#F9F8F6] ${onSelectEntry ? "cursor-pointer focus:bg-[#F9F8F6] focus:outline-hidden" : ""}`}
+      className={`transition-colors hover:bg-brand-row-hover ${onSelectEntry ? "cursor-pointer focus:bg-brand-row-hover focus:outline-hidden" : ""}`}
     >
       <td className="whitespace-nowrap px-4 py-3.5 text-brand-muted">
         {formatAuditDateTime(entry.occurredOn)}
@@ -69,10 +66,8 @@ function AuditTableRow({
       <td className="whitespace-nowrap px-4 py-3.5 text-brand-primary">
         {formatAuditResource(entry.resourceType, entry.resourceId, copy.notAvailable)}
       </td>
-      <td className="whitespace-nowrap px-4 py-3.5">
-        <span className="inline-flex items-center rounded-md border border-brand-primary/15 bg-brand-neutral px-2 py-0.5 text-xs font-medium text-brand-primary">
-          {actionLabel}
-        </span>
+      <td className="whitespace-nowrap px-4 py-3.5 text-brand-primary">
+        <span className="font-medium">{actionLabel}</span>
       </td>
       <td className="whitespace-nowrap px-4 py-3.5 text-brand-primary">
         {resultLabel}

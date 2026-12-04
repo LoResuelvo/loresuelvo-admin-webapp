@@ -15,7 +15,7 @@ export function OperationsSkeleton({ rowCount = 5, className = "" }: OperationsS
       data-testid="operations-skeleton"
       className={`overflow-hidden rounded-md border border-brand-border bg-white ${className}`.trim()}
     >
-      <div className="border-b border-brand-primary/10 bg-[#f8f9fa] px-6 py-4">
+      <div className="border-b border-brand-primary/10 bg-brand-row-hover px-6 py-4">
         <div className="flex gap-8">
           <div className="h-4 w-28 animate-pulse rounded bg-brand-primary/10" />
           <div className="h-4 w-28 animate-pulse rounded bg-brand-primary/10" />

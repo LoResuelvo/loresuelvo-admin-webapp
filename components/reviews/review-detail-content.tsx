@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReviewModerationDetail } from "@/domain/reviews/review-moderation";
 import { translations } from "@/infrastructure/i18n/translations";
 import { ROUTES } from "@/lib/routes";
-import { statusBadgeBaseClass, statusToneBadgeClass } from "@/components/ui/status-tone";
+import { StatusText } from "@/components/ui/status-text";
 
 interface ReviewDetailContentProps {
   review: ReviewModerationDetail;
@@ -54,7 +54,7 @@ const profileLinkClassName = "font-semibold text-brand-primary underline-offset-
 function ReviewSummary({ review }: { review: ReviewModerationDetail }) {
   const copy = translations.moderation.modal;
   const item = review.review;
-  const visibilityTone = item.visibility === "hidden" ? "danger" : "success";
+  const visibilityTone = item.visibility === "hidden" ? "danger" : "info";
 
   return (
     <section aria-label={copy.reviewSummary} className="space-y-4">
@@ -79,10 +79,10 @@ function ReviewSummary({ review }: { review: ReviewModerationDetail }) {
         </dl>
         <div className="flex items-center gap-3">
           <RatingStars rating={item.rating} />
-          <span className={`${statusBadgeBaseClass} ${statusToneBadgeClass[visibilityTone]}`}>
+          <StatusText tone={visibilityTone}>
             <span className="sr-only">{copy.visibility}: </span>
             {translations.moderation.status[item.visibility]}
-          </span>
+          </StatusText>
         </div>
       </div>
 

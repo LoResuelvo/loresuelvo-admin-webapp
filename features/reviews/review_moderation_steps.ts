@@ -42,7 +42,7 @@ Then(
     const text0 = await row0.innerText();
     assert.ok(text0.includes("25/09/2026"));
     assert.ok(!text0.includes("work_order-101"));
-    await row0.getByRole("link", { name: "Consumidor #10", exact: true }).waitFor();
+    await row0.getByRole("link", { name: "Cliente #10", exact: true }).waitFor();
     await row0.getByRole("link", { name: "Prestador #20", exact: true }).waitFor();
     const headers = await table.getByRole("columnheader").allInnerTexts();
     const pendingReportsColumn = headers.findIndex((header) => /reportes pendientes/i.test(header));
@@ -58,7 +58,7 @@ Then(
     const text1 = await row1.innerText();
     assert.ok(text1.includes("24/09/2026"));
     assert.ok(!text1.includes("work_order-102"));
-    await row1.getByRole("link", { name: "Consumidor #11", exact: true }).waitFor();
+    await row1.getByRole("link", { name: "Cliente #11", exact: true }).waitFor();
     await row1.getByRole("link", { name: "Prestador #21", exact: true }).waitFor();
     assert.match(
       (await row1.locator("td").nth(pendingReportsColumn).innerText()).trim(),
@@ -68,7 +68,7 @@ Then(
     await row0.getByRole("button", { name: "Ver detalle" }).click();
     const dialog = this.page.getByRole("dialog");
     await dialog.waitFor({ state: "visible" });
-    await dialog.getByText("ID de consumidor: 10", { exact: true }).waitFor();
+    await dialog.getByText("ID de cliente: 10", { exact: true }).waitFor();
     await dialog.getByText("ID de prestador: 20", { exact: true }).waitFor();
     await dialog.getByText("work_order-101", { exact: true }).waitFor();
     await dialog.getByText(sampleReportedReviewDetail.description, { exact: true }).waitFor();
@@ -116,12 +116,12 @@ Then(
     const rowText = await rows.first().innerText();
     assert.ok(rowText.includes("Ocultada"));
     assert.ok(!rowText.includes("work_order-203"));
-    await rows.first().getByRole("link", { name: "Consumidor #13", exact: true }).waitFor();
+    await rows.first().getByRole("link", { name: "Cliente #13", exact: true }).waitFor();
     await rows.first().getByRole("link", { name: "Prestador #23", exact: true }).waitFor();
     await rows.first().getByRole("button", { name: "Ver detalle" }).click();
     const dialog = this.page.getByRole("dialog");
     await dialog.waitFor({ state: "visible" });
-    await dialog.getByText("ID de consumidor: 13", { exact: true }).waitFor();
+    await dialog.getByText("ID de cliente: 13", { exact: true }).waitFor();
     await dialog.getByText("ID de prestador: 23", { exact: true }).waitFor();
     await dialog.getByText("work_order-203", { exact: true }).waitFor();
   },

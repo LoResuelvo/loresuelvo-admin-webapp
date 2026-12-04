@@ -22,7 +22,7 @@ function ContextSection({ entry }: { entry: AuditLogEntry }) {
   const copy = translations.audit;
 
   return (
-    <div className="space-y-3 rounded-lg border border-brand-primary/10 bg-[#F8F7F5]/50 p-4">
+    <div className="space-y-3 rounded-lg border border-brand-primary/10 bg-brand-panel/50 p-4">
       <h3 className="text-xs font-semibold text-brand-muted">
         {copy.detail.context}
       </h3>
@@ -51,7 +51,7 @@ function TraceabilitySection({ entry }: { entry: AuditLogEntry }) {
   const copy = translations.audit;
 
   return (
-    <div className="space-y-3 rounded-lg border border-brand-primary/10 bg-[#F8F7F5]/50 p-4">
+    <div className="space-y-3 rounded-lg border border-brand-primary/10 bg-brand-panel/50 p-4">
       <h3 className="text-xs font-semibold text-brand-muted">
         {copy.detail.traceability}
       </h3>

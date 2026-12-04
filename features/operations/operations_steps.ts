@@ -38,16 +38,15 @@ Then(
     assert.ok(row0Text.includes("Carlos") && row0Text.includes("López"));
     assert.ok(row0Text.includes("Plomería"));
     assert.ok(row0Text.includes("Solicitud pendiente"));
-    assert.ok(row0Text.includes("Estancada") || row0Text.includes("Sin avance"));
-    assert.ok(row0Text.includes("Prestador"));
+    assert.ok(row0Text.includes("El prestador no responde la solicitud"));
 
     const row1Text = await rows.nth(1).innerText();
     assert.ok(row1Text.includes("María") && row1Text.includes("Gómez"));
     assert.ok(row1Text.includes("Roberto") && row1Text.includes("Díaz"));
     assert.ok(row1Text.includes("Electricidad"));
     assert.ok(row1Text.includes("Propuesta pendiente"));
-    assert.ok(row1Text.includes("Plazo de seña vencido"));
-    assert.ok(row1Text.includes("Cliente"));
+    assert.ok(row1Text.includes("Venció la seña sin pagar"));
+    assert.ok(row1Text.includes("Le toca al cliente"));
   },
 );
 
@@ -157,7 +156,7 @@ Then(
 
     const row0Text = await rows.nth(0).innerText();
     assert.ok(row0Text.includes("Juan") && row0Text.includes("Pérez"));
-    assert.ok(row0Text.includes("Solicitud pendiente > 24h"));
+    assert.ok(row0Text.includes("El prestador no responde la solicitud"));
   },
 );
 

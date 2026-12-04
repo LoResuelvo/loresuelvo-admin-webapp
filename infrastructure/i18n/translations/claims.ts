@@ -11,10 +11,8 @@ export const claimsTranslations = {
     ariaLabel: "Listado de reclamos e incidentes operativos",
     date: "Fecha",
     claimant: "Reclamante",
-    respondent: "Contraparte",
     category: "Rubro",
     status: "Estado",
-    urgency: "Urgencia",
     empty: "No hay reclamos registrados en el sistema",
     emptyFiltered: "No se encontraron reclamos con los filtros aplicados",
   },
@@ -24,13 +22,8 @@ export const claimsTranslations = {
     resolved: "Resuelto",
     dismissed: "Desestimado",
   },
-  urgency: {
-    high: "Alta",
-    medium: "Media",
-    low: "Baja",
-  },
   claimantType: {
-    consumer: "Consumidor",
+    consumer: "Cliente",
     provider: "Prestador",
   },
   filters: {
@@ -53,7 +46,6 @@ export const claimsTranslations = {
     participantId: "ID",
     category: "Rubro",
     createdAt: "Fecha de registro",
-    urgency: "Nivel de urgencia",
     status: "Estado actual",
     evidenceTitle: "Evidencias fotográficas",
     evidenceEmpty: "No se adjuntaron fotografías de evidencia.",

@@ -1,26 +1,16 @@
-import type { AdminProfile } from "@/domain/auth/admin-profile";
 import { translations } from "@/infrastructure/i18n/translations";
 import { ROUTES } from "@/lib/routes";
 import { AdminNavigation } from "./admin-navigation";
 import { BrandMark } from "./brand-mark";
 
 export interface SidebarProps {
-  profile: AdminProfile;
   className?: string;
 }
 
-function SidebarHeader({ profile }: { profile: AdminProfile }) {
+function SidebarHeader() {
   return (
     <header role="banner" className="p-5 border-b border-brand-primary/10">
       <BrandMark />
-      <div className="mt-4 pt-4 border-t border-brand-primary/10 min-w-0">
-        <p className="break-words font-semibold text-sm text-brand-primary">
-          {profile.firstName} {profile.lastName}
-        </p>
-        <p className="mt-0.5 break-all text-xs text-brand-muted">
-          {profile.email}
-        </p>
-      </div>
     </header>
   );
 }
@@ -48,15 +38,15 @@ function SidebarFooter() {
   );
 }
 
-export function Sidebar({ profile, className = "" }: SidebarProps) {
+export function Sidebar({ className = "" }: SidebarProps) {
   const copy = translations.navigation;
 
   return (
     <aside
       aria-label={copy.mainNav}
-      className={`sticky top-0 h-svh w-56 shrink-0 overflow-y-auto bg-[#f6f8f7] border-r border-brand-primary/10 flex flex-col ${className}`.trim()}
+      className={`sticky top-0 h-svh w-56 shrink-0 overflow-y-auto bg-brand-sidebar border-r border-brand-primary/10 flex flex-col ${className}`.trim()}
     >
-      <SidebarHeader profile={profile} />
+      <SidebarHeader />
       <AdminNavigation />
       <SidebarFooter />
     </aside>

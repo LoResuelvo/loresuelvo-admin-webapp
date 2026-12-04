@@ -230,9 +230,9 @@ export function OperationDetailClient({ id }: OperationDetailClientProps) {
       <DetailAlert
         message={error}
         description={translations.operations.detail.errorDescription}
-        borderColor="border-red-200"
-        bgColor="bg-red-50"
-        textColor="text-red-700"
+        borderColor="border-brand-danger-line"
+        bgColor="bg-brand-danger-soft"
+        textColor="text-brand-danger-strong"
         onRetry={retry}
       />
     );

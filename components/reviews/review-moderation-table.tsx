@@ -6,7 +6,9 @@ import type {
 import { translations } from "@/infrastructure/i18n/translations";
 import { ROUTES } from "@/lib/routes";
 import { EmptyValue } from "@/components/ui/empty-value";
-import { statusBadgeBaseClass, statusToneBadgeClass, type StatusTone } from "@/components/ui/status-tone";
+import type { StatusTone } from "@/components/ui/status-tone";
+import { StatusText } from "@/components/ui/status-text";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export type { ReviewModerationItem, ReviewStatus };
 
@@ -22,7 +24,7 @@ export interface ReviewModerationTableProps {
 
 const statusTones: Record<ReviewStatus, StatusTone> = {
   hidden: "danger",
-  visible: "success",
+  visible: "info",
 };
 
 function formatDate(isoOrDate: string): string {
@@ -52,9 +54,7 @@ function ReviewStatusBadge({ status }: { status: ReviewStatus }) {
   const tone = statusTones[status] ?? "neutral";
 
   return (
-    <span className={`${statusBadgeBaseClass} ${statusToneBadgeClass[tone]}`}>
-      {label}
-    </span>
+    <StatusText tone={tone}>{label}</StatusText>
   );
 }
 
@@ -104,6 +104,10 @@ interface ReviewActionButtonsProps {
   onRestore?: (review: ReviewModerationItem) => void;
 }
 
+/** Same shape for every row action; color only signals intent. */
+const actionButtonClass =
+  "inline-flex items-center rounded-md border bg-white px-2.5 py-1 text-xs font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
+
 function ReviewActionButtons({ review, onView, onHide, onRestore }: ReviewActionButtonsProps) {
   const actions = translations.moderation.actions;
   const moderationAction = review.visibility === "hidden" ? (
@@ -114,7 +118,7 @@ function ReviewActionButtons({ review, onView, onHide, onRestore }: ReviewAction
         event.stopPropagation();
         onRestore?.(review);
       }}
-      className="inline-flex items-center rounded-md px-2 py-1 text-xs font-medium text-brand-secondary transition-colors hover:bg-brand-secondary/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
+      className={`${actionButtonClass} border-brand-secondary/30 text-brand-secondary hover:bg-brand-nav-active focus-visible:outline-brand-secondary`}
     >
       {actions.restore}
     </button>
@@ -126,7 +130,7 @@ function ReviewActionButtons({ review, onView, onHide, onRestore }: ReviewAction
         event.stopPropagation();
         onHide?.(review);
       }}
-      className="inline-flex items-center rounded-md px-2 py-1 text-xs font-medium text-red-700 transition-colors hover:bg-red-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
+      className={`${actionButtonClass} border-brand-danger-line text-brand-danger-strong hover:bg-brand-danger-soft focus-visible:outline-brand-danger`}
     >
       {actions.hide}
     </button>
@@ -141,7 +145,7 @@ function ReviewActionButtons({ review, onView, onHide, onRestore }: ReviewAction
           event.stopPropagation();
           onView?.(review);
         }}
-        className="rounded-lg border border-brand-primary/20 px-2.5 py-1 text-xs font-semibold text-brand-primary hover:bg-brand-neutral focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
+        className={`${actionButtonClass} border-brand-primary/20 text-brand-primary hover:bg-brand-neutral focus-visible:outline-brand-secondary`}
       >
         {actions.viewDetails}
       </button>
@@ -181,7 +185,7 @@ function ReviewModerationTableRow({
         }
       }}
       tabIndex={onSelectReview ? 0 : undefined}
-      className={`transition-colors hover:bg-[#f8f9fa] ${
+      className={`transition-colors hover:bg-brand-row-hover ${
         onSelectReview ? "cursor-pointer focus:bg-brand-neutral/50 focus:outline-none focus:ring-1 focus:ring-brand-secondary" : ""
       }`.trim()}
     >
@@ -208,12 +212,9 @@ function ReviewModerationTableRow({
       <td className="px-3 py-3 text-sm">
         <div className="space-y-1">
           {review.pendingReportCount > 0 ? (
-            <span
-              aria-label={`${review.pendingReportCount} ${reportCountLabel}`}
-              className="inline-flex items-center rounded-full border border-brand-tertiary/60 bg-brand-tertiary-soft px-2 py-0.5 text-xs font-semibold text-brand-tertiary-fg"
-            >
+            <StatusText tone="pending">
               {review.pendingReportCount} {reportCountLabel}
-            </span>
+            </StatusText>
           ) : (
             <span className="text-sm"><EmptyValue label={copy.noReason} /></span>
           )}
@@ -247,9 +248,7 @@ export function ReviewModerationTable({
 
   if (reviews.length === 0) {
     return (
-      <div className={`rounded-lg border border-brand-primary/10 bg-white p-12 text-center ${className}`.trim()}>
-        <p className="text-sm font-medium text-brand-muted">{emptyMessage || copy.empty}</p>
-      </div>
+      <EmptyState title={emptyMessage || copy.empty} className={className} />
     );
   }
 
@@ -258,7 +257,7 @@ export function ReviewModerationTable({
       <div className="overflow-x-auto">
         <table aria-label={copy.ariaLabel} className="w-full min-w-[680px] table-fixed border-collapse text-left">
           <ReviewModerationTableHeader />
-          <tbody className="divide-y divide-[#e8ebee]">
+          <tbody className="divide-y divide-brand-divider">
             {reviews.map((review) => (
               <ReviewModerationTableRow
                 key={review.id}

@@ -98,7 +98,7 @@ export function FunnelStepsTable({ steps }: FunnelStepsTableProps) {
             <th scope="col" className="px-3 py-2.5 text-right">{t.averageDuration}</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-[#e8ebee] tabular-nums">
+        <tbody className="divide-y divide-brand-divider tabular-nums">
           {steps.map((step) => (
             <tr key={step.stepName} data-testid={`funnel-step-${step.stepName}`}>
               <th scope="row" className="px-3 py-2.5 font-medium">{step.label}</th>

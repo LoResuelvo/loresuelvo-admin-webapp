@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
 import { translations } from "@/infrastructure/i18n/translations";
-import type { ClaimDetails, ClaimantType, ClaimResolution, ClaimStatus, ClaimUrgency } from "@/domain/claims/claim";
+import type { ClaimDetails, ClaimantType, ClaimResolution } from "@/domain/claims/claim";
 import { ClaimEvidenceGallery } from "./claim-evidence-gallery";
 import { OperationLinkCard } from "./operation-link-card";
+import { StatusText } from "@/components/ui/status-text";
+import { claimStatusTones } from "./claim-status-tone";
 
 export type ClaimDetailViewModel = ClaimDetails;
 
@@ -13,19 +15,6 @@ export interface ClaimDetailViewProps {
   successMessage?: string | null;
   className?: string;
 }
-
-const statusStyles: Record<ClaimStatus, string> = {
-  open: "border-brand-primary/15 bg-brand-neutral text-brand-primary",
-  in_review: "border-brand-tertiary/60 bg-brand-tertiary-soft text-brand-tertiary-fg",
-  resolved: "border-brand-secondary/25 bg-brand-secondary/10 text-brand-secondary-hover",
-  dismissed: "border-brand-border bg-white text-brand-muted",
-};
-
-const urgencyStyles: Record<ClaimUrgency, string> = {
-  high: "border-red-200 bg-red-50 text-red-700",
-  medium: "border-brand-tertiary/60 bg-brand-tertiary-soft text-brand-tertiary-fg",
-  low: "border-brand-border bg-white text-brand-muted",
-};
 
 function formatDate(isoOrDate: string): string {
   try {
@@ -49,7 +38,6 @@ function ClaimHeaderActions({
 }) {
   const copy = translations.claims;
   const statusLabel = copy.status[claim.status] ?? claim.status;
-  const urgencyLabel = claim.urgency ? copy.urgency[claim.urgency] : copy.notAvailable;
   const canResolve = (claim.status === "open" || claim.status === "in_review") && Boolean(onOpenResolutionModal);
 
   return (
@@ -64,21 +52,9 @@ function ClaimHeaderActions({
           {copy.detail.resolveButton}
         </button>
       )}
-      <span
-        data-testid="claim-status-badge"
-        className={`inline-flex items-center rounded-md border px-2.5 py-1 text-xs font-semibold ${
-          statusStyles[claim.status] ?? "border-brand-border bg-white text-brand-muted"
-        }`}
-      >
+      <StatusText tone={claimStatusTones[claim.status] ?? "neutral"} data-testid="claim-status-badge">
         {statusLabel}
-      </span>
-      <span
-        className={`inline-flex items-center rounded-md border px-2.5 py-1 text-xs font-semibold ${
-          urgencyStyles[claim.urgency ?? "low"] ?? "border-brand-border bg-white text-brand-muted"
-        }`}
-      >
-        {copy.table.urgency}: {urgencyLabel}
-      </span>
+      </StatusText>
     </div>
   );
 }
@@ -116,7 +92,7 @@ function ClaimHeader({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-brand-primary/10 pb-4">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-brand-primary">
-            {copy.detail.title} — <span className="font-mono text-xl">{claim.id}</span>
+            {copy.detail.title} <span className="tabular-nums">#{claim.id}</span>
           </h1>
           <p className="mt-1 text-sm text-brand-muted">{copy.detail.subtitle}</p>
         </div>
@@ -214,7 +190,7 @@ function ClaimConflictSection({ claim }: { claim: ClaimDetailViewModel }) {
     >
       <div className="space-y-3">
         <div className="flex items-center gap-2">
-          <span className="inline-flex size-2 rounded-full bg-rose-500" />
+          <span className="inline-flex size-2 rounded-full bg-brand-danger" />
           <h2 className="text-base font-semibold text-brand-primary">{(translations.claims.reasons as Record<string, string>)[claim.claimReason] ?? claim.claimReason}</h2>
         </div>
         <div

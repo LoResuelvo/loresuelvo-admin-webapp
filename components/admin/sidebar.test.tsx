@@ -7,26 +7,17 @@ vi.mock("next/navigation", () => ({
 }));
 
 describe("Sidebar", () => {
-  const profile = {
-    id: 1,
-    firstName: "Ana",
-    lastName: "Pérez",
-    email: "ana@example.com",
-    role: "admin" as const,
-  };
-
-  it("renders the banner with brand, area indicator and administrator identity", () => {
-    render(<Sidebar profile={profile} />);
+  it("renders the banner with brand and area indicator, without exposing the operator identity", () => {
+    render(<Sidebar />);
 
     const banner = screen.getByRole("banner");
     expect(within(banner).getByText("LoResuelvo")).toBeVisible();
     expect(within(banner).getByText("Administración")).toBeVisible();
-    expect(within(banner).getByText("Ana Pérez")).toBeVisible();
-    expect(within(banner).getByText("ana@example.com")).toBeVisible();
+    expect(within(banner).queryByText(/@/)).not.toBeInTheDocument();
   });
 
   it("renders the compact navigation links", () => {
-    render(<Sidebar profile={profile} />);
+    render(<Sidebar />);
 
     const usersLink = screen.getByRole("link", { name: "Usuarios" });
     const categoriesLink = screen.getByRole("link", { name: "Rubros" });
@@ -48,7 +39,7 @@ describe("Sidebar", () => {
 
 
   it("renders the logout option pointing to the logout route", () => {
-    render(<Sidebar profile={profile} />);
+    render(<Sidebar />);
 
     const logoutOption = screen.getByRole("link", { name: "Cerrar sesión" });
     expect(logoutOption).toBeVisible();

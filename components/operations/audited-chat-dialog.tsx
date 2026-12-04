@@ -39,7 +39,7 @@ function AuditedChatErrorState({
       className={`rounded-lg border p-4 text-center space-y-3 ${
         isForbidden
           ? "border-brand-tertiary/60 bg-brand-tertiary-soft text-brand-tertiary-fg"
-          : "border-red-200 bg-red-50 text-red-800"
+          : "border-brand-danger-line bg-brand-danger-soft text-brand-danger-deep"
       }`}
     >
       <p className="text-sm font-medium">{error}</p>
@@ -50,7 +50,7 @@ function AuditedChatErrorState({
           className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
             isForbidden
               ? "border border-brand-tertiary bg-white text-brand-tertiary-fg hover:bg-brand-tertiary-soft"
-              : "border border-red-300 bg-white text-red-800 hover:bg-red-50"
+              : "border border-brand-danger-line bg-white text-brand-danger-deep hover:bg-brand-danger-soft"
           }`}
         >
           {translations.operations.chat.close}
@@ -59,7 +59,7 @@ function AuditedChatErrorState({
           <button
             type="button"
             onClick={onRetry}
-            className="rounded-lg bg-red-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-800"
+            className="rounded-lg bg-brand-danger-strong px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-danger-deep"
           >
             {translations.operations.chat.retry}
           </button>

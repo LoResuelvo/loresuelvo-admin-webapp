@@ -62,9 +62,7 @@ function ConsumerAddressBadge({
         <>
           {currentAddress && <span className="text-sm font-semibold text-brand-primary">{currentAddress}</span>}
           {coverageZone && (
-            <span className="inline-flex items-center rounded-md bg-brand-secondary/10 px-2.5 py-0.5 text-xs font-medium text-brand-secondary-hover">
-              {coverageZone.name}
-            </span>
+            <span className="text-sm text-brand-muted">{coverageZone.name}</span>
           )}
         </>
       ) : (

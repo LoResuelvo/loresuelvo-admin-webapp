@@ -49,12 +49,12 @@ describe("ReviewModerationTable", () => {
     expect(within(reportedRow).queryByText("work_order-101")).not.toBeInTheDocument();
 
     const hiddenRow = screen.getByRole("button", { name: "Restablecer visibilidad" }).closest("tr")!;
-    expect(within(hiddenRow).getByRole("link", { name: "Consumidor #11" })).toHaveAttribute("href", ROUTES.consumerDetail(11));
+    expect(within(hiddenRow).getByRole("link", { name: "Cliente #11" })).toHaveAttribute("href", ROUTES.consumerDetail(11));
     expect(within(hiddenRow).getByRole("link", { name: "Prestador #21" })).toHaveAttribute("href", ROUTES.providerDetail(21));
     expect(within(hiddenRow).getByText("Ocultada")).toBeInTheDocument();
     expect(within(hiddenRow).getByText("Sin reportes pendientes")).toBeInTheDocument();
 
-    const visibleRow = screen.getByRole("link", { name: "Consumidor #12" }).closest("tr")!;
+    const visibleRow = screen.getByRole("link", { name: "Cliente #12" }).closest("tr")!;
     expect(within(visibleRow).getByText("Visible")).toBeInTheDocument();
     expect(within(visibleRow).getByText("Sin reportes pendientes")).toBeInTheDocument();
   });

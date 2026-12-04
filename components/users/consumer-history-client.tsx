@@ -90,7 +90,7 @@ function ConsumerHistoryError({
   return (
     <div
       role="alert"
-      className="rounded-lg border border-red-200 bg-red-50 p-6 text-center text-red-700"
+      className="rounded-lg border border-brand-danger-line bg-brand-danger-soft p-6 text-center text-brand-danger-strong"
     >
       <p className="font-medium">{error}</p>
       {onRetry && (

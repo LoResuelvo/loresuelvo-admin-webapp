@@ -1,5 +1,7 @@
 import Link from "next/link";
 import type { ConsumerHistoryItem } from "@/domain/users/consumer-history";
+import { StatusText } from "@/components/ui/status-text";
+import { hiringStatusTone } from "./hiring-status-tone";
 import { translations } from "@/infrastructure/i18n/translations";
 import { ROUTES } from "@/lib/routes";
 import { ArrowLinkIcon } from "@/components/ui/arrow-link-icon";
@@ -8,18 +10,6 @@ import { InitialsAvatar } from "@/components/ui/initials-avatar";
 export interface ConsumerHistoryTableProps {
   history: ConsumerHistoryItem[];
 }
-
-const STATUS_STYLES: Record<string, string> = {
-  scheduled: "border-brand-primary/15 bg-brand-neutral text-brand-primary",
-  awaiting_payment: "border-brand-tertiary/60 bg-brand-tertiary-soft text-brand-tertiary-fg",
-  paid: "border-brand-secondary/25 bg-brand-secondary/10 text-brand-secondary-hover",
-  accepted: "border-brand-primary/15 bg-brand-neutral text-brand-primary",
-  rejected: "border-red-200 bg-red-50 text-red-700",
-  in_progress: "border-brand-primary/15 bg-brand-neutral text-brand-primary",
-  completed: "border-brand-secondary/25 bg-brand-secondary/10 text-brand-secondary-hover",
-  cancelled: "border-red-200 bg-red-50 text-red-700",
-  pending: "border-brand-tertiary/60 bg-brand-tertiary-soft text-brand-tertiary-fg",
-};
 
 function formatDate(isoOrDate: string): string {
   try {
@@ -36,8 +26,6 @@ function formatDate(isoOrDate: string): string {
 
 function ConsumerHistoryRow({ item }: { item: ConsumerHistoryItem }) {
   const copy = translations.users.consumerDetail.history;
-  const statusClass =
-    STATUS_STYLES[item.status] ?? "border-brand-border bg-white text-brand-muted";
   const statusLabel =
     (copy.statuses as Record<string, string>)[item.status] ?? item.status;
 
@@ -53,11 +41,7 @@ function ConsumerHistoryRow({ item }: { item: ConsumerHistoryItem }) {
         </div>
       </td>
       <td className="px-6 py-4 whitespace-nowrap">
-        <span
-          className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${statusClass}`}
-        >
-          {statusLabel}
-        </span>
+        <StatusText tone={hiringStatusTone(item.status)}>{statusLabel}</StatusText>
       </td>
       <td className="px-6 py-4 whitespace-nowrap text-right">
         <Link

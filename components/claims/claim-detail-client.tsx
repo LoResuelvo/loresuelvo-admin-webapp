@@ -198,9 +198,9 @@ function ClaimDetailStatusView({
     return (
       <DetailAlert
         message={error}
-        borderColor="border-rose-200"
-        bgColor="bg-rose-50"
-        textColor="text-rose-700"
+        borderColor="border-brand-danger-line"
+        bgColor="bg-brand-danger-soft"
+        textColor="text-brand-danger-strong"
         onRetry={onRetry}
       />
     );

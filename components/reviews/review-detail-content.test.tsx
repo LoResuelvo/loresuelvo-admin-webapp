@@ -62,7 +62,7 @@ describe("ReviewDetailContent", () => {
     expect(screen.getByText("Pendiente")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Ana Pérez" })).toHaveAttribute("href", ROUTES.consumerDetail(10));
     expect(screen.getByRole("link", { name: "José García" })).toHaveAttribute("href", ROUTES.providerDetail(20));
-    expect(screen.getByText("ID de consumidor: 10")).toBeInTheDocument();
+    expect(screen.getByText("ID de cliente: 10")).toBeInTheDocument();
     expect(screen.getByText("ID de prestador: 20")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "operation-30" })).toHaveAttribute("href", ROUTES.operationDetail("operation-30"));
 
@@ -92,7 +92,7 @@ describe("ReviewDetailContent", () => {
 
     expect(screen.getByRole("link", { name: "10" })).toHaveAttribute("href", ROUTES.consumerDetail(10));
     expect(screen.getByRole("link", { name: "20" })).toHaveAttribute("href", ROUTES.providerDetail(20));
-    expect(screen.getByText("ID de consumidor: 10")).toBeInTheDocument();
+    expect(screen.getByText("ID de cliente: 10")).toBeInTheDocument();
     expect(screen.getByText("ID de prestador: 20")).toBeInTheDocument();
   });
 });

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { translations } from "@/infrastructure/i18n/translations";
-import { statusBadgeBaseClass, statusToneBadgeClass, type StatusTone } from "@/components/ui/status-tone";
+import type { StatusTone } from "@/components/ui/status-tone";
+import { StatusText } from "@/components/ui/status-text";
 import { formatDate } from "@/lib/date-format";
 
 export interface OperationalConditionsPanelProps {
@@ -33,7 +34,7 @@ function ConditionCardTitle({ children }: { children: string }) {
 }
 
 function ConditionBadge({ tone, children }: { tone: StatusTone; children: ReactNode }) {
-  return <span className={`${statusBadgeBaseClass} ${statusToneBadgeClass[tone]}`}>{children}</span>;
+  return <StatusText tone={tone}>{children}</StatusText>;
 }
 
 function IdentityConditionCard({
@@ -84,7 +85,7 @@ function PaymentConditionCard({
       className={`flex flex-col justify-between rounded-lg border p-5 ${
         isConnected
           ? "border-brand-primary/10 bg-white"
-          : "border-red-200 bg-red-50/50"
+          : "border-brand-danger-line bg-brand-danger-soft/50"
       }`}
     >
       <div>
@@ -97,7 +98,7 @@ function PaymentConditionCard({
 
         <p
           className={`mt-3 text-sm font-semibold ${
-            canReceivePayments !== false ? "text-brand-primary" : "text-red-700"
+            canReceivePayments !== false ? "text-brand-primary" : "text-brand-danger-strong"
           }`}
         >
           {canReceivePayments === null ? copy.capacityUnknown : canReceivePayments ? copy.canReceivePayments : copy.cannotReceivePayments}
@@ -153,11 +154,7 @@ function ZonesConditionCard({
               <span className={`font-medium ${zone.isActive ? "text-brand-primary" : "text-brand-muted"}`}>
                 {zone.name}
               </span>
-              <span
-                className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium ${
-                  statusToneBadgeClass[zone.isActive ? "success" : "neutral"]
-                }`}
-              >
+              <span className={zone.isActive ? "text-brand-secondary-hover" : "text-brand-muted"}>
                 {zone.isActive ? copy.active : copy.inactive}
               </span>
             </li>

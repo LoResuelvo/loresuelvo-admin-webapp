@@ -1,6 +1,6 @@
 import type { Category } from "@/domain/categories/category";
 import { translations } from "@/infrastructure/i18n/translations";
-import { statusBadgeBaseClass, statusToneBadgeClass } from "@/components/ui/status-tone";
+import { StatusText } from "@/components/ui/status-text";
 
 function EditIcon() {
   return (
@@ -70,16 +70,14 @@ function CategoryRow({ category, onEditCategory, onDeactivateCategory }: Categor
   const isActive = category.enabled !== false;
 
   return (
-    <tr className="transition-colors hover:bg-[#f8f9fa]">
+    <tr className="transition-colors hover:bg-brand-row-hover">
       <td className="px-6 py-4 font-medium text-brand-primary">
         {category.name}
       </td>
       <td className="whitespace-nowrap px-6 py-4">
-        <span
-          className={`${statusBadgeBaseClass} ${statusToneBadgeClass[isActive ? "success" : "neutral"]}`}
-        >
+        <StatusText tone={isActive ? "info" : "neutral"}>
           {isActive ? copy.status.active : copy.status.inactive}
-        </span>
+        </StatusText>
       </td>
       <td className="whitespace-nowrap px-6 py-4 text-right">
         <div className="inline-flex items-center justify-end gap-1">
@@ -98,7 +96,7 @@ function CategoryRow({ category, onEditCategory, onDeactivateCategory }: Categor
               onClick={() => onDeactivateCategory?.(category)}
               aria-label={copy.actions.deactivateTooltip(category.name)}
               title={copy.actions.deactivateTooltip(category.name)}
-              className="inline-flex size-10 items-center justify-center rounded-lg text-brand-primary/60 transition-colors hover:bg-red-50 hover:text-red-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
+              className="inline-flex size-10 items-center justify-center rounded-lg text-brand-primary/60 transition-colors hover:bg-brand-danger-soft hover:text-brand-danger focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-danger"
             >
               <DeactivateIcon />
             </button>
@@ -124,7 +122,7 @@ export function CategoriesTable({
     <div className="admin-table-frame">
       <table className="w-full text-left text-sm text-brand-primary">
         <CategoryTableHeader />
-        <tbody className="divide-y divide-[#e8ebee]">
+        <tbody className="divide-y divide-brand-divider">
           {categories.map((category) => (
             <CategoryRow
               key={category.id}

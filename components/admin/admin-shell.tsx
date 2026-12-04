@@ -19,9 +19,9 @@ export function AdminShell({ children }: { children: ReactNode }) {
   if (access.status === "pending") return <AccessLoading />;
   if (access.status === "ready") {
     return (
-      <div className="flex min-h-svh flex-col lg:flex-row bg-[#fafbfc] text-brand-primary">
-        <MobileHeader profile={access.profile} className="lg:hidden" />
-        <Sidebar profile={access.profile} className="hidden lg:flex" />
+      <div className="flex min-h-svh flex-col lg:flex-row bg-brand-canvas text-brand-primary">
+        <MobileHeader className="lg:hidden" />
+        <Sidebar className="hidden lg:flex" />
         <div className="flex-1 flex flex-col min-w-0">
           <main className="flex-1 p-4 sm:p-6 lg:p-8">
             {children}

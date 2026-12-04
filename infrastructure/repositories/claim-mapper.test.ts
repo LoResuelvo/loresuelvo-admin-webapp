@@ -44,7 +44,7 @@ describe("claim mapper", () => {
     });
   });
 
-  it("maps claim details and keeps absent respondent and urgency unavailable", () => {
+  it("maps claim details and keeps an absent respondent unavailable", () => {
     expect(mapClaimDetails(sampleClaimDetailResponse)).toEqual({
       id: "101",
       createdAt: "2026-09-24T10:00:00Z",

@@ -93,7 +93,7 @@ function OperationsForbidden({ message }: { message: string }) {
 
 function OperationsError({ error, onRetry }: { error: string; onRetry: () => void }) {
   return (
-    <div role="alert" className="rounded-md border border-red-200 bg-red-50 p-6 text-center text-red-700">
+    <div role="alert" className="rounded-md border border-brand-danger-line bg-brand-danger-soft p-6 text-center text-brand-danger-strong">
       <p className="font-medium">{error}</p>
       <button
         type="button"

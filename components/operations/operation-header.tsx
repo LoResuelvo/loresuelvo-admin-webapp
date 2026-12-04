@@ -2,7 +2,7 @@ import type { OperationStatus } from "@/domain/operations/operation-summary";
 import { translations } from "@/infrastructure/i18n/translations";
 import { EmptyValue } from "@/components/ui/empty-value";
 import { InitialsAvatar } from "@/components/ui/initials-avatar";
-import { OperationStatusBadge } from "./operation-status-badge";
+import { OperationStageProgress } from "./operation-stage-progress";
 
 export interface OperationPartyHeaderInfo {
   readonly id: number;
@@ -67,9 +67,7 @@ function HeaderTopBar({
     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-brand-primary/10 pb-4">
       <div className="flex items-center gap-3">
         <span className="text-sm font-semibold tabular-nums text-brand-muted">#{id}</span>
-        <span className="inline-flex items-center rounded-md bg-brand-secondary/10 px-2.5 py-1 text-xs font-semibold text-brand-secondary">
-          {categoryName}
-        </span>
+        <span className="text-sm font-medium text-brand-primary">{categoryName}</span>
       </div>
       <div className="flex items-center gap-2">
         {onInspectChat && (
@@ -97,7 +95,7 @@ function HeaderTopBar({
           </button>
         )}
         {status ? (
-          <OperationStatusBadge status={status} />
+          <OperationStageProgress status={status} />
         ) : (
           <EmptyValue label={translations.operations.unavailable} />
         )}

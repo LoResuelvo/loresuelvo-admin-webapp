@@ -1,8 +1,10 @@
-import type { Claim, ClaimantType, ClaimStatus, ClaimUrgency } from "@/domain/claims/claim";
+import type { Claim, ClaimantType, ClaimStatus } from "@/domain/claims/claim";
 import { translations } from "@/infrastructure/i18n/translations";
 import { EmptyValue } from "@/components/ui/empty-value";
+import { StatusText } from "@/components/ui/status-text";
+import { claimStatusTones } from "./claim-status-tone";
 
-export type { ClaimantType, ClaimStatus, ClaimUrgency };
+export type { ClaimantType, ClaimStatus };
 export type ClaimItem = Claim;
 
 export interface ClaimsTableProps {
@@ -11,19 +13,6 @@ export interface ClaimsTableProps {
   className?: string;
   emptyMessage?: string;
 }
-
-const statusStyles: Record<ClaimStatus, string> = {
-  open: "border-brand-primary/15 bg-brand-neutral text-brand-primary",
-  in_review: "border-brand-tertiary/60 bg-brand-tertiary-soft text-brand-tertiary-fg",
-  resolved: "border-brand-secondary/25 bg-brand-secondary/10 text-brand-secondary-hover",
-  dismissed: "border-brand-border bg-white text-brand-muted",
-};
-
-const urgencyStyles: Record<ClaimUrgency, string> = {
-  high: "border-red-200 bg-red-50 text-red-700",
-  medium: "border-brand-tertiary/60 bg-brand-tertiary-soft text-brand-tertiary-fg",
-  low: "border-brand-border bg-white text-brand-muted",
-};
 
 function formatDate(isoOrDate: string): string {
   try {
@@ -41,25 +30,7 @@ function formatDate(isoOrDate: string): string {
 function ClaimStatusBadge({ status }: { status: ClaimStatus }) {
   const copy = translations.claims.status;
   const label = copy[status] ?? status;
-  const style = statusStyles[status] ?? "border-brand-border bg-white text-brand-muted";
-
-  return (
-    <span className={`inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium ${style}`}>
-      {label}
-    </span>
-  );
-}
-
-function ClaimUrgencyBadge({ urgency }: { urgency: ClaimUrgency }) {
-  const copy = translations.claims.urgency;
-  const label = copy[urgency] ?? urgency;
-  const style = urgencyStyles[urgency] ?? "border-brand-border bg-white text-brand-muted";
-
-  return (
-    <span className={`inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium ${style}`}>
-      {label}
-    </span>
-  );
+  return <StatusText tone={claimStatusTones[status] ?? "neutral"}>{label}</StatusText>;
 }
 
 function ClaimsTableHeader() {
@@ -69,10 +40,8 @@ function ClaimsTableHeader() {
       <tr>
         <th scope="col" className="px-6 py-4">{copy.date}</th>
         <th scope="col" className="px-6 py-4">{copy.claimant}</th>
-        <th scope="col" className="px-6 py-4">{copy.respondent}</th>
         <th scope="col" className="px-6 py-4">{copy.category}</th>
         <th scope="col" className="px-6 py-4">{copy.status}</th>
-        <th scope="col" className="px-6 py-4">{copy.urgency}</th>
       </tr>
     </thead>
   );
@@ -99,7 +68,7 @@ function ClaimsTableRow({ claim, onSelectClaim }: ClaimsTableRowProps) {
         onSelectClaim ? "cursor-pointer focus:bg-brand-neutral/50 focus:outline-none focus:ring-1 focus:ring-brand-secondary" : ""
       }`.trim()}
     >
-      <td className="px-6 py-4 whitespace-nowrap text-brand-muted font-mono text-xs">
+      <td className="px-6 py-4 whitespace-nowrap text-sm tabular-nums text-brand-muted">
         {formatDate(claim.createdAt)}
       </td>
       <td className="px-6 py-4 whitespace-nowrap">
@@ -111,17 +80,11 @@ function ClaimsTableRow({ claim, onSelectClaim }: ClaimsTableRowProps) {
           {copy.claimantType[claim.claimantType] ?? claim.claimantType}
         </div>
       </td>
-      <td className="px-6 py-4 whitespace-nowrap">
-        <div className="font-medium text-brand-primary">{claim.respondentName ?? <EmptyValue label={copy.notAvailable} />}</div>
-      </td>
       <td className="px-6 py-4 font-medium text-brand-primary whitespace-nowrap">
         {claim.categoryName ?? <EmptyValue label={copy.notAvailable} />}
       </td>
       <td className="px-6 py-4 whitespace-nowrap">
         <ClaimStatusBadge status={claim.status} />
-      </td>
-      <td className="px-6 py-4 whitespace-nowrap">
-        {claim.urgency ? <ClaimUrgencyBadge urgency={claim.urgency} /> : <EmptyValue label={copy.notAvailable} />}
       </td>
     </tr>
   );
@@ -143,7 +106,7 @@ export function ClaimsTable({
         <tbody className="divide-y divide-brand-primary/5">
           {claims.length === 0 ? (
             <tr>
-              <td colSpan={6} className="px-6 py-8 text-center text-sm text-brand-muted">
+              <td colSpan={4} className="px-6 py-8 text-center text-sm text-brand-muted">
                 {emptyText}
               </td>
             </tr>

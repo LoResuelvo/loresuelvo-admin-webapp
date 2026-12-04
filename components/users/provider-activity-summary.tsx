@@ -1,5 +1,7 @@
 import Link from "next/link";
 import type { ProviderActivitySummary as ProviderActivitySummaryData } from "@/domain/users/provider-diagnostic";
+import { StatusText } from "@/components/ui/status-text";
+import { hiringStatusTone } from "./hiring-status-tone";
 import { translations } from "@/infrastructure/i18n/translations";
 import { ROUTES } from "@/lib/routes";
 import { ArrowLinkIcon } from "@/components/ui/arrow-link-icon";
@@ -7,20 +9,6 @@ import { ArrowLinkIcon } from "@/components/ui/arrow-link-icon";
 export interface ProviderActivitySummaryProps {
   activitySummary?: ProviderActivitySummaryData;
 }
-
-const STATUS_STYLES: Record<string, string> = {
-  pending: "border-brand-tertiary/60 bg-brand-tertiary-soft text-brand-tertiary-fg",
-  accepted: "border-brand-secondary/25 bg-brand-secondary/10 text-brand-secondary-hover",
-  rejected: "border-red-200 bg-red-50 text-red-700",
-  scheduled: "border-brand-primary/15 bg-brand-neutral text-brand-primary",
-  awaiting_payment: "border-brand-tertiary/60 bg-brand-tertiary-soft text-brand-tertiary-fg",
-  paid: "border-brand-secondary/25 bg-brand-secondary/10 text-brand-secondary-hover",
-  in_progress: "border-brand-primary/15 bg-brand-neutral text-brand-primary",
-  completed: "border-brand-secondary/25 bg-brand-secondary/10 text-brand-secondary-hover",
-  cancelled: "border-red-200 bg-red-50 text-red-700",
-  requested: "border-brand-tertiary/60 bg-brand-tertiary-soft text-brand-tertiary-fg",
-  quoted: "border-brand-primary/15 bg-brand-neutral text-brand-primary",
-};
 
 function formatOperationDate(dateString: string): string {
   try {
@@ -69,8 +57,6 @@ function OperationListItem({
   op: ProviderActivitySummaryData["recentOperations"][number];
   copy: typeof translations.users.diagnostic.activity.recentOperations;
 }) {
-  const statusClass =
-    STATUS_STYLES[op.status] ?? "border-brand-border bg-white text-brand-muted";
   const statusLabel =
     (copy.statuses as Record<string, string>)[op.status] ?? op.status;
 
@@ -82,15 +68,9 @@ function OperationListItem({
             {op.consumerName ?? `${(copy.types as Record<string, string>)[op.resourceType ?? ""] ?? op.resourceType} #${op.id}`}
           </span>
           {op.categoryName && (
-            <span className="inline-flex items-center rounded-md bg-brand-neutral px-2 py-0.5 text-xs font-medium text-brand-muted">
-              {op.categoryName}
-            </span>
+            <span className="text-sm text-brand-muted">{op.categoryName}</span>
           )}
-          <span
-            className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium ${statusClass}`}
-          >
-            {statusLabel}
-          </span>
+          <StatusText tone={hiringStatusTone(op.status)}>{statusLabel}</StatusText>
         </div>
         <p className="mt-1 text-xs text-brand-muted">
           {copy.date}: {formatOperationDate(op.createdAt)}

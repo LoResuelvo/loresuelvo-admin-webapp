@@ -85,7 +85,7 @@ function EditCategoryField({
   isRetryable = false,
 }: EditCategoryFieldProps) {
   const borderClasses = error
-    ? "border-red-400 focus:border-red-500 focus:ring-red-400"
+    ? "border-brand-danger focus:border-brand-danger focus:ring-brand-danger"
     : "border-brand-primary/20 focus:border-brand-secondary focus:ring-brand-secondary";
 
   return (
@@ -103,11 +103,11 @@ function EditCategoryField({
         disabled={disabled}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? errorId : undefined}
-        className={`mt-1.5 block w-full rounded-lg border px-3.5 py-2.5 text-sm text-brand-primary placeholder-brand-primary/40 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:cursor-not-allowed disabled:bg-gray-100 ${borderClasses}`}
+        className={`mt-1.5 block w-full rounded-lg border px-3.5 py-2.5 text-sm text-brand-primary placeholder-brand-primary/40 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:cursor-not-allowed disabled:bg-brand-neutral ${borderClasses}`}
       />
       {error && (
         <div role="alert" className="mt-1.5 flex items-center justify-between gap-2">
-          <p id={errorId} className="text-xs font-medium text-red-600">{error}</p>
+          <p id={errorId} className="text-xs font-medium text-brand-danger">{error}</p>
           {isRetryable && (
             <button
               type="submit"

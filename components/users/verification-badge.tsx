@@ -1,6 +1,7 @@
 import type { VerificationStatus } from "@/domain/users/provider";
 import { translations } from "@/infrastructure/i18n/translations";
-import { statusToneBadgeClass, statusToneDotClass, type StatusTone } from "@/components/ui/status-tone";
+import type { StatusTone } from "@/components/ui/status-tone";
+import { StatusText } from "@/components/ui/status-text";
 
 export interface VerificationBadgeProps {
   status: VerificationStatus;
@@ -27,12 +28,8 @@ export function VerificationBadge({ status, className = "" }: VerificationBadgeP
   const label = labels[status as keyof typeof labels] ?? status;
 
   return (
-    <span
-      data-testid="verification-badge"
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium ${statusToneBadgeClass[tone]} ${className}`.trim()}
-    >
-      <span aria-hidden="true" className={`size-1.5 rounded-full ${statusToneDotClass[tone]}`} />
-      <span>{label}</span>
-    </span>
+    <StatusText tone={tone} data-testid="verification-badge" className={className}>
+      {label}
+    </StatusText>
   );
 }

@@ -132,7 +132,7 @@ function PaymentSearchForm({
         {search.submit}
       </button>
       {searchError && (
-        <p id="payments-search-error" role="alert" className="w-full text-sm text-red-700">
+        <p id="payments-search-error" role="alert" className="w-full text-sm text-brand-danger-strong">
           {searchError}
         </p>
       )}

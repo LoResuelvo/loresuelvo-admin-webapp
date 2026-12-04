@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import type { AdminProfile } from "@/domain/auth/admin-profile";
 import { translations } from "@/infrastructure/i18n/translations";
 import { ROUTES } from "@/lib/routes";
 import * as Dialog from "@radix-ui/react-dialog";
@@ -10,7 +9,6 @@ import { BrandMark } from "./brand-mark";
 import { DialogSurface } from "@/components/ui/dialog-surface";
 
 export interface MobileHeaderProps {
-  profile: AdminProfile;
   className?: string;
 }
 
@@ -98,11 +96,10 @@ function DrawerFooter() {
 }
 
 interface MobileDrawerProps {
-  profile: AdminProfile;
   onClose: () => void;
 }
 
-function MobileDrawer({ profile, onClose }: MobileDrawerProps) {
+function MobileDrawer({ onClose }: MobileDrawerProps) {
   const copy = translations.navigation;
 
   return (
@@ -116,15 +113,6 @@ function MobileDrawer({ profile, onClose }: MobileDrawerProps) {
       <div>
         <DrawerHeader onClose={onClose} />
 
-        <div className="p-4 border-b border-brand-primary/10 min-w-0">
-          <p className="break-words font-semibold text-sm text-brand-primary">
-            {profile.firstName} {profile.lastName}
-          </p>
-          <p className="mt-0.5 break-all text-xs text-brand-muted">
-            {profile.email}
-          </p>
-        </div>
-
         <AdminNavigation onNavigate={onClose} />
       </div>
 
@@ -133,14 +121,14 @@ function MobileDrawer({ profile, onClose }: MobileDrawerProps) {
   );
 }
 
-export function MobileHeader({ profile, className = "" }: MobileHeaderProps) {
+export function MobileHeader({ className = "" }: MobileHeaderProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
     <Dialog.Root open={isOpen} onOpenChange={setIsOpen}>
       <div className={`bg-white border-b border-brand-primary/10 ${className}`.trim()}>
         <MobileHeaderBar isOpen={isOpen} />
-        <MobileDrawer profile={profile} onClose={() => setIsOpen(false)} />
+        <MobileDrawer onClose={() => setIsOpen(false)} />
       </div>
     </Dialog.Root>
   );

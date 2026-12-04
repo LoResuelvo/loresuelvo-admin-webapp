@@ -19,7 +19,7 @@ describe("VerificationBadge", () => {
     render(<VerificationBadge status={status} />);
 
     expect(screen.getByTestId("verification-badge")).toBeInTheDocument();
-    expect(screen.getByTestId("verification-badge").querySelector("[aria-hidden='true']")).toHaveClass("size-1.5");
+    expect(screen.getByTestId("verification-badge")).toHaveAttribute("data-tone");
   });
 
   it("renders approved badge correctly", () => {

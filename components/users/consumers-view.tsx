@@ -3,6 +3,7 @@ import type { Consumer } from "@/domain/users/consumer";
 import { translations } from "@/infrastructure/i18n/translations";
 import { ROUTES } from "@/lib/routes";
 import { InitialsAvatar } from "@/components/ui/initials-avatar";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export interface ConsumersViewProps {
   consumers?: Consumer[];
@@ -85,7 +86,7 @@ function ConsumersError({
   return (
     <div
       role="alert"
-      className="rounded-lg border border-red-200 bg-red-50 p-6 text-center text-red-700"
+      className="rounded-lg border border-brand-danger-line bg-brand-danger-soft p-6 text-center text-brand-danger-strong"
     >
       <p className="font-medium">{error}</p>
       {onRetry && (
@@ -102,22 +103,13 @@ function ConsumersError({
 }
 
 function ConsumersEmpty() {
-  return (
-    <div
-      role="status"
-      className="rounded-lg border border-brand-primary/10 bg-white p-12 text-center"
-    >
-      <p className="text-base font-medium text-brand-primary/80">
-        {translations.users.empty}
-      </p>
-    </div>
-  );
+  return <EmptyState title={translations.users.empty} />;
 }
 
 function ConsumerRow({ consumer }: { consumer: Consumer }) {
 
   return (
-    <tr className="transition-colors hover:bg-[#f8f9fa]">
+    <tr className="transition-colors hover:bg-brand-row-hover">
       <td className="px-6 py-4">
         <div className="flex min-w-0 items-center gap-3">
           <InitialsAvatar fullName={`${consumer.name} ${consumer.surname}`} photoUrl={consumer.profilePhotoUrl} />
@@ -149,7 +141,7 @@ function ConsumersTable({ consumers }: { consumers: readonly Consumer[] }) {
             <th scope="col" className="px-6 py-4">{columns.createdOn}</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-[#e8ebee]">
+        <tbody className="divide-y divide-brand-divider">
           {consumers.map((consumer) => (
             <ConsumerRow key={consumer.id} consumer={consumer} />
           ))}

@@ -35,7 +35,7 @@ describe("ModerateReviewModal", () => {
 
     expect(screen.getByRole("dialog")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: copy.modal.title })).toBeInTheDocument();
-    expect(screen.getByText("Consumidor", { exact: true })).toBeInTheDocument();
+    expect(screen.getByText("Cliente", { exact: true })).toBeInTheDocument();
     expect(screen.getByText("Prestador", { exact: true })).toBeInTheDocument();
     expect(screen.getByText("10", { exact: true })).toBeInTheDocument();
     expect(screen.getByText("20", { exact: true })).toBeInTheDocument();

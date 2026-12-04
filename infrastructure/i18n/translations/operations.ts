@@ -14,7 +14,25 @@ export const operationsTranslations = {
   unavailable: "Información no disponible",
   nextPage: "Siguiente página",
   previousPage: "Página anterior",
-  alerts: { request_pending_over_24h: "Solicitud pendiente > 24h", booking_deadline_passed: "Plazo de seña vencido", delayed: "Servicio demorado", stalled: "Estancada > 72h" },
+  progress: (step: number, total: number) => `Paso ${step} de ${total}`,
+  nextStep: {
+    alerts: {
+      delayed: "Pasó la fecha del servicio",
+      stalled: {
+        provider: "Sin avances del prestador",
+        consumer: "Sin avances del cliente",
+        other: "Sin avances hace más de 3 días",
+      },
+      booking_deadline_passed: "Venció la seña sin pagar",
+      request_pending_over_24h: "El prestador no responde la solicitud",
+    },
+    owner: {
+      consumer: "Le toca al cliente",
+      provider: "Le toca al prestador",
+      platform: "Le toca a la plataforma",
+      none: "Sin pendientes",
+    },
+  },
   title: "Operaciones",
   subtitle: "Todas las contrataciones y las que necesitan atención",
   detail: {
@@ -40,9 +58,10 @@ export const operationsTranslations = {
       provider: "Prestador",
       category: "Rubro",
       status: "Estado",
-      bottleneck: "Alerta operativa",
-      responsible: "Responsable",
+      nextStep: "Qué falta",
+      lastActivity: "Último movimiento",
     },
+    openDetail: "Abrir detalle",
   },
   status: {
     request_pending: "Solicitud pendiente", request_accepted: "Solicitud aceptada", proposal_pending: "Propuesta pendiente", proposal_accepted: "Propuesta aceptada", proposal_rejected: "Propuesta rechazada", work_order_scheduled: "Programada", work_order_awaiting_payment: "Pago final pendiente", work_order_paid: "Pagada",
@@ -64,9 +83,6 @@ export const operationsTranslations = {
   responsible: {
     consumer: "Cliente",
     provider: "Prestador",
-    platform: "Plataforma",
-    none: "Sin pendientes",
-    booking_expired: "Sin definir, venció la seña",
   },
   filters: {
     bottleneck: {

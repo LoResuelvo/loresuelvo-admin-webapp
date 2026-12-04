@@ -1,16 +1,10 @@
 import type { PaymentPurpose } from "./types";
 import { translations } from "@/infrastructure/i18n/translations";
-import { statusToneBadgeClass, type StatusTone } from "@/components/ui/status-tone";
 
 export interface PaymentPurposeBadgeProps {
   purpose: PaymentPurpose;
   className?: string;
 }
-
-const purposeTones: Record<PaymentPurpose, StatusTone> = {
-  booking_deposit: "info",
-  service_balance: "neutral",
-};
 
 export function PaymentPurposeBadge({
   purpose,
@@ -21,7 +15,7 @@ export function PaymentPurposeBadge({
   return (
     <span
       data-testid="payment-purpose-badge"
-      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${statusToneBadgeClass[purposeTones[purpose]]} ${className}`.trim()}
+      className={`text-sm text-brand-primary ${className}`.trim()}
     >
       {label}
     </span>

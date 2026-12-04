@@ -50,3 +50,25 @@ export function resolveNextActionOwner(
   if (operation.nextActionBy !== null) return operation.nextActionBy;
   return operation.alerts?.includes("booking_deadline_passed") ? "booking_expired" : null;
 }
+
+const ALERT_SEVERITY: Record<OperationAlert, number> = {
+  delayed: 2,
+  stalled: 2,
+  request_pending_over_24h: 1,
+  booking_deadline_passed: 1,
+};
+
+/** 2 = blocking problem, 1 = needs a nudge, 0 = on track. */
+export function operationUrgency(operation: Pick<OperationSummary, "alerts">): number {
+  return Math.max(0, ...(operation.alerts ?? []).map((alert) => ALERT_SEVERITY[alert] ?? 0));
+}
+
+/** Most urgent first; keeps the API order (newest first) within the same urgency. */
+export function sortByUrgency<T extends Pick<OperationSummary, "alerts">>(operations: readonly T[]): T[] {
+  return [...operations].sort((a, b) => operationUrgency(b) - operationUrgency(a));
+}
+
+/** Last time the hiring moved forward, or when it started if it never did. */
+export function lastActivityOn(operation: Pick<OperationSummary, "createdAt" | "updatedAt">): string {
+  return operation.updatedAt ?? operation.createdAt;
+}

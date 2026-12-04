@@ -10,16 +10,8 @@ vi.mock("next/navigation", () => ({
 }));
 
 describe("MobileHeader", () => {
-  const profile = {
-    id: 1,
-    firstName: "Ana",
-    lastName: "Pérez",
-    email: "ana@example.com",
-    role: "admin" as const,
-  };
-
   it("renders collapsed menu button by default with aria-expanded=false", () => {
-    render(<MobileHeader profile={profile} />);
+    render(<MobileHeader />);
 
     const openButton = screen.getByRole("button", { name: "Abrir menú de navegación" });
     expect(openButton).toBeVisible();
@@ -28,15 +20,13 @@ describe("MobileHeader", () => {
   });
 
   it("opens menu overlay when clicking hamburger toggle button", () => {
-    render(<MobileHeader profile={profile} />);
+    render(<MobileHeader />);
 
     const openButton = screen.getByRole("button", { name: "Abrir menú de navegación" });
     fireEvent.click(openButton);
 
     expect(openButton).toHaveAttribute("aria-expanded", "true");
     expect(screen.getByRole("dialog")).toBeVisible();
-    expect(screen.getByText("Ana Pérez")).toBeVisible();
-    expect(screen.getByText("ana@example.com")).toBeVisible();
     expect(screen.getByRole("link", { name: "Usuarios" })).toBeVisible();
     expect(screen.getByRole("link", { name: "Rubros" })).toBeVisible();
 
@@ -47,7 +37,7 @@ describe("MobileHeader", () => {
 
   it("includes every administration destination and closes with Escape returning focus", async () => {
     const user = userEvent.setup();
-    render(<MobileHeader profile={profile} />);
+    render(<MobileHeader />);
     const trigger = screen.getByRole("button", { name: "Abrir menú de navegación" });
     await user.click(trigger);
     expect(screen.getByRole("button", { name: "Cerrar menú de navegación" })).toHaveFocus();
@@ -67,7 +57,7 @@ describe("MobileHeader", () => {
 
   it("closes the drawer on backdrop and destination activation", async () => {
     const user = userEvent.setup();
-    render(<MobileHeader profile={profile} />);
+    render(<MobileHeader />);
     const trigger = screen.getByRole("button", { name: "Abrir menú de navegación" });
     await user.click(trigger);
     await user.click(screen.getByTestId("modal-backdrop"));
@@ -78,7 +68,7 @@ describe("MobileHeader", () => {
   });
 
   it("closes menu overlay when clicking close button", () => {
-    render(<MobileHeader profile={profile} />);
+    render(<MobileHeader />);
 
     const openButton = screen.getByRole("button", { name: "Abrir menú de navegación" });
     fireEvent.click(openButton);

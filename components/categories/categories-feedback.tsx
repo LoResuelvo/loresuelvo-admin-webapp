@@ -1,4 +1,5 @@
 import { translations } from "@/infrastructure/i18n/translations";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export function CategoriesSuccessAlert({ message }: { message: string }) {
   return (
@@ -30,7 +31,7 @@ export function CategoriesError({ error, onRetry }: { error: string; onRetry?: (
   return (
     <div
       role="alert"
-      className="rounded-lg border border-red-200 bg-red-50 p-6 text-center text-red-700"
+      className="rounded-lg border border-brand-danger-line bg-brand-danger-soft p-6 text-center text-brand-danger-strong"
     >
       <p className="font-medium">{error}</p>
       {onRetry && (
@@ -47,14 +48,5 @@ export function CategoriesError({ error, onRetry }: { error: string; onRetry?: (
 }
 
 export function CategoriesEmpty() {
-  return (
-    <div
-      role="status"
-      className="rounded-lg border border-brand-primary/10 bg-white p-12 text-center"
-    >
-      <p className="text-base font-medium text-brand-primary/80">
-        {translations.categories.empty}
-      </p>
-    </div>
-  );
+  return <EmptyState title={translations.categories.empty} />;
 }

@@ -3,11 +3,11 @@ Feature: Layout de navegación y cierre de sesión
   quiero contar con un layout de navegación y cerrar mi sesión
   para navegar entre módulos de gestión y finalizar mi acceso de forma segura
 
-  Scenario: 01-NAV Mostrar el layout de administración con identidad del administrador
+  Scenario: 01-NAV Mostrar el layout de administración sin exponer los datos del administrador
     Given que estoy autenticado como administrador con nombre "Ana", apellido "Pérez" y correo "ana@example.com"
     When ingreso al área de administración
     Then veo la identidad "LoResuelvo" y el indicador "Administración"
-    And veo mi nombre "Ana", apellido "Pérez" y correo "ana@example.com"
+    And no veo mi nombre "Ana", apellido "Pérez" ni correo "ana@example.com" en el panel
     And accedo directamente a Operaciones
     And veo los enlaces de navegación "Usuarios" y "Rubros"
 

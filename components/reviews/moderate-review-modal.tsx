@@ -50,8 +50,8 @@ function CategorySelect({ id, errorId, value, error, disabled, onChange }: Categ
         disabled={disabled}
         aria-invalid={error ? "true" : undefined}
         aria-describedby={error ? errorId : undefined}
-        className={`w-full rounded-lg border bg-white px-3 py-2 text-sm text-brand-primary transition-colors focus:outline-none focus:ring-2 focus:ring-brand-secondary disabled:bg-gray-100 ${
-          error ? "border-rose-500" : "border-brand-primary/20"
+        className={`w-full rounded-lg border bg-white px-3 py-2 text-sm text-brand-primary transition-colors focus:outline-none focus:ring-2 focus:ring-brand-secondary disabled:bg-brand-neutral ${
+          error ? "border-brand-danger" : "border-brand-primary/20"
         }`}
       >
         <option value="">{copy.modal.categoryPlaceholder}</option>
@@ -59,7 +59,7 @@ function CategorySelect({ id, errorId, value, error, disabled, onChange }: Categ
           <option key={opt.value} value={opt.value}>{copy.infractions[opt.labelKey]}</option>
         ))}
       </select>
-      {error && <p id={errorId} role="alert" className="text-xs font-medium text-rose-600">{error}</p>}
+      {error && <p id={errorId} role="alert" className="text-xs font-medium text-brand-danger">{error}</p>}
     </div>
   );
 }
@@ -170,7 +170,7 @@ function ModerateReviewForm({
       {error && (
         <div
           role="alert"
-          className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700"
+          className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-lg border border-brand-danger-line bg-brand-danger-soft p-3 text-sm text-brand-danger-strong"
         >
           <span>{error}</span>
           {onRetry || review ? (
@@ -178,7 +178,7 @@ function ModerateReviewForm({
               type={onRetry ? "button" : "submit"}
               onClick={onRetry}
               disabled={isSubmitting || isLoadingDetail}
-              className="inline-flex items-center justify-center rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-rose-700 disabled:opacity-50"
+              className="inline-flex items-center justify-center rounded-lg bg-brand-danger px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-brand-danger-strong disabled:opacity-50"
             >
               {translations.moderation.retry}
             </button>
