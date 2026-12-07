@@ -73,7 +73,7 @@ describe("CreateCategoryModal", () => {
     const submitButton = screen.getByRole("button", { name: "Crear rubro" });
     await userEvent.click(submitButton);
 
-    expect(onSubmit).toHaveBeenCalledWith("Plomería");
+    expect(onSubmit).toHaveBeenCalledWith({ name: "Plomería", icon: "", description: "" });
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
@@ -184,5 +184,24 @@ describe("CreateCategoryModal", () => {
 
     expect(input).toHaveValue("Plomería");
     expect(screen.getByRole("alert")).toHaveTextContent("No se pudo crear el rubro. Intentá nuevamente más tarde");
+  });
+
+  it("submits the chosen icon and description and previews them as a consumer card", async () => {
+    const onSubmit = vi.fn();
+    render(<CreateCategoryModal isOpen={true} onClose={vi.fn()} onSubmit={onSubmit} />);
+
+    await userEvent.type(screen.getByLabelText("Nombre del rubro"), "Gas");
+    await userEvent.click(screen.getByRole("radio", { name: "Llama" }));
+    await userEvent.type(screen.getByLabelText("Descripción corta"), "  Calefones y cocinas ");
+
+    const preview = screen.getByRole("region", { name: "Así lo ven los clientes" });
+    expect(preview).toHaveTextContent("Gas");
+    expect(preview).toHaveTextContent("Calefones y cocinas");
+    expect(screen.getByRole("radio", { name: "Llama" })).toBeChecked();
+    expect(screen.getByText("22 de 120 caracteres")).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "Crear rubro" }));
+
+    expect(onSubmit).toHaveBeenCalledWith({ name: "Gas", icon: "flame", description: "Calefones y cocinas" });
   });
 });

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import type { Category } from "@/domain/categories/category";
+import type { Category, CategoryDraft } from "@/domain/categories/category";
 import { translations } from "@/infrastructure/i18n/translations";
 import {
   getCategoriesAction,
@@ -38,15 +38,15 @@ export function useRubrosPageState() {
     loadCategories();
   }, [loadCategories]);
 
-  const handleCreate = async (name: string) => {
-    const res = await createCategoryAction(name);
+  const handleCreate = async (draft: CategoryDraft) => {
+    const res = await createCategoryAction(draft);
     if (!res.success) throw new Error(res.error);
     setCategories((prev) => sortCategories([...prev, res.data]));
     void loadCategories();
   };
 
-  const handleUpdate = async (id: number, name: string, expectedVersion: number) => {
-    const res = await updateCategoryAction(id, name, expectedVersion);
+  const handleUpdate = async (id: number, draft: CategoryDraft, expectedVersion: number) => {
+    const res = await updateCategoryAction(id, draft, expectedVersion);
     if (!res.success) throw new Error(res.error);
     setCategories((prev) => sortCategories(prev.map((c) => (c.id === id ? res.data : c))));
   };

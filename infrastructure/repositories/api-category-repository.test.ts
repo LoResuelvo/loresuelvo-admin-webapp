@@ -31,8 +31,8 @@ describe("apiCategoryRepository", () => {
       }),
     );
     expect(result).toEqual([
-      { id: 1, name: "Albañilería", enabled: true, version: 2 },
-      { id: 2, name: "Electricidad", enabled: false, version: 3 },
+      { id: 1, name: "Albañilería", icon: "", description: "", enabled: true, version: 2 },
+      { id: 2, name: "Electricidad", icon: "", description: "", enabled: false, version: 3 },
     ]);
   });
 
@@ -54,7 +54,7 @@ describe("apiCategoryRepository", () => {
       const fetcher = vi.fn().mockResolvedValue(new Response(JSON.stringify(createdData), { status: 201 }));
       vi.stubGlobal("fetch", fetcher);
 
-      const result = await apiCategoryRepository.create("test-token", "Plomería");
+      const result = await apiCategoryRepository.create("test-token", { name: "Plomería", icon: "droplet", description: "Pérdidas" });
 
       expect(fetcher).toHaveBeenCalledWith(
         "https://api.example.com/categories",
@@ -65,21 +65,21 @@ describe("apiCategoryRepository", () => {
             "Content-Type": "application/json",
             Accept: "application/json",
           },
-          body: JSON.stringify({ name: "Plomería" }),
+          body: JSON.stringify({ name: "Plomería", icon: "droplet", description: "Pérdidas" }),
         }),
       );
-      expect(result).toEqual({ id: 10, name: "Plomería", enabled: true });
+      expect(result).toEqual({ id: 10, name: "Plomería", icon: "", description: "", enabled: true });
     });
 
     it("throws error if API_URL is not configured for create", async () => {
       vi.stubEnv("API_URL", "");
-      await expect(apiCategoryRepository.create("token", "Plomería")).rejects.toThrow("API_URL is not configured");
+      await expect(apiCategoryRepository.create("token", { name: "Plomería", icon: "", description: "" })).rejects.toThrow("API_URL is not configured");
     });
 
     it("throws CategoryError with duplicate code on 409 Conflict", async () => {
       vi.stubEnv("API_URL", "https://api.example.com");
       vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({ error: "category already exists" }), { status: 409 })));
-      await expect(apiCategoryRepository.create("token", "Plomería")).rejects.toSatisfy(
+      await expect(apiCategoryRepository.create("token", { name: "Plomería", icon: "", description: "" })).rejects.toSatisfy(
         (err) => err instanceof CategoryError && err.code === "duplicate",
       );
     });
@@ -87,7 +87,7 @@ describe("apiCategoryRepository", () => {
     it("throws CategoryError with forbidden code on 403 Forbidden", async () => {
       vi.stubEnv("API_URL", "https://api.example.com");
       vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("Forbidden", { status: 403 })));
-      await expect(apiCategoryRepository.create("token", "Plomería")).rejects.toSatisfy(
+      await expect(apiCategoryRepository.create("token", { name: "Plomería", icon: "", description: "" })).rejects.toSatisfy(
         (err) => err instanceof CategoryError && err.code === "forbidden",
       );
     });
@@ -95,7 +95,7 @@ describe("apiCategoryRepository", () => {
     it("throws CategoryError with unavailable code on 500 Server Error", async () => {
       vi.stubEnv("API_URL", "https://api.example.com");
       vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("Internal error", { status: 500 })));
-      await expect(apiCategoryRepository.create("token", "Plomería")).rejects.toSatisfy(
+      await expect(apiCategoryRepository.create("token", { name: "Plomería", icon: "", description: "" })).rejects.toSatisfy(
         (err) => err instanceof CategoryError && err.code === "unavailable",
       );
     });
@@ -103,7 +103,7 @@ describe("apiCategoryRepository", () => {
     it("throws error if HTTP response is not ok (e.g. 400)", async () => {
       vi.stubEnv("API_URL", "https://api.example.com");
       vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("Bad request", { status: 400 })));
-      await expect(apiCategoryRepository.create("token", "Plomería")).rejects.toThrow("Invalid category request: 400");
+      await expect(apiCategoryRepository.create("token", { name: "Plomería", icon: "", description: "" })).rejects.toThrow("Invalid category request: 400");
     });
   });
 
@@ -114,7 +114,7 @@ describe("apiCategoryRepository", () => {
       const fetcher = vi.fn().mockResolvedValue(new Response(JSON.stringify(updatedData), { status: 200 }));
       vi.stubGlobal("fetch", fetcher);
 
-      const result = await apiCategoryRepository.update("test-token", 1, "Instalaciones Sanitarias", 1);
+      const result = await apiCategoryRepository.update("test-token", 1, { name: "Instalaciones Sanitarias", icon: "", description: "" }, 1);
 
       expect(fetcher).toHaveBeenCalledWith(
         "https://api.example.com/categories/1",
@@ -125,21 +125,21 @@ describe("apiCategoryRepository", () => {
             "Content-Type": "application/json",
             Accept: "application/json",
           },
-          body: JSON.stringify({ name: "Instalaciones Sanitarias", expected_version: 1 }),
+          body: JSON.stringify({ name: "Instalaciones Sanitarias", icon: "", description: "", expected_version: 1 }),
         }),
       );
-      expect(result).toEqual({ id: 1, name: "Instalaciones Sanitarias", enabled: true, version: 2 });
+      expect(result).toEqual({ id: 1, name: "Instalaciones Sanitarias", icon: "", description: "", enabled: true, version: 2 });
     });
 
     it("throws error if API_URL is not configured for update", async () => {
       vi.stubEnv("API_URL", "");
-      await expect(apiCategoryRepository.update("token", 1, "Plomería", 1)).rejects.toThrow("API_URL is not configured");
+      await expect(apiCategoryRepository.update("token", 1, { name: "Plomería", icon: "", description: "" }, 1)).rejects.toThrow("API_URL is not configured");
     });
 
     it("throws CategoryError with duplicate code on 409 Conflict", async () => {
       vi.stubEnv("API_URL", "https://api.example.com");
       vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({ error: "category already exists" }), { status: 409 })));
-      await expect(apiCategoryRepository.update("token", 1, "Gasista", 1)).rejects.toSatisfy(
+      await expect(apiCategoryRepository.update("token", 1, { name: "Gasista", icon: "", description: "" }, 1)).rejects.toSatisfy(
         (err) => err instanceof CategoryError && err.code === "duplicate",
       );
     });
@@ -147,7 +147,7 @@ describe("apiCategoryRepository", () => {
     it("throws CategoryError with forbidden code on 403 Forbidden", async () => {
       vi.stubEnv("API_URL", "https://api.example.com");
       vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("Forbidden", { status: 403 })));
-      await expect(apiCategoryRepository.update("token", 1, "Plomería", 1)).rejects.toSatisfy(
+      await expect(apiCategoryRepository.update("token", 1, { name: "Plomería", icon: "", description: "" }, 1)).rejects.toSatisfy(
         (err) => err instanceof CategoryError && err.code === "forbidden",
       );
     });
@@ -155,7 +155,7 @@ describe("apiCategoryRepository", () => {
     it("throws CategoryError with unavailable code on 500 Server Error", async () => {
       vi.stubEnv("API_URL", "https://api.example.com");
       vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("Internal error", { status: 500 })));
-      await expect(apiCategoryRepository.update("token", 1, "Plomería", 1)).rejects.toSatisfy(
+      await expect(apiCategoryRepository.update("token", 1, { name: "Plomería", icon: "", description: "" }, 1)).rejects.toSatisfy(
         (err) => err instanceof CategoryError && err.code === "unavailable",
       );
     });
@@ -163,7 +163,7 @@ describe("apiCategoryRepository", () => {
     it("throws error if HTTP response is not ok (e.g. 400)", async () => {
       vi.stubEnv("API_URL", "https://api.example.com");
       vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("Bad request", { status: 400 })));
-      await expect(apiCategoryRepository.update("token", 1, "Plomería", 1)).rejects.toThrow("Invalid category request: 400");
+      await expect(apiCategoryRepository.update("token", 1, { name: "Plomería", icon: "", description: "" }, 1)).rejects.toThrow("Invalid category request: 400");
     });
   });
 
@@ -243,7 +243,7 @@ describe("apiCategoryRepository", () => {
           }),
         }),
       );
-      expect(result).toEqual({ id: 1, name: "Cerrajería", enabled: false, version: 3 });
+      expect(result).toEqual({ id: 1, name: "Cerrajería", icon: "", description: "", enabled: false, version: 3 });
     });
 
     it("throws error if response is not ok for deactivate", async () => {

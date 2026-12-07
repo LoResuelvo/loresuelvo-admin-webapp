@@ -44,8 +44,8 @@ describe("MetricasPage", () => {
     vi.mocked(getCategoriesAction).mockResolvedValue({
       success: true,
       data: [
-        { id: 47, name: "Climatización" },
-        { id: 83, name: "Energía solar" },
+        { id: 47, name: "Climatización", icon: "", description: "" },
+        { id: 83, name: "Energía solar", icon: "", description: "" },
       ],
     });
 

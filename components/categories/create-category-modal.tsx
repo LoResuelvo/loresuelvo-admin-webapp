@@ -2,12 +2,16 @@
 
 import { useId, useState, type FormEvent } from "react";
 import { Modal } from "@/components/ui/modal";
+import { trimDraft, type CategoryDraft } from "@/domain/categories/category";
 import { translations } from "@/infrastructure/i18n/translations";
+import { CategoryIconPicker } from "./category-icon-picker";
+import { CategoryDescriptionField } from "./category-description-field";
+import { CategoryCardPreview } from "./category-card-preview";
 
 export interface CreateCategoryModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSubmit: (name: string) => Promise<void> | void;
+  onSubmit: (draft: CategoryDraft) => Promise<void> | void;
   isSubmitting?: boolean;
   error?: string | null;
 }
@@ -127,36 +131,38 @@ function CategoryNameField({
   );
 }
 
+const emptyDraft: CategoryDraft = { name: "", icon: "", description: "" };
+
 function useCategoryForm(
-  onSubmit: (name: string) => Promise<void> | void,
+  onSubmit: (draft: CategoryDraft) => Promise<void> | void,
   onClose: () => void,
   isSubmitting: boolean,
 ) {
-  const [name, setName] = useState("");
+  const [draft, setDraft] = useState<CategoryDraft>(emptyDraft);
   const [validationError, setValidationError] = useState<string | null>(null);
   const copy = translations.categories.modal;
 
   const handleClose = () => {
     if (isSubmitting) return;
-    setName("");
+    setDraft(emptyDraft);
     setValidationError(null);
     onClose();
   };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const trimmed = name.trim();
-
-    if (!trimmed) {
+    if (!draft.name.trim()) {
       setValidationError(copy.errors.nameRequired);
       return;
     }
 
     setValidationError(null);
-    await onSubmit(trimmed);
+    await onSubmit(trimDraft(draft));
   };
 
-  return { name, setName, validationError, setValidationError, handleClose, handleSubmit };
+  const updateDraft = (changes: Partial<CategoryDraft>) => setDraft((current) => ({ ...current, ...changes }));
+
+  return { draft, updateDraft, validationError, setValidationError, handleClose, handleSubmit };
 }
 
 export function CreateCategoryModal({
@@ -169,7 +175,7 @@ export function CreateCategoryModal({
   const nameInputId = useId();
   const errorId = useId();
   const copy = translations.categories.modal;
-  const { name, setName, validationError, setValidationError, handleClose, handleSubmit } =
+  const { draft, updateDraft, validationError, setValidationError, handleClose, handleSubmit } =
     useCategoryForm(onSubmit, onClose, isSubmitting);
 
   return (
@@ -182,9 +188,9 @@ export function CreateCategoryModal({
       <form onSubmit={handleSubmit} noValidate className="space-y-4">
         <CategoryNameField
           id={nameInputId}
-          value={name}
+          value={draft.name}
           onChange={(val) => {
-            setName(val);
+            updateDraft({ name: val });
             if (validationError) setValidationError(null);
           }}
           disabled={isSubmitting}
@@ -193,6 +199,13 @@ export function CreateCategoryModal({
           error={validationError || error}
           errorId={errorId}
         />
+        <CategoryIconPicker value={draft.icon} onChange={(icon) => updateDraft({ icon })} disabled={isSubmitting} />
+        <CategoryDescriptionField
+          value={draft.description}
+          onChange={(description) => updateDraft({ description })}
+          disabled={isSubmitting}
+        />
+        <CategoryCardPreview name={draft.name} icon={draft.icon} description={draft.description} />
 
         <CategoryModalFooter
           isSubmitting={isSubmitting}

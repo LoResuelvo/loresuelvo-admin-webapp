@@ -1,6 +1,6 @@
 "use server";
 
-import type { Category } from "@/domain/categories/category";
+import type { Category, CategoryDraft } from "@/domain/categories/category";
 import type { CategoryImpact } from "@/domain/categories/category-impact";
 import { getCategories } from "@/application/categories/get-categories";
 import { createCategory } from "@/application/categories/create-category";
@@ -55,10 +55,10 @@ export async function getCategoriesAction(): Promise<GetCategoriesResult> {
   }
 }
 
-export async function createCategoryAction(name: string): Promise<CreateCategoryResult> {
+export async function createCategoryAction(draft: CategoryDraft): Promise<CreateCategoryResult> {
   try {
     const token = await resolveAuthToken();
-    const category = await createCategory(token, apiCategoryRepository, name);
+    const category = await createCategory(token, apiCategoryRepository, draft);
     return { success: true, data: category };
   } catch (error: unknown) {
     if (error instanceof CategoryError) {
@@ -67,6 +67,9 @@ export async function createCategoryAction(name: string): Promise<CreateCategory
       }
       if (error.code === "forbidden") {
         return { success: false, error: translations.categories.modal.errors.forbidden };
+      }
+      if (error.code === "invalid") {
+        return { success: false, error: translations.categories.modal.errors.invalid };
       }
       if (error.code === "unavailable") {
         return { success: false, error: translations.categories.modal.errors.serverError };
@@ -78,13 +81,12 @@ export async function createCategoryAction(name: string): Promise<CreateCategory
 
 export async function updateCategoryAction(
   id: number,
-  name: string,
+  draft: CategoryDraft,
   expectedVersion: number,
 ): Promise<UpdateCategoryResult> {
-
   try {
     const token = await resolveAuthToken();
-    const category = await updateCategory(token, apiCategoryRepository, id, name, expectedVersion);
+    const category = await updateCategory(token, apiCategoryRepository, id, draft, expectedVersion);
     return { success: true, data: category };
   } catch (error: unknown) {
     if (error instanceof CategoryError) {
@@ -96,6 +98,9 @@ export async function updateCategoryAction(
       }
       if (error.code === "forbidden") {
         return { success: false, error: translations.categories.editModal.errors.forbidden };
+      }
+      if (error.code === "invalid") {
+        return { success: false, error: translations.categories.editModal.errors.invalid };
       }
       if (error.code === "unavailable") {
         return { success: false, error: translations.categories.editModal.errors.serverError };

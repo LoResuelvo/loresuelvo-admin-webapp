@@ -7,14 +7,14 @@ import {
 } from "./category-mapper";
 
 describe("category-mapper", () => {
-  it("maps administrative category DTO excluding additional properties", () => {
-    const dto = { id: 1, name: "Electricidad", enabled: true, version: 4, extra: "ignore-me" };
-    expect(mapCategory(dto)).toEqual({ id: 1, name: "Electricidad", enabled: true, version: 4 });
+  it("maps administrative category DTO with its presentation, excluding additional properties", () => {
+    const dto = { id: 1, name: "Electricidad", icon: "zap", description: "Enchufes y térmicas", enabled: true, version: 4, extra: "ignore-me" };
+    expect(mapCategory(dto)).toEqual({ id: 1, name: "Electricidad", icon: "zap", description: "Enchufes y térmicas", enabled: true, version: 4 });
   });
 
   it("maps category DTO with explicit enabled flag", () => {
     const dto = { id: 1, name: "Electricidad", enabled: false, version: 5 };
-    expect(mapCategory(dto)).toEqual({ id: 1, name: "Electricidad", enabled: false, version: 5 });
+    expect(mapCategory(dto)).toEqual({ id: 1, name: "Electricidad", icon: "", description: "", enabled: false, version: 5 });
   });
 
   it("rejects invalid category DTOs", () => {
@@ -27,7 +27,7 @@ describe("category-mapper", () => {
 
   it("maps created category DTO excluding normalized_name and additional fields", () => {
     const dto = { id: 1, name: "Plomería", normalized_name: "plomeria", extra: true };
-    expect(mapCreatedCategory(dto)).toEqual({ id: 1, name: "Plomería", enabled: true });
+    expect(mapCreatedCategory(dto)).toEqual({ id: 1, name: "Plomería", icon: "", description: "", enabled: true });
   });
 
   it("rejects invalid created category DTOs", () => {
@@ -45,9 +45,9 @@ describe("category-mapper", () => {
     ];
     const result = mapCategories(listDto);
     expect(result).toEqual([
-      { id: 1, name: "Albañilería", enabled: true, version: 1 },
-      { id: 2, name: "Electricidad", enabled: false, version: 3 },
-      { id: 3, name: "Plomería", enabled: true, version: 2 },
+      { id: 1, name: "Albañilería", icon: "", description: "", enabled: true, version: 1 },
+      { id: 2, name: "Electricidad", icon: "", description: "", enabled: false, version: 3 },
+      { id: 3, name: "Plomería", icon: "", description: "", enabled: true, version: 2 },
     ]);
   });
 

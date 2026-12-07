@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { DeactivateCategoryModal } from "./deactivate-category-modal";
 
 describe("DeactivateCategoryModal", () => {
-  const sampleCategory = { id: 1, name: "Cerrajería", enabled: true, version: 2 };
+  const sampleCategory = { id: 1, name: "Cerrajería", icon: "", description: "", enabled: true, version: 2 };
   const favorableImpact = {
     categoryId: 1,
     categoryName: "Cerrajería",
@@ -80,7 +80,7 @@ describe("DeactivateCategoryModal", () => {
     render(
       <DeactivateCategoryModal
         isOpen={true}
-        category={{ id: 2, name: "Electricidad", enabled: true, version: 1 }}
+        category={{ id: 2, name: "Electricidad", icon: "", description: "", enabled: true, version: 1 }}
         impact={blockedImpact}
         onClose={vi.fn()}
         onConfirm={vi.fn()}

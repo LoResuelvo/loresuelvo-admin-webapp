@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { EditCategoryModal } from "./edit-category-modal";
 
 describe("EditCategoryModal", () => {
-  const sampleCategory = { id: 1, name: "Plomería", version: 3 };
+  const sampleCategory = { id: 1, name: "Plomería", icon: "", description: "", version: 3 };
 
   it("renders form elements properly with pre-filled name when open", () => {
     render(
@@ -87,7 +87,7 @@ describe("EditCategoryModal", () => {
     const submitButton = screen.getByRole("button", { name: "Guardar cambios" });
     await userEvent.click(submitButton);
 
-    expect(onSubmit).toHaveBeenCalledWith(1, "Instalaciones Sanitarias", 3);
+    expect(onSubmit).toHaveBeenCalledWith(1, { name: "Instalaciones Sanitarias", icon: "", description: "" }, 3);
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
@@ -160,7 +160,7 @@ describe("EditCategoryModal", () => {
     expect(retryButton).toBeInTheDocument();
 
     await userEvent.click(retryButton);
-    expect(onSubmit).toHaveBeenCalledWith(1, "Plomería", 3);
+    expect(onSubmit).toHaveBeenCalledWith(1, { name: "Plomería", icon: "", description: "" }, 3);
   });
 
   it("does not display retry button when error is forbidden or duplicate", () => {
@@ -204,5 +204,25 @@ describe("EditCategoryModal", () => {
     await userEvent.click(cancelButton);
 
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("starts from the current icon and description and submits the changes", async () => {
+    const onSubmit = vi.fn();
+    render(
+      <EditCategoryModal
+        isOpen={true}
+        category={{ ...sampleCategory, icon: "droplet", description: "Pérdidas" }}
+        onClose={vi.fn()}
+        onSubmit={onSubmit}
+      />
+    );
+
+    expect(screen.getByRole("radio", { name: "Gota" })).toBeChecked();
+    expect(screen.getByLabelText("Descripción corta")).toHaveValue("Pérdidas");
+
+    await userEvent.click(screen.getByRole("radio", { name: "Bañera" }));
+    await userEvent.click(screen.getByRole("button", { name: "Guardar cambios" }));
+
+    expect(onSubmit).toHaveBeenCalledWith(1, { name: "Plomería", icon: "bath", description: "Pérdidas" }, 3);
   });
 });

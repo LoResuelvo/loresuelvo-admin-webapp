@@ -1,6 +1,6 @@
 import "server-only";
 import type { CategoryRepository } from "@/ports/categories/category-repository";
-import type { Category } from "@/domain/categories/category";
+import type { Category, CategoryDraft } from "@/domain/categories/category";
 import type { CategoryImpact } from "@/domain/categories/category-impact";
 import { CategoryError } from "@/domain/categories/category-error";
 import { parseE2EStubsFromCookies } from "@/infrastructure/api/e2e-stubs-utils";
@@ -98,7 +98,7 @@ export const apiCategoryRepository: CategoryRepository = {
     return mapCategories(await response.json());
   },
 
-  async create(token: string, name: string): Promise<Category> {
+  async create(token: string, draft: CategoryDraft): Promise<Category> {
     const stub = await getE2EStub("POST", "/categories");
     if (stub) {
       if (stub.delayMs) await new Promise((r) => setTimeout(r, stub.delayMs));
@@ -113,7 +113,7 @@ export const apiCategoryRepository: CategoryRepository = {
         "Content-Type": "application/json",
         Accept: "application/json",
       },
-      body: JSON.stringify({ name }),
+      body: JSON.stringify(draft),
       cache: "no-store",
       signal: AbortSignal.timeout(10_000),
     });
@@ -122,7 +122,7 @@ export const apiCategoryRepository: CategoryRepository = {
     return mapCreatedCategory(await response.json());
   },
 
-  async update(token: string, id: number, name: string, expectedVersion: number): Promise<Category> {
+  async update(token: string, id: number, draft: CategoryDraft, expectedVersion: number): Promise<Category> {
     const endpoint = `/categories/${id}`;
     const stub = await getE2EStub("PATCH", endpoint);
     if (stub) {
@@ -138,7 +138,7 @@ export const apiCategoryRepository: CategoryRepository = {
         "Content-Type": "application/json",
         Accept: "application/json",
       },
-      body: JSON.stringify({ name, expected_version: expectedVersion }),
+      body: JSON.stringify({ ...draft, expected_version: expectedVersion }),
       cache: "no-store",
       signal: AbortSignal.timeout(10_000),
     });

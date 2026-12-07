@@ -1,6 +1,7 @@
 import type { Category } from "@/domain/categories/category";
 import { translations } from "@/infrastructure/i18n/translations";
 import { StatusText } from "@/components/ui/status-text";
+import { categoryIcon } from "./category-icons";
 
 function EditIcon() {
   return (
@@ -68,11 +69,20 @@ interface CategoryRowProps {
 function CategoryRow({ category, onEditCategory, onDeactivateCategory }: CategoryRowProps) {
   const copy = translations.categories;
   const isActive = category.enabled !== false;
+  const Icon = categoryIcon(category.icon);
 
   return (
     <tr className="transition-colors hover:bg-brand-row-hover">
-      <td className="px-6 py-4 font-medium text-brand-primary">
-        {category.name}
+      <td className="px-6 py-4">
+        <div className="flex items-center gap-3">
+          <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-secondary/10 text-brand-secondary">
+            <Icon className="size-4" />
+          </span>
+          <div className="min-w-0">
+            <p className="font-medium text-brand-primary">{category.name}</p>
+            {category.description && <p className="truncate text-xs text-brand-primary/60">{category.description}</p>}
+          </div>
+        </div>
       </td>
       <td className="whitespace-nowrap px-6 py-4">
         <StatusText tone={isActive ? "info" : "neutral"}>

@@ -1,24 +1,24 @@
 "use client";
 
 import { useState } from "react";
-import type { Category } from "@/domain/categories/category";
+import type { Category, CategoryDraft } from "@/domain/categories/category";
 import type { CategoryImpact } from "@/domain/categories/category-impact";
 import { translations } from "@/infrastructure/i18n/translations";
 
 export function useCategoriesCreation(
-  onCreateCategory: ((name: string) => Promise<void>) | undefined,
+  onCreateCategory: ((draft: CategoryDraft) => Promise<void>) | undefined,
   onSuccess: (msg: string) => void,
 ) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const handleCreate = async (name: string) => {
+  const handleCreate = async (draft: CategoryDraft) => {
     if (!onCreateCategory) return;
     setIsSubmitting(true);
     setSubmitError(null);
     try {
-      await onCreateCategory(name);
+      await onCreateCategory(draft);
       setIsModalOpen(false);
       onSuccess(translations.categories.createSuccess);
     } catch (err: unknown) {
@@ -45,7 +45,7 @@ export function useCategoriesCreation(
 }
 
 export function useCategoriesEdit(
-  onUpdateCategory: ((id: number, name: string, expectedVersion: number) => Promise<void>) | undefined,
+  onUpdateCategory: ((id: number, draft: CategoryDraft, expectedVersion: number) => Promise<void>) | undefined,
   onSuccess: (msg: string) => void,
 ) {
   const [editingCategory, setEditingCategory] = useState<Category | null>(null);
@@ -63,12 +63,12 @@ export function useCategoriesEdit(
     setSubmitError(null);
   };
 
-  const handleUpdate = async (id: number, name: string, expectedVersion: number) => {
+  const handleUpdate = async (id: number, draft: CategoryDraft, expectedVersion: number) => {
     if (!onUpdateCategory) return;
     setIsSubmitting(true);
     setSubmitError(null);
     try {
-      await onUpdateCategory(id, name, expectedVersion);
+      await onUpdateCategory(id, draft, expectedVersion);
       setEditingCategory(null);
       onSuccess(translations.categories.updateSuccess);
     } catch (err: unknown) {

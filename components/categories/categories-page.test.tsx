@@ -5,9 +5,9 @@ import { CategoriesPage } from "./categories-page";
 
 describe("CategoriesPage", () => {
   const sampleCategories = [
-    { id: 1, name: "Albañilería", enabled: true, version: 1 },
-    { id: 2, name: "Electricidad", enabled: true, version: 1 },
-    { id: 3, name: "Plomería", enabled: true, version: 1 },
+    { id: 1, name: "Albañilería", icon: "", description: "", enabled: true, version: 1 },
+    { id: 2, name: "Electricidad", icon: "", description: "", enabled: true, version: 1 },
+    { id: 3, name: "Plomería", icon: "", description: "", enabled: true, version: 1 },
   ];
 
   it("renders category names and status without exposing IDs in the main table", () => {
@@ -71,7 +71,7 @@ describe("CategoriesPage", () => {
     const submitButton = screen.getByRole("button", { name: "Crear rubro" });
     await userEvent.click(submitButton);
 
-    expect(onCreateCategory).toHaveBeenCalledWith("Pintura");
+    expect(onCreateCategory).toHaveBeenCalledWith({ name: "Pintura", icon: "", description: "" });
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent("Rubro creado exitosamente");
   });
@@ -109,7 +109,7 @@ describe("CategoriesPage", () => {
     const submitButton = screen.getByRole("button", { name: "Guardar cambios" });
     await userEvent.click(submitButton);
 
-    expect(onUpdateCategory).toHaveBeenCalledWith(3, "Instalaciones Sanitarias", 1);
+    expect(onUpdateCategory).toHaveBeenCalledWith(3, { name: "Instalaciones Sanitarias", icon: "", description: "" }, 1);
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent("Rubro actualizado exitosamente");
   });

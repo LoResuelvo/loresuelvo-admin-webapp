@@ -15,6 +15,8 @@ export function mapCategory(value: unknown): Category {
   return {
     id: parsed.data.id,
     name: parsed.data.name,
+    icon: parsed.data.icon,
+    description: parsed.data.description,
     enabled: parsed.data.enabled,
     version: parsed.data.version,
   };
@@ -25,7 +27,13 @@ export function mapCreatedCategory(value: unknown): Category {
   if (!parsed.success) {
     throw new Error("Invalid created category data");
   }
-  return { id: parsed.data.id, name: parsed.data.name, enabled: true };
+  return {
+    id: parsed.data.id,
+    name: parsed.data.name,
+    icon: parsed.data.icon,
+    description: parsed.data.description,
+    enabled: true,
+  };
 }
 
 export function mapCategories(value: unknown): Category[] {
@@ -37,6 +45,8 @@ export function mapCategories(value: unknown): Category[] {
     .map((item) => ({
       id: item.id,
       name: item.name,
+      icon: item.icon,
+      description: item.description,
       enabled: item.enabled,
       version: item.version,
     }))

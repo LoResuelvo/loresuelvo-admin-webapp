@@ -1,15 +1,18 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
-import type { Category } from "@/domain/categories/category";
+import { trimDraft, type Category, type CategoryDraft } from "@/domain/categories/category";
 import { Modal } from "@/components/ui/modal";
 import { translations } from "@/infrastructure/i18n/translations";
+import { CategoryIconPicker } from "./category-icon-picker";
+import { CategoryDescriptionField } from "./category-description-field";
+import { CategoryCardPreview } from "./category-card-preview";
 
 export interface EditCategoryModalProps {
   isOpen: boolean;
   category: Category | null;
   onClose: () => void;
-  onSubmit: (id: number, name: string, expectedVersion: number) => Promise<void> | void;
+  onSubmit: (id: number, draft: CategoryDraft, expectedVersion: number) => Promise<void> | void;
   isSubmitting?: boolean;
   error?: string | null;
 }
@@ -127,17 +130,17 @@ function useEditCategoryForm(
   category: Category | null,
   isOpen: boolean,
   onClose: () => void,
-  onSubmit: (id: number, name: string, expectedVersion: number) => Promise<void> | void,
+  onSubmit: (id: number, draft: CategoryDraft, expectedVersion: number) => Promise<void> | void,
   isSubmitting: boolean,
 ) {
   const inputRef = useRef<HTMLInputElement>(null);
   const copy = translations.categories.editModal;
-  const [name, setName] = useState("");
+  const [draft, setDraft] = useState<CategoryDraft>({ name: "", icon: "", description: "" });
   const [validationError, setValidationError] = useState<string | null>(null);
 
   useEffect(() => {
     if (category && isOpen) {
-      setName(category.name);
+      setDraft({ name: category.name, icon: category.icon, description: category.description });
       setValidationError(null);
     }
   }, [category, isOpen]);
@@ -155,9 +158,9 @@ function useEditCategoryForm(
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!category) return;
-    const currentName = inputRef.current ? inputRef.current.value : name;
-    const trimmed = currentName.trim();
-    if (!trimmed) {
+    const currentName = inputRef.current ? inputRef.current.value : draft.name;
+    const trimmed = trimDraft({ ...draft, name: currentName });
+    if (!trimmed.name) {
       setValidationError(copy.errors.nameRequired);
       inputRef.current?.focus();
       return;
@@ -170,7 +173,9 @@ function useEditCategoryForm(
     await onSubmit(category.id, trimmed, category.version);
   };
 
-  return { name, setName, inputRef, validationError, setValidationError, handleClose, handleSubmit };
+  const updateDraft = (changes: Partial<CategoryDraft>) => setDraft((current) => ({ ...current, ...changes }));
+
+  return { draft, updateDraft, inputRef, validationError, setValidationError, handleClose, handleSubmit };
 }
 
 interface EditCategoryFormContentProps {
@@ -198,9 +203,9 @@ function EditCategoryFormContent({
       <EditCategoryField
         id={nameInputId}
         inputRef={formState.inputRef}
-        value={formState.name}
+        value={formState.draft.name}
         onChange={(val) => {
-          formState.setName(val);
+          formState.updateDraft({ name: val });
           if (formState.validationError) formState.setValidationError(null);
         }}
         disabled={isSubmitting}
@@ -210,6 +215,17 @@ function EditCategoryFormContent({
         errorId={errorId}
         isRetryable={isRetryable}
       />
+      <CategoryIconPicker
+        value={formState.draft.icon}
+        onChange={(icon) => formState.updateDraft({ icon })}
+        disabled={isSubmitting}
+      />
+      <CategoryDescriptionField
+        value={formState.draft.description}
+        onChange={(description) => formState.updateDraft({ description })}
+        disabled={isSubmitting}
+      />
+      <CategoryCardPreview {...formState.draft} />
       <EditCategoryModalFooter
         isSubmitting={isSubmitting}
         onCancel={formState.handleClose}

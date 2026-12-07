@@ -1,29 +1,29 @@
-import type { Category } from "@/domain/categories/category";
+import { trimDraft, type Category, type CategoryDraft } from "@/domain/categories/category";
 import type { CategoryRepository } from "@/ports/categories/category-repository";
 
 export async function updateCategory(
   token: string,
   categoryRepository: CategoryRepository,
   id: number,
-  name: string,
+  draft: CategoryDraft,
   expectedVersion: number,
 ): Promise<Category>;
 export async function updateCategory(
   categoryRepository: CategoryRepository,
   token: string,
   id: number,
-  name: string,
+  draft: CategoryDraft,
   expectedVersion: number,
 ): Promise<Category>;
 export async function updateCategory(
   first: string | CategoryRepository,
   second: string | CategoryRepository,
   id: number,
-  name: string,
+  draft: CategoryDraft,
   expectedVersion: number,
 ): Promise<Category> {
-  const trimmed = name.trim();
-  if (!trimmed) {
+  const trimmed = trimDraft(draft);
+  if (!trimmed.name) {
     throw new Error("El nombre es obligatorio");
   }
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { Category } from "@/domain/categories/category";
+import type { Category, CategoryDraft } from "@/domain/categories/category";
 import type { CategoryImpact } from "@/domain/categories/category-impact";
 import { CreateCategoryModal } from "@/components/categories/create-category-modal";
 import { EditCategoryModal } from "@/components/categories/edit-category-modal";
@@ -25,9 +25,9 @@ export type CategoriesPageProps = {
   isLoading?: boolean;
   error?: string | null;
   onRetry?: () => void;
-  onCreateCategory?: (name: string) => Promise<void>;
+  onCreateCategory?: (draft: CategoryDraft) => Promise<void>;
   createError?: string | null;
-  onUpdateCategory?: (id: number, name: string, expectedVersion: number) => Promise<void>;
+  onUpdateCategory?: (id: number, draft: CategoryDraft, expectedVersion: number) => Promise<void>;
   updateError?: string | null;
   onGetImpact?: (id: number) => Promise<CategoryImpact>;
   onDeactivateCategory?: (

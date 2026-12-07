@@ -3,6 +3,8 @@ import { z } from "zod";
 export const apiCategoryListItemSchema = z.object({
   id: z.number().int().positive(),
   name: z.string().trim().min(1),
+  icon: z.string().default(""),
+  description: z.string().default(""),
   enabled: z.boolean(),
   version: z.number().int().positive(),
 });
@@ -14,6 +16,8 @@ export type ApiCategoryListItem = z.infer<typeof apiCategoryListItemSchema>;
 export const apiCreateCategoryResponseSchema = z.object({
   id: z.number().int().positive(),
   name: z.string().trim().min(1),
+  icon: z.string().default(""),
+  description: z.string().default(""),
   normalized_name: z.string().trim().min(1).optional(),
 });
 

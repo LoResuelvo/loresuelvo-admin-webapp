@@ -13,9 +13,9 @@ describe("createCategory usecase", () => {
       deactivate: vi.fn(),
     };
 
-    const result = await createCategory("valid-token", mockRepo, "Plomería");
+    const result = await createCategory("valid-token", mockRepo, { name: "Plomería", icon: "", description: "" });
 
-    expect(mockRepo.create).toHaveBeenCalledWith("valid-token", "Plomería");
+    expect(mockRepo.create).toHaveBeenCalledWith("valid-token", { name: "Plomería", icon: "", description: "" });
     expect(result).toEqual(createdCategory);
   });
 
@@ -29,9 +29,9 @@ describe("createCategory usecase", () => {
       deactivate: vi.fn(),
     };
 
-    const result = await createCategory(mockRepo, "valid-token", "Plomería");
+    const result = await createCategory(mockRepo, "valid-token", { name: "Plomería", icon: "", description: "" });
 
-    expect(mockRepo.create).toHaveBeenCalledWith("valid-token", "Plomería");
+    expect(mockRepo.create).toHaveBeenCalledWith("valid-token", { name: "Plomería", icon: "", description: "" });
     expect(result).toEqual(createdCategory);
   });
 
@@ -44,7 +44,7 @@ describe("createCategory usecase", () => {
       deactivate: vi.fn(),
     };
 
-    await expect(createCategory("valid-token", mockRepo, "Plomería")).rejects.toThrow(
+    await expect(createCategory("valid-token", mockRepo, { name: "Plomería", icon: "", description: "" })).rejects.toThrow(
       "Conflict: already exists",
     );
   });
