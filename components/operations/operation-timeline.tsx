@@ -1,9 +1,17 @@
 import type { TimelineMilestone } from "@/domain/operations/unified-operation-detail";
+import type { OperationStatus } from "@/domain/operations/operation-summary";
+import { operationJourney, type JourneyStep } from "@/domain/operations/operation-journey";
 import { translations } from "@/infrastructure/i18n/translations";
 import { formatDateTime } from "@/lib/date-format";
 
 export interface OperationTimelineProps {
   readonly milestones: readonly TimelineMilestone[];
+  readonly status?: OperationStatus | null;
+}
+
+function stepTitle(step: JourneyStep): string {
+  const known = translations.operations.timeline[step.type as keyof typeof translations.operations.timeline];
+  return known ?? (step.reached ? step.title : step.type);
 }
 
 function CheckIcon() {
@@ -14,32 +22,39 @@ function CheckIcon() {
   );
 }
 
-function TimelineItem({ milestone, index }: { milestone: TimelineMilestone; index: number }) {
+function TimelineItem({ step, index }: { step: JourneyStep; index: number }) {
   return (
     <li
-      data-testid="timeline-milestone"
+      data-testid={step.reached ? "timeline-milestone" : "timeline-upcoming"}
       className="relative flex min-w-0 items-start gap-3 sm:flex-1 sm:flex-col sm:gap-2"
     >
       <div
-        data-testid="milestone-step"
+        data-testid={step.reached ? "milestone-step" : "upcoming-step"}
         aria-label={`${translations.operations.timelineSection.step} ${index + 1}`}
-        className="relative z-10 flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-secondary text-white"
+        className={step.reached
+          ? "relative z-10 flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-secondary text-white"
+          : "relative z-10 size-6 shrink-0 rounded-full border-2 border-brand-primary/20 bg-white"}
       >
-        <CheckIcon />
+        {step.reached && <CheckIcon />}
       </div>
       <div className="min-w-0">
-        <p className="text-sm font-semibold text-brand-primary">{milestone.title}</p>
-        <time dateTime={milestone.timestamp} className="mt-0.5 block text-xs tabular-nums text-brand-muted">
-          {formatDateTime(milestone.timestamp)}
-        </time>
+        <p className={`text-sm font-semibold ${step.reached ? "text-brand-primary" : "text-brand-muted"}`}>{stepTitle(step)}</p>
+        {step.reached ? (
+          <time dateTime={step.timestamp} className="mt-0.5 block text-xs tabular-nums text-brand-muted">
+            {formatDateTime(step.timestamp)}
+          </time>
+        ) : (
+          <p className="mt-0.5 text-xs text-brand-muted">{translations.operations.timelineSection.pending}</p>
+        )}
       </div>
     </li>
   );
 }
 
 /** Compact summary of the service milestones, shown at the top of the operation file. */
-export function OperationTimeline({ milestones }: OperationTimelineProps) {
+export function OperationTimeline({ milestones, status = null }: OperationTimelineProps) {
   const copy = translations.operations.timelineSection;
+  const steps = operationJourney(milestones, status);
 
   return (
     <section
@@ -55,12 +70,8 @@ export function OperationTimeline({ milestones }: OperationTimelineProps) {
         ) : (
           <ol className="relative flex flex-col gap-4 sm:flex-row sm:gap-6">
             <span aria-hidden="true" className="absolute left-3 top-3 bottom-3 w-px bg-brand-primary/15 sm:inset-x-3 sm:bottom-auto sm:left-3 sm:h-px sm:w-auto" />
-            {milestones.map((milestone, idx) => (
-              <TimelineItem
-                key={`${milestone.type}-${milestone.timestamp}-${idx}`}
-                milestone={milestone}
-                index={idx}
-              />
+            {steps.map((step, idx) => (
+              <TimelineItem key={`${step.type}-${idx}`} step={step} index={idx} />
             ))}
           </ol>
         )}

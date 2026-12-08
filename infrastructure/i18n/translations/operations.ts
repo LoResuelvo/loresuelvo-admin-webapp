@@ -6,6 +6,7 @@ export const operationsTranslations = {
     ariaLabel: "Línea de tiempo del recorrido del servicio",
     step: "Etapa",
     empty: "No hay eventos registrados en la línea de tiempo.",
+    pending: "Pendiente",
   },
   closure: {
     title: "Cierre del servicio",
@@ -106,12 +107,24 @@ export const operationsTranslations = {
   error: "Ocurrió un error al cargar las operaciones. Intentá nuevamente.",
   retry: "Reintentar",
   forbidden: "Acceso restringido. No tenés permisos para acceder a Operaciones.",
+  reference: {
+    jr: (number: string) => `Solicitud #${number}`,
+    sp: (number: string) => `Propuesta #${number}`,
+    unknown: (id: string) => `#${id}`,
+  },
+  request: {
+    title: "Solicitud inicial del cliente",
+    subtitle: "Detalle del problema reportado y evidencias visuales",
+    clientWrote: "Pedido enviado por el cliente",
+    aiDiagnosis: "Diagnóstico asistido por IA",
+    assessmentReference: (id: string) => `Evaluación #${id}`,
+    photos: (count: number) => `Fotos adjuntas (${count})`,
+  },
   proposal: {
     title: "Presupuesto acordado",
     subtitle: "Condiciones pactadas y plazos comprometidos",
     totalAmount: "Valor total acordado",
     bookingDeposit: "Seña pactada",
-    depositPercentage: "de seña",
     estimatedDuration: "Duración estimada",
     durationMinutes: "minutos",
     committedDates: "Fecha acordada",

@@ -60,8 +60,8 @@ function ModerationIcon() {
 
 export function AdminNavigation({ onNavigate }: { onNavigate?: () => void }) {
   const copy = translations.navigation;
-  const linkClass = "flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium text-brand-muted hover:bg-brand-neutral hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary transition-colors";
-  const activeLinkClass = "aria-[current=page]:bg-brand-nav-active aria-[current=page]:text-brand-secondary-hover aria-[current=page]:shadow-[inset_2px_0_0_var(--color-brand-secondary)] aria-[current=page]:hover:bg-brand-nav-active-hover";
+  const linkClass = "relative flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium text-brand-muted hover:bg-brand-neutral hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary transition-colors";
+  const activeLinkClass = "aria-[current=page]:bg-brand-nav-active aria-[current=page]:font-semibold aria-[current=page]:text-brand-secondary aria-[current=page]:hover:bg-brand-nav-active aria-[current=page]:hover:text-brand-secondary aria-[current=page]:before:absolute aria-[current=page]:before:inset-y-1.5 aria-[current=page]:before:left-0 aria-[current=page]:before:w-[3px] aria-[current=page]:before:rounded-full aria-[current=page]:before:bg-brand-secondary";
 
   return (
     <nav aria-label={copy.mainNav} className="flex-1 px-3 py-5 space-y-0.5">

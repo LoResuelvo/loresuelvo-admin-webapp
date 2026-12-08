@@ -46,4 +46,11 @@ describe("OperationTimeline", () => {
     render(<OperationTimeline milestones={[]} />);
     expect(screen.getByText(/no hay eventos registrados/i)).toBeInTheDocument();
   });
+
+  it("shows the steps still pending for an open operation", () => {
+    render(<OperationTimeline milestones={[{ type: "job_request_created", title: "x", timestamp: "2026-12-08T17:59:00Z" }]} status="request_pending" />);
+    expect(screen.getByText("Solicitud creada")).toBeInTheDocument();
+    expect(screen.getAllByTestId("timeline-upcoming")).toHaveLength(4);
+    expect(screen.getByText("Saldo pagado")).toBeInTheDocument();
+  });
 });

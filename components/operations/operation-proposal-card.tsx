@@ -32,10 +32,6 @@ function ProposalCardHeader() {
 
 function ProposalCommercialGrid({ proposal }: { proposal: ProposalDetail }) {
   const copy = translations.operations.proposal;
-  const depositPercent =
-    proposal.amountCents > 0
-      ? Math.round((proposal.bookingDepositCents / proposal.amountCents) * 100)
-      : 0;
 
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -52,16 +48,9 @@ function ProposalCommercialGrid({ proposal }: { proposal: ProposalDetail }) {
         <span className="text-xs font-medium text-brand-muted">
           {copy.bookingDeposit}
         </span>
-        <div className="mt-1 flex items-baseline gap-2">
-          <p className="text-xl font-bold tracking-tight text-brand-primary">
-            {formatCents(proposal.bookingDepositCents)}
-          </p>
-          {depositPercent > 0 && (
-            <span className="text-xs font-semibold text-brand-secondary">
-              ({depositPercent}% {copy.depositPercentage})
-            </span>
-          )}
-        </div>
+        <p className="mt-1 text-xl font-bold tracking-tight text-brand-primary">
+          {formatCents(proposal.bookingDepositCents)}
+        </p>
       </div>
 
       <div className="border-l border-brand-border pl-4">

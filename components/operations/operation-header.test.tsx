@@ -84,4 +84,9 @@ describe("OperationHeader", () => {
     button.click();
     expect(handleInspect).toHaveBeenCalledTimes(1);
   });
+
+  it("names the operation by its kind and number", () => {
+    render(<OperationHeader {...defaultProps} id="jr-9031" />);
+    expect(screen.getByText("Solicitud #9031")).toBeInTheDocument();
+  });
 });

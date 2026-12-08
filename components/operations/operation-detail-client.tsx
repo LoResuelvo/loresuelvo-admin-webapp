@@ -168,7 +168,7 @@ function OperationDetailContent({
         overdueOrderStatus={overdueSchedule?.status}
         onInspectChat={() => setIsChatDialogOpen(true)}
       />
-      <OperationTimeline milestones={operation.timeline.map(m => ({ ...m, title: translations.operations.timeline[m.type as keyof typeof translations.operations.timeline] ?? m.title }))} />
+      <OperationTimeline milestones={operation.timeline} status={operation.status} />
       {operation.request && <OperationRequestCard request={operation.request} />}
       <OperationProposalCard proposals={operation.proposals} />
       <OperationOrderCard order={operation.order} />

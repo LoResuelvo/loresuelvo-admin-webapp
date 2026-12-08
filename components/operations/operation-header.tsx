@@ -1,8 +1,12 @@
+import Link from "next/link";
 import type { OperationStatus } from "@/domain/operations/operation-summary";
 import { translations } from "@/infrastructure/i18n/translations";
 import { EmptyValue } from "@/components/ui/empty-value";
 import { InitialsAvatar } from "@/components/ui/initials-avatar";
+import { ROUTES } from "@/lib/routes";
 import { OperationStageProgress } from "./operation-stage-progress";
+import { operationReference } from "@/domain/operations/operation-reference";
+import type { ReactNode } from "react";
 
 export interface OperationPartyHeaderInfo {
   readonly id: number;
@@ -31,10 +35,12 @@ function PartyCard({
   roleLabel,
   party,
   href,
+  children,
 }: {
   roleLabel: string;
   party: OperationPartyHeaderInfo;
   href: string;
+  children?: ReactNode;
 }) {
   const fullName = `${party.name} ${party.surname}`.trim();
 
@@ -47,9 +53,16 @@ function PartyCard({
         </span>
         <Link href={href} className="block truncate text-base font-semibold text-brand-primary underline-offset-4 hover:text-brand-secondary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary">{fullName}</Link>
         {party.email && <p className="truncate text-sm text-brand-muted">{party.email}</p>}
+        {children}
       </div>
     </div>
   );
+}
+
+function referenceLabel(id: string): string {
+  const reference = operationReference(id);
+  const copy = translations.operations.reference;
+  return reference.kind === "unknown" ? copy.unknown(reference.id) : copy[reference.kind](reference.number);
 }
 
 function HeaderTopBar({
@@ -64,22 +77,23 @@ function HeaderTopBar({
   onInspectChat?: () => void;
 }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-brand-primary/10 pb-4">
-      <div className="flex items-center gap-3">
-        <span className="text-sm font-semibold tabular-nums text-brand-muted">#{id}</span>
-        <span className="text-sm font-medium text-brand-primary">{categoryName}</span>
-      </div>
-      <div className="flex items-center gap-2">
+    <div className="space-y-4 border-b border-brand-primary/10 pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm text-brand-muted">
+          <span className="font-semibold tabular-nums">{referenceLabel(id)}</span>
+          <span aria-hidden="true"> · </span>
+          <span className="font-medium text-brand-primary">{categoryName}</span>
+        </p>
         {onInspectChat && (
           <button
             type="button"
             onClick={onInspectChat}
             data-testid="inspect-chat-button"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-brand-secondary/20 bg-brand-secondary/5 px-3 py-1 text-xs font-semibold text-brand-secondary transition-colors hover:bg-brand-secondary/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
+            className="inline-flex items-center gap-2 rounded-lg border border-brand-border bg-white px-4 py-2 text-sm font-medium text-brand-primary transition-colors hover:bg-brand-neutral focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
           >
             <svg
               aria-hidden="true"
-              className="size-3.5 shrink-0"
+              className="size-4 shrink-0 text-brand-secondary"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -94,20 +108,20 @@ function HeaderTopBar({
             <span>{translations.operations.chat.inspectButton}</span>
           </button>
         )}
-        {status ? (
-          <OperationStageProgress status={status} />
-        ) : (
-          <EmptyValue label={translations.operations.unavailable} />
-        )}
       </div>
+      {status ? (
+        <OperationStageProgress status={status} size="lg" />
+      ) : (
+        <EmptyValue label={translations.operations.unavailable} />
+      )}
     </div>
   );
 }
 
 function AddressCard({ address }: { address: string | null }) {
   return (
-    <div className="border-l border-brand-border pl-4">
-      <div className="flex items-center gap-2 text-xs font-medium text-brand-muted">
+    <div className="mt-2">
+      <div className="flex items-center gap-1.5 text-xs font-medium text-brand-muted">
         <svg
           aria-hidden="true"
           className="size-4 shrink-0 text-brand-secondary"
@@ -151,7 +165,7 @@ export function OperationHeader({
     <section
       data-testid="operation-header"
       aria-label={translations.operations.detail.information}
-      className="space-y-4 admin-detail-section"
+      className="space-y-4"
     >
       <HeaderTopBar
         id={id}
@@ -176,12 +190,11 @@ export function OperationHeader({
         </div>
       )}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <PartyCard roleLabel={translations.operations.responsible.consumer} party={consumer} href={ROUTES.consumerDetail(consumer.id)} />
+        <PartyCard roleLabel={translations.operations.responsible.consumer} party={consumer} href={ROUTES.consumerDetail(consumer.id)}>
+          <AddressCard address={currentAddress} />
+        </PartyCard>
         <PartyCard roleLabel={translations.operations.responsible.provider} party={provider} href={ROUTES.providerDetail(provider.id)} />
       </div>
-      <AddressCard address={currentAddress} />
     </section>
   );
 }
-import Link from "next/link";
-import { ROUTES } from "@/lib/routes";
