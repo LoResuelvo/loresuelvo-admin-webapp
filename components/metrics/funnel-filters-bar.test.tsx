@@ -133,13 +133,13 @@ describe("FunnelFiltersBar", () => {
       try {
         vi.setSystemTime(new Date("2026-09-29T23:30:00-03:00"));
         expect(computeDateRange("30d")).toEqual({
-          from: "2026-08-30",
+          from: "2026-08-31",
           to: "2026-09-29",
         });
 
         vi.setSystemTime(new Date("2026-10-02T02:30:00Z"));
         expect(computeDateRange("30d")).toEqual({
-          from: "2026-09-01",
+          from: "2026-09-02",
           to: "2026-10-01",
         });
       } finally {
@@ -150,19 +150,19 @@ describe("FunnelFiltersBar", () => {
     it("computes dates for 30d preset", () => {
       const { from, to } = computeDateRange("30d", new Date("2026-09-24T15:00:00Z"));
       expect(to).toBe("2026-09-24");
-      expect(from).toBe("2026-08-25");
+      expect(from).toBe("2026-08-26");
     });
 
     it("computes dates for 7d preset", () => {
       const { from, to } = computeDateRange("7d", new Date("2026-09-24T15:00:00Z"));
       expect(to).toBe("2026-09-24");
-      expect(from).toBe("2026-09-17");
+      expect(from).toBe("2026-09-18");
     });
 
     it("computes dates for 90d preset", () => {
       const { from, to } = computeDateRange("90d", new Date("2026-09-24T15:00:00Z"));
       expect(to).toBe("2026-09-24");
-      expect(from).toBe("2026-06-26");
+      expect(from).toBe("2026-06-27");
     });
   });
 });

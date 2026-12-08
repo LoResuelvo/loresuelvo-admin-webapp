@@ -23,7 +23,7 @@ export function computeDateRange(
   const days = preset === "7d" ? 7 : preset === "30d" ? 30 : 90;
   const to = getMetricsDate(referenceDate);
   const from = new Date(`${to}T00:00:00.000Z`);
-  from.setUTCDate(from.getUTCDate() - days);
+  from.setUTCDate(from.getUTCDate() - (days - 1));
   return {
     from: from.toISOString().slice(0, 10),
     to,

@@ -44,7 +44,7 @@ export function Sidebar({ className = "" }: SidebarProps) {
   return (
     <aside
       aria-label={copy.mainNav}
-      className={`sticky top-0 h-svh w-56 shrink-0 overflow-y-auto bg-brand-sidebar border-r border-brand-primary/10 flex flex-col ${className}`.trim()}
+      className={`sticky top-0 h-svh w-56 xl:w-[260px] shrink-0 overflow-y-auto bg-brand-sidebar border-r border-brand-primary/10 flex flex-col ${className}`.trim()}
     >
       <SidebarHeader />
       <AdminNavigation />

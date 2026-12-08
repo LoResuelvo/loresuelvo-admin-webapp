@@ -25,7 +25,7 @@ describe("MetricasPage", () => {
     vi.mocked(getFunnelAction).mockResolvedValue({
       success: true,
       data: {
-        from: "2026-09-24",
+        from: "2026-09-25",
         to: "2026-10-01",
         cohorts: {
           ai: {
@@ -54,7 +54,7 @@ describe("MetricasPage", () => {
       const view = page.props.children;
 
       expect(getFunnelAction).toHaveBeenCalledWith({
-        from: "2026-09-24",
+        from: "2026-09-25",
         to: "2026-10-01",
       });
       expect(getCategoriesAction).toHaveBeenCalledTimes(1);
@@ -63,7 +63,7 @@ describe("MetricasPage", () => {
         throw new Error("Expected the metrics view as the page content");
       }
       expect(view.props).toMatchObject({
-        initialFromDate: "2026-09-24",
+        initialFromDate: "2026-09-25",
         initialToDate: "2026-10-01",
         categoryOptions: [
           { id: 47, name: "Climatización" },
