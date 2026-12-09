@@ -35,49 +35,51 @@ export function FunnelOverviewCard({
   return (
     <section
       aria-label={t.overview.ariaLabel}
-      className="flex flex-col gap-5 rounded-md border border-brand-border bg-white p-5 text-brand-primary sm:p-6 md:flex-row md:items-center md:justify-between"
+      className="@container rounded-md border border-brand-border bg-white p-5 text-brand-primary sm:p-6"
     >
-      <div className="min-w-0 flex-1">
-        <p className="text-xs font-medium text-brand-muted">
-          {t.overview.performance}
-        </p>
-        <h2 className="text-lg font-semibold mt-1 tracking-tight">
-          {t.globalConversionRate}
-        </h2>
-        <details className="group mt-3 max-w-md rounded-lg text-sm text-brand-muted">
-          <summary className={disclosureSummaryClassName}>
-            {t.methodologySummary}
-            <DisclosureChevron />
-          </summary>
-          <p className="pt-2 leading-relaxed">{description}</p>
-        </details>
-      </div>
-
-      <div className="grid w-full gap-3 sm:grid-cols-2 md:w-auto">
-        <div className="border-l-2 border-brand-secondary px-5 py-2">
-          <span className="block text-xs font-medium text-brand-muted">
-            {t.overview.rate}
-          </span>
-          <span
-            data-testid="global-conversion-rate"
-            className="text-3xl font-semibold text-brand-primary tracking-tight"
-          >
-            {formattedRate}
-          </span>
+      <div className="flex flex-col gap-5 @2xl:flex-row @2xl:items-center @2xl:justify-between">
+        <div className="min-w-0 flex-1">
+          <p className="text-xs font-medium text-brand-muted">
+            {t.overview.performance}
+          </p>
+          <h2 className="text-lg font-semibold mt-1 tracking-tight">
+            {t.globalConversionRate}
+          </h2>
+          <details className="group mt-3 max-w-md rounded-lg text-sm text-brand-muted">
+            <summary className={disclosureSummaryClassName}>
+              {t.methodologySummary}
+              <DisclosureChevron />
+            </summary>
+            <p className="pt-2 leading-relaxed">{description}</p>
+          </details>
         </div>
-
-        <div className="border-l border-brand-border px-5 py-2 text-brand-muted">
-          <span className="block text-xs font-medium text-brand-muted">
-            {t.overview.numerator} / {t.overview.denominator}
-          </span>
-          <span
-            data-testid="global-conversion-count"
-            aria-label={`${globalConversionNumerator} ${numeratorLabel} de ${globalConversionDenominator} ${initialUnitLabel}`}
-            className="mt-1 block text-2xl font-semibold tracking-tight text-brand-primary"
-          >
-            {globalConversionNumerator.toLocaleString("es-AR")} de {globalConversionDenominator.toLocaleString("es-AR")}
-          </span>
-          <span className="mt-1 block text-xs text-brand-muted">{initialUnitLabel}</span>
+  
+        <div className="grid w-full gap-3 @sm:grid-cols-2 @2xl:w-auto">
+          <div className="border-l-2 border-brand-secondary px-5 py-2">
+            <span className="block text-xs font-medium text-brand-muted">
+              {t.overview.rate}
+            </span>
+            <span
+              data-testid="global-conversion-rate"
+              className="mt-1 block text-3xl font-semibold text-brand-primary tracking-tight"
+            >
+              {formattedRate}
+            </span>
+          </div>
+  
+          <div className="border-l border-brand-border px-5 py-2 text-brand-muted">
+            <span className="block text-xs font-medium text-brand-muted">
+              {t.overview.numerator} / {t.overview.denominator}
+            </span>
+            <span
+              data-testid="global-conversion-count"
+              aria-label={`${globalConversionNumerator} ${numeratorLabel} de ${globalConversionDenominator} ${initialUnitLabel}`}
+              className="mt-1 block text-2xl font-semibold tracking-tight text-brand-primary"
+            >
+              {globalConversionNumerator.toLocaleString("es-AR")} de {globalConversionDenominator.toLocaleString("es-AR")}
+            </span>
+            <span className="mt-1 block text-xs text-brand-muted">{initialUnitLabel}</span>
+          </div>
         </div>
       </div>
     </section>

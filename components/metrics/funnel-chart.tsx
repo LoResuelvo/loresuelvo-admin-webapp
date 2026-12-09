@@ -17,11 +17,11 @@ function FunnelChartRow({ step }: { step: FunnelStepData }) {
       data-testid={`funnel-chart-step-${step.stepName}`}
       className="space-y-1.5"
     >
-      <div className="flex items-center justify-between text-xs">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 text-xs">
         <span className="font-medium text-brand-primary">
           {step.label}
         </span>
-        <div className="flex items-center gap-3 text-brand-muted">
+        <div className="flex flex-wrap items-baseline gap-x-3 whitespace-nowrap text-brand-muted">
           <span className="font-semibold text-brand-primary">
             {step.count.toLocaleString("es-AR")}
           </span>
